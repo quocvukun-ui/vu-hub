@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "pending_first_run",
+  "updated_at_vn": null,
+  "date_vn": null,
+  "weekday_vi": null,
+  "jpy_vnd_rate": null,
+  "jpy_rate_source": null,
+  "jpy_rate_updated_at": null,
+  "items": [],
+  "errors": [],
+  "note": "Chưa chạy GitHub Actions lần đầu. Hãy vào tab Actions -> Cập nhật hằng ngày -> Run workflow để lấy tin tức và tỷ giá thật."
+}
