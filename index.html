@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141416" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vũ Hub" />
+  <meta name="description" content="Theo dõi tiến độ tiếng Nhật, tập luyện, tin tức đi Nhật 2028 và xem ngày hằng ngày." />
+  <title>Vũ Hub</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #f6f6f3;
+      --surface: #ffffff;
+      --surface-2: #efefea;
+      --text: #141413;
+      --muted: #61615b;
+      --border: #e3e3dc;
+      --accent: #18181b;
+      --accent-text: #fafafa;
+      --good: #0f766e;
+      --good-soft: rgba(15, 118, 110, 0.11);
+      --warn: #a16207;
+      --warn-soft: rgba(161, 98, 7, 0.11);
+      --bad: #b91c1c;
+      --bad-soft: rgba(185, 28, 28, 0.10);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --sidebar-w: 248px;
+      --header-h: 64px;
+      --bottom-h: 68px;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0b0d;
+      --surface: #141417;
+      --surface-2: #1e1e22;
+      --text: #f3f3f0;
+      --muted: #9f9fa6;
+      --border: #27272c;
+      --accent: #f3f3f0;
+      --accent-text: #111113;
+      --good: #2dd4bf;
+      --good-soft: rgba(45, 212, 191, 0.13);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.12);
+      --shadow: none;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100%;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    a { color: inherit; }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    /* Shell layout */
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      display: none;
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      padding: 20px 16px;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 6px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-title { font-weight: 650; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+
+    .nav-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .main-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--bottom-h) + env(safe-area-inset-bottom) + 20px);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left { min-width: 0; }
+    .topbar-title {
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-meta {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .icon-btn:hover { background: var(--surface-2); }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Bottom nav mobile */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+
+    .bottom-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 2px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 500;
+    }
+
+    .bottom-btn.active {
+      color: var(--text);
+      background: var(--surface-2);
+      font-weight: 650;
+    }
+
+    @media (min-width: 769px) {
+      .sidebar { display: flex; }
+      .bottom-nav { display: none; }
+      .main-wrap {
+        margin-left: var(--sidebar-w);
+        padding-bottom: 36px;
+      }
+      .topbar { padding: 14px 28px; }
+      .container { padding: 24px 28px; }
+      .mobile-only { display: none !important; }
+    }
+
+    /* Panels & cards */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+    @media (min-width: 769px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .kpi-value { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+    .kpi-foot { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .badge.good { background: var(--good-soft); color: var(--good); border-color: transparent; }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+    .badge.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 550;
+      min-height: 38px;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .btn.primary:hover { opacity: 0.9; }
+    .btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, var(--border)); }
+    .btn.sm { padding: 6px 10px; min-height: 32px; font-size: 12.5px; }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 14px;
+      outline: none;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--text);
+    }
+    .textarea { resize: vertical; min-height: 76px; }
+
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row-nowrap { display: flex; gap: 8px; align-items: center; }
+
+    /* Progress bar */
+    .progress {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--good);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Checklist items */
+    .checklist { display: flex; flex-direction: column; gap: 6px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: opacity 0.15s, border-color 0.15s;
+    }
+    .check-item.done { opacity: 0.65; }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--good);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-label { flex: 1; font-size: 14px; cursor: pointer; min-width: 0; }
+    .check-item.done .check-label { text-decoration: line-through; color: var(--muted); }
+    .check-sub { display: block; font-size: 11.5px; color: var(--muted); text-decoration: none; }
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 7px;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+    .del-btn:hover { background: var(--bad-soft); color: var(--bad); }
+
+    /* Heatmap 14 days */
+    .heatmap {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    @media (min-width: 769px) {
+      .heatmap { grid-template-columns: repeat(14, 1fr); }
+    }
+    .heat-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .heat-cell.lvl-1 { background: color-mix(in srgb, var(--good) 22%, var(--surface)); color: var(--text); }
+    .heat-cell.lvl-2 { background: color-mix(in srgb, var(--good) 48%, var(--surface)); color: var(--text); }
+    .heat-cell.lvl-3 { background: var(--good); color: #0b0b0d; border-color: var(--good); font-weight: 700; }
+    .heat-cell.today { outline: 2px solid var(--text); outline-offset: 1px; }
+
+    /* Chips */
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Lesson grid */
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+    @media (min-width: 769px) {
+      .lesson-grid { grid-template-columns: repeat(10, 1fr); }
+    }
+    .lesson-btn {
+      padding: 9px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .lesson-btn.done {
+      background: var(--good-soft);
+      color: var(--good);
+      border-color: color-mix(in srgb, var(--good) 45%, transparent);
+    }
+
+    /* Flashcard */
+    .flashcard {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 26px 18px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+    .flash-kana { font-size: 30px; font-weight: 700; letter-spacing: 0.02em; }
+    .flash-romaji { font-size: 16px; font-weight: 600; color: var(--good); }
+    .flash-vi { font-size: 17px; font-weight: 650; }
+    .flash-hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Timer */
+    .timer-display {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    /* News */
+    .news-list { display: flex; flex-direction: column; gap: 10px; }
+    .news-item {
+      display: block;
+      text-decoration: none;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      transition: border-color 0.15s;
+    }
+    .news-item:hover { border-color: var(--text); }
+    .news-title { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
+    .news-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+
+    /* Spiritual bullets */
+    .info-list { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+    .info-list li { margin-bottom: 4px; }
+
+    .kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 769px) { .kv-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kv-box {
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .kv-k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kv-v { font-size: 14px; font-weight: 650; margin-top: 2px; }
+
+    .weekday-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .wd-pill {
+      padding: 8px 2px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--muted);
+    }
+    .wd-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Notice / empty */
+    .notice {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .notice.warn { background: var(--warn-soft); color: var(--text); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+    .notice strong { color: var(--text); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--bottom-h) + env(safe-area-inset-bottom) + 14px);
+      transform: translateX(-50%) translateY(20px);
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 550;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (min-width: 769px) { .toast { bottom: 24px; } }
+
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-14 { margin-top: 14px; }
+    .mb-8 { margin-bottom: 8px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12.5px; }
+    .hr { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">VH</div>
+          <div>
+            <div class="brand-title">Vũ Hub</div>
+            <div class="brand-sub" id="sidebarSub">Tối giản • Hằng ngày</div>
+          </div>
+        </div>
+        <nav class="nav-list" id="desktopNav"></nav>
+      </div>
+      <div class="sidebar-foot">
+        <div id="sidebarClock" class="tabular"></div>
+        <div id="sidebarNewsMeta">Tin tức: đang kiểm tra...</div>
+        <button class="btn sm" id="sidebarSettingsBtn" type="button">Cài đặt & Sao lưu</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title" id="topbarTitle">Tổng quan</div>
+          <div class="topbar-meta tabular" id="topbarMeta">Đang tải thời gian Việt Nam...</div>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge good tabular" id="streakBadge" title="Chuỗi ngày có hoàn thành mục tiêu">0 ngày</span>
+          <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng / tối">Tối</button>
+          <button class="icon-btn mobile-only" id="mobileSettingsBtn" type="button" aria-label="Cài đặt" title="Cài đặt & Sao lưu">⚙</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- TAB 1: TỔNG QUAN -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="grid grid-4" id="overviewKpis"></div>
+
+          <div class="grid grid-2 mt-14">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Lịch hôm nay & Nhắc việc</h2>
+                  <div class="card-sub" id="todayScheduleSub"></div>
+                </div>
+                <span class="badge" id="todayLunarBadge"></span>
+              </div>
+              <div class="progress mb-8"><div class="progress-fill" id="dailyProgressBar" style="width:0%"></div></div>
+              <div class="checklist" id="habitChecklist"></div>
+              <form class="row-nowrap mt-12" id="addHabitForm">
+                <input class="input" id="newHabitInput" type="text" maxlength="80" placeholder="Thêm việc lặp lại mỗi ngày..." />
+                <button class="btn primary" type="submit">Thêm</button>
+              </form>
+              <div class="small muted mt-8">Tự mở mới lúc 00:00 (UTC+7) mỗi ngày; lịch sử ngày cũ vẫn được lưu.</div>
+            </div>
+
+            <div class="grid">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Tâm linh & Năng lượng hôm nay</h2>
+                    <div class="card-sub" id="overviewSpiritualSub"></div>
+                  </div>
+                  <button class="btn sm" type="button" data-go-tab="calendar">Xem chi tiết</button>
+                </div>
+                <div id="overviewSpiritualBody"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Tin đi Nhật mới nhất</h2>
+                    <div class="card-sub" id="overviewNewsSub">Từ data/news.json</div>
+                  </div>
+                  <button class="btn sm" type="button" data-go-tab="japan">Mở mục tin</button>
+                </div>
+                <div id="overviewNewsBody"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-14">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Nhịp duy trì 14 ngày gần nhất</h2>
+                <div class="card-sub">Tính từ số mục hoàn thành (việc ngày + tiếng Nhật + bài tập) theo từng ngày YYYY-MM-DD.</div>
+              </div>
+              <button class="btn sm" type="button" id="openHistoryBtn">Xem bảng 30 ngày</button>
+            </div>
+            <div class="heatmap" id="heatmap14"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: TIẾNG NHẬT -->
+        <section class="tab-panel" id="tab-japanese">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Mục tiêu tiếng Nhật hôm nay</h2>
+                  <div class="card-sub">Tự làm mới lúc 00:00 mỗi ngày • Lịch trung tâm: T3, T5, T7</div>
+                </div>
+                <span class="badge good tabular" id="jpDailyCount">0/0</span>
+              </div>
+              <div class="checklist" id="jpDailyList"></div>
+              <form class="row-nowrap mt-12" id="addJpDailyForm">
+                <input class="input" id="newJpDailyInput" type="text" maxlength="80" placeholder="Thêm mục học lặp lại hằng ngày..." />
+                <button class="btn primary" type="submit">Thêm</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Flashcard kỹ thuật ô tô</h2>
+                  <div class="card-sub">Không dùng Kanji • Luôn kèm Romaji & nghĩa Việt</div>
+                </div>
+                <span class="badge tabular" id="vocabProgressBadge">0/0 đã thuộc</span>
+              </div>
+              <div class="flashcard" id="flashcardBox" role="button" tabindex="0" aria-label="Bấm để lật thẻ">
+                <div class="flash-kana" id="flashKana"></div>
+                <div class="flash-romaji" id="flashRomaji"></div>
+                <div class="flash-vi hidden" id="flashVi"></div>
+                <div class="flash-hint" id="flashHint">Chạm vào thẻ để xem nghĩa</div>
+              </div>
+              <div class="row mt-12" style="justify-content:space-between">
+                <div class="row">
+                  <button class="btn sm" type="button" id="flashPrevBtn">← Trước</button>
+                  <button class="btn sm" type="button" id="flashNextBtn">Sau →</button>
+                </div>
+                <button class="btn sm primary" type="button" id="flashMarkBtn">Đánh dấu đã thuộc</button>
+              </div>
+              <div class="small muted mt-8" id="flashIndexText"></div>
+            </div>
+          </div>
+
+          <div class="card mt-14">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Tiến độ Minna no Nihongo (Bài 1–25)</h2>
+                <div class="card-sub">Lưu vĩnh viễn qua các ngày (không tự reset). Chạm để đánh dấu bài đã xong.</div>
+              </div>
+              <span class="badge good tabular" id="lessonProgressBadge">0/25</span>
+            </div>
+            <div class="lesson-grid" id="lessonGrid"></div>
+          </div>
+
+          <div class="card mt-14">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Danh sách từ vựng & Thêm từ mới</h2>
+                <div class="card-sub">Quy tắc: chỉ ghi Hiragana/Katakana + Romaji + nghĩa Việt.</div>
+              </div>
+            </div>
+            <form class="grid grid-2" id="addVocabForm">
+              <div class="row-nowrap">
+                <input class="input" id="vocabKanaInput" type="text" maxlength="40" placeholder="Hiragana/Katakana (vd: えんじん)" required />
+                <input class="input" id="vocabRomajiInput" type="text" maxlength="40" placeholder="Romaji (vd: enjin)" required />
+              </div>
+              <div class="row-nowrap">
+                <input class="input" id="vocabViInput" type="text" maxlength="60" placeholder="Nghĩa tiếng Việt (vd: Động cơ)" required />
+                <button class="btn primary" type="submit">Lưu từ</button>
+              </div>
+            </form>
+            <div class="table-wrap mt-12">
+              <table>
+                <thead>
+                  <tr><th>Kana</th><th>Romaji</th><th>Nghĩa</th><th>Trạng thái</th><th></th></tr>
+                </thead>
+                <tbody id="vocabTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: TẬP LUYỆN -->
+        <section class="tab-panel" id="tab-workout">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="workoutDayTitle">Buổi tập hôm nay</h2>
+                  <div class="card-sub">Lịch mặc định: T2, T4, T6 (15:00–17:00) • Tự mở mới lúc 00:00</div>
+                </div>
+                <span class="badge good tabular" id="workoutCountBadge">0/0</span>
+              </div>
+              <div class="checklist" id="workoutList"></div>
+              <form class="row-nowrap mt-12" id="addWorkoutForm">
+                <input class="input" id="newWorkoutInput" type="text" maxlength="80" placeholder="Thêm bài tập (vd: Chống đẩy 3x12)..." />
+                <button class="btn primary" type="submit">Thêm</button>
+              </form>
+            </div>
+
+            <div class="grid">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Đồng hồ nghỉ giữa hiệp</h2>
+                    <div class="card-sub">Có âm báo nhẹ khi hết giờ (Web Audio)</div>
+                  </div>
+                </div>
+                <div class="timer-display tabular" id="timerDisplay">01:00</div>
+                <div class="chips" style="justify-content:center" id="timerPresets">
+                  <button class="chip" type="button" data-sec="30">30s</button>
+                  <button class="chip active" type="button" data-sec="60">60s</button>
+                  <button class="chip" type="button" data-sec="90">90s</button>
+                  <button class="chip" type="button" data-sec="120">120s</button>
+                </div>
+                <div class="row mt-12" style="justify-content:center">
+                  <button class="btn primary" type="button" id="timerStartBtn">Bắt đầu</button>
+                  <button class="btn" type="button" id="timerResetBtn">Đặt lại</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Ghi chú buổi tập hôm nay</h2>
+                    <div class="card-sub">Lưu riêng theo ngày YYYY-MM-DD</div>
+                  </div>
+                </div>
+                <textarea class="textarea" id="workoutNoteInput" placeholder="Ví dụ: Hít đất 3x10 ổn định, squat hơi mỏi gối phải..."></textarea>
+                <div class="row mt-8" style="justify-content:space-between">
+                  <span class="small muted" id="workoutNoteSaved">Tự lưu khi gõ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: TIN TỨC & ĐI NHẬT -->
+        <section class="tab-panel" id="tab-japan">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Trạng thái cập nhật hằng ngày</h2>
+                  <div class="card-sub" id="newsSyncMeta">Đang đọc data/news.json...</div>
+                </div>
+                <button class="btn sm primary" type="button" id="reloadNewsBtn">Tải lại tin tức</button>
+              </div>
+              <div class="kv-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="kv-box">
+                  <div class="kv-k">Tỷ giá tham khảo JPY → VND</div>
+                  <div class="kv-v tabular" id="fxRateValue">—</div>
+                  <div class="small muted" id="fxRateMeta">Chưa có dữ liệu</div>
+                </div>
+                <div class="kv-box">
+                  <div class="kv-k">Đếm ngược mốc sang Nhật</div>
+                  <div class="kv-v tabular" id="japanCountdownValue">—</div>
+                  <div class="small muted" id="japanTargetMeta">Mục tiêu: 01/06/2028</div>
+                </div>
+              </div>
+              <div id="newsStatusNotice" class="mt-12"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Lộ trình đi Nhật 2028</h2>
+                  <div class="card-sub">Lưu vĩnh viễn • Có thể thêm/bớt cột mốc</div>
+                </div>
+                <span class="badge good tabular" id="milestoneCountBadge">0/0</span>
+              </div>
+              <div class="checklist" id="milestoneList"></div>
+              <form class="row-nowrap mt-12" id="addMilestoneForm">
+                <input class="input" id="newMilestoneInput" type="text" maxlength="90" placeholder="Thêm cột mốc chuẩn bị đi Nhật..." />
+                <button class="btn primary" type="submit">Thêm</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card mt-14">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Tin tức tuyển dụng, visa & tỷ giá Yên</h2>
+                <div class="card-sub">Dữ liệu do GitHub Actions tự cập nhật mỗi sáng (~07:05 VN) vào data/news.json</div>
+              </div>
+            </div>
+            <div class="chips mb-8" id="newsCategoryChips"></div>
+            <div class="news-list" id="newsList"></div>
+            <hr class="hr" />
+            <div class="small muted mb-8">Liên kết tìm kiếm trực tiếp trên Google News (mở tra cứu mới bất cứ lúc nào):</div>
+            <div class="row" id="quickSearchLinks"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: XEM NGÀY & TÂM LINH -->
+        <section class="tab-panel" id="tab-calendar">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="calHeaderTitle">Xem ngày & Yếu tố tâm linh</h2>
+                <div class="card-sub">Tự chuyển sang ngày mới lúc 00:00 (UTC+7) • Bấm chọn ngày bất kỳ để tra cứu</div>
+              </div>
+              <div class="row">
+                <button class="btn sm" type="button" id="calPrevBtn">← Hôm qua</button>
+                <button class="btn sm primary" type="button" id="calTodayBtn">Hôm nay</button>
+                <button class="btn sm" type="button" id="calNextBtn">Ngày mai →</button>
+              </div>
+            </div>
+            <div class="row-nowrap mb-8">
+              <label for="calDateInput" class="small muted" style="white-space:nowrap">Chọn ngày:</label>
+              <input class="input" id="calDateInput" type="date" style="max-width:220px" />
+            </div>
+            <div class="kv-grid mt-12" id="calKvGrid"></div>
+            <div class="card-sub mt-8" id="calTechNote"></div>
+          </div>
+
+          <div class="grid grid-2 mt-14">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="weekdayDetailTitle">Ý nghĩa theo Thứ trong tuần</h2>
+                  <div class="card-sub">Chọn nhanh Thứ 2 → Chủ Nhật để xem năng lượng ngày</div>
+                </div>
+              </div>
+              <div class="weekday-strip mb-8" id="weekdayStrip"></div>
+              <div id="weekdayDetailBody"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Thần số học Pythagoras</h2>
+                  <div class="card-sub" id="numSub">Tính theo ngày sinh trong Cài đặt</div>
+                </div>
+              </div>
+              <div class="kv-grid" style="grid-template-columns: repeat(2, 1fr);" id="numKvGrid"></div>
+              <div id="numDetailBody" class="mt-12"></div>
+            </div>
+          </div>
+
+          <div class="notice mt-14">
+            <strong>Giới hạn tham khảo:</strong> Lịch Âm Việt Nam tính theo thuật toán thiên văn múi giờ UTC+7. Phần 12 Trực và 12 Thần (Hoàng/Hắc Đạo) đang tính theo tháng Âm lịch (lịch vạn sự chuyên sâu đổi tại mốc Tiết khí). Các mục hành tinh theo thứ, việc nên/tránh và thần số học chỉ mang tính tham khảo truyền thống và tự chiêm nghiệm.
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="mobileNav" aria-label="Điều hướng di động"></nav>
+
+  <!-- Settings & Backup Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="card-header">
+        <h2 class="card-title" id="settingsTitle">Cài đặt, Sao lưu & Lịch sử</h2>
+        <button class="btn sm" type="button" id="closeSettingsBtn">Đóng</button>
+      </div>
+
+      <form id="profileForm" class="grid">
+        <div>
+          <label class="small muted" for="setName">Tên hiển thị</label>
+          <input class="input mt-8" id="setName" type="text" maxlength="40" />
+        </div>
+        <div class="grid grid-2">
+          <div>
+            <label class="small muted" for="setDob">Ngày sinh (tính Thần số học)</label>
+            <input class="input mt-8" id="setDob" type="date" />
+          </div>
+          <div>
+            <label class="small muted" for="setJapanTarget">Mốc dự kiến sang Nhật</label>
+            <input class="input mt-8" id="setJapanTarget" type="date" />
+          </div>
+        </div>
+        <button class="btn primary" type="submit">Lưu cấu hình</button>
+      </form>
+
+      <hr class="hr" />
+      <div class="card-title mb-8">Sao lưu & Chuyển dữ liệu (iPhone ↔ PC)</div>
+      <div class="small muted mb-8">Tiến độ lưu cục bộ trên trình duyệt hiện tại (`localStorage`). Xuất JSON để cất giữ hoặc nhập sang thiết bị khác.</div>
+      <div class="row">
+        <button class="btn" type="button" id="exportJsonBtn">Xuất file JSON</button>
+        <label class="btn" style="cursor:pointer">
+          Nhập file JSON
+          <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+        </label>
+      </div>
+
+      <hr class="hr" />
+      <div class="card-title mb-8">Lịch sử 30 ngày gần nhất</div>
+      <div class="table-wrap" style="max-height:240px; overflow-y:auto;">
+        <table>
+          <thead><tr><th>Ngày</th><th>Việc ngày</th><th>Tiếng Nhật</th><th>Tập luyện</th></tr></thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+
+      <hr class="hr" />
+      <div class="row" style="justify-content:space-between">
+        <button class="btn sm" type="button" id="resetTodayBtn">Đặt lại ô tích hôm nay</button>
+        <button class="btn sm danger" type="button" id="wipeAllBtn">Xóa toàn bộ dữ liệu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===========================================================
+         1. CONSTANTS & STATIC DATA
+         =========================================================== */
+      const STORAGE_KEY = 'vu_hub_state_v1';
+
+      const NAV_ITEMS = [
+        { id: 'overview', label: 'Tổng quan', short: 'Tổng quan', icon: 'home' },
+        { id: 'japanese', label: 'Tiếng Nhật', short: 'Nhật', icon: 'book' },
+        { id: 'workout',  label: 'Tập luyện', short: 'Tập', icon: 'bolt' },
+        { id: 'japan',    label: 'Tin tức & Đi Nhật', short: 'Đi Nhật', icon: 'globe' },
+        { id: 'calendar', label: 'Xem ngày & Tâm linh', short: 'Xem ngày', icon: 'moon' },
+      ];
+
+      const SVG_ICONS = {
+        home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>',
+        book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5V20"/></svg>',
+        bolt: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+        globe: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>',
+        moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+      };
+
+      const WEEKDAYS_VI = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+      const WEEKDAYS_SHORT = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+      const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+      const CAN_ELEMENT = ['Mộc', 'Mộc', 'Hỏa', 'Hỏa', 'Thổ', 'Thổ', 'Kim', 'Kim', 'Thủy', 'Thủy'];
+      const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+      const CHI_HOURS = [
+        '23:00–00:59', '01:00–02:59', '03:00–04:59', '05:00–06:59',
+        '07:00–08:59', '09:00–10:59', '11:00–12:59', '13:00–14:59',
+        '15:00–16:59', '17:00–18:59', '19:00–20:59', '21:00–22:59'
+      ];
+      const TRUC = ['Kiến', 'Trừ', 'Mãn', 'Bình', 'Định', 'Chấp', 'Phá', 'Nguy', 'Thành', 'Thu', 'Khai', 'Bế'];
+      const TRUC_MEANING = {
+        Kiến: 'Tốt cho khởi đầu nhỏ, lập kế hoạch; tránh động thổ lớn.',
+        Trừ: 'Hợp dọn dẹp, loại bỏ thói quen xấu, sửa chữa, khám chữa.',
+        Mãn: 'Tốt cho hoàn thiện việc dang dở, thu hoạch, gặp gỡ.',
+        Bình: 'Ngày trung tính, ổn định, hợp việc thường nhật.',
+        Định: 'Hợp chốt mục tiêu, ký kết nhỏ, ổn định nề nếp.',
+        Chấp: 'Hợp duy trì kỷ luật, bảo trì, giữ nguyên tắc.',
+        Phá: 'Dễ phát sinh thay đổi; hợp tháo gỡ cái cũ, tránh khai trương lớn.',
+        Nguy: 'Nên thận trọng khi di chuyển và đưa ra quyết định rủi ro.',
+        Thành: 'Thuận lợi cho học tập, hoàn thành bài vở, gặp gỡ.',
+        Thu: 'Hợp gom kiến thức, ôn tập, lưu trữ, kiểm kê.',
+        Khai: 'Tốt cho mở hướng mới, bắt đầu dự án, học kỹ năng mới.',
+        Bế: 'Hợp nghỉ ngơi, tổng kết, tĩnh tâm; tránh mở việc lớn.'
+      };
+      const THAN_12 = [
+        { name: 'Thanh Long', good: true },
+        { name: 'Minh Đường', good: true },
+        { name: 'Thiên Hình', good: false },
+        { name: 'Chu Tước', good: false },
+        { name: 'Kim Quỹ', good: true },
+        { name: 'Thiên Đức', good: true },
+        { name: 'Bạch Hổ', good: false },
+        { name: 'Ngọc Đường', good: true },
+        { name: 'Thiên Lao', good: false },
+        { name: 'Huyền Vũ', good: false },
+        { name: 'Tư Mệnh', good: true },
+        { name: 'Câu Trận', good: false }
+      ];
+      // Thanh Long start branch index by branch pair:
+      // Dan/Than (2,8)->0, Mao/Dau (3,9)->2, Thin/Tuat (4,10)->4, Ty/Hoi (5,11)->6, Ty/Ngo (0,6)->8, Suu/Mui (1,7)->10
+      const THANH_LONG_START = [8, 10, 0, 2, 4, 6, 8, 10, 0, 2, 4, 6];
+
+      // Spiritual guidance keyed by JS weekday (0=CN, 1=T2 ... 6=T7)
+      const WEEKDAY_SPIRITUAL = {
+        1: {
+          name: 'Thứ Hai',
+          planet: 'Mặt Trăng (Nguyệt)',
+          energy: 'Trực giác, sắp xếp, khởi nhịp tuần mới',
+          color: 'Trắng, xám bạc, xanh nhạt',
+          doList: [
+            'Lên danh sách mục tiêu tuần, dọn góc học và nơi ngủ gọn gàng.',
+            'Học bài nhẹ, ôn lại từ cũ, chăm sóc giấc ngủ và uống đủ nước.',
+            'Tập sức mạnh theo lịch (nhịp khởi động tuần).'
+          ],
+          avoidList: [
+            'Đưa ra quyết định bốc đồng khi đang thiếu ngủ hoặc cảm xúc lên xuống.',
+            'Ôm quá nhiều việc lớn cùng lúc khiến dễ hụt hơi giữa tuần.'
+          ],
+          spiritual: 'Ngày mang năng lượng âm và sự lắng lại theo truyền thống chiêm tinh cổ điển. Hợp tự hỏi "tuần này điều gì thật sự quan trọng?" trước khi lao vào việc.'
+        },
+        2: {
+          name: 'Thứ Ba',
+          planet: 'Sao Hỏa (Hỏa)',
+          energy: 'Hành động, quyết đoán, kỷ luật',
+          color: 'Đỏ trầm, nâu đất, đen',
+          doList: [
+            'Xử lý việc khó, bài thực hành kỹ thuật hoặc việc từng trì hoãn.',
+            'Tập trung tối đa ở buổi học tiếng Nhật trung tâm.',
+            'Rèn luyện thể lực ngắn hoặc vận động giải tỏa năng lượng dư.'
+          ],
+          avoidList: [
+            'Tranh cãi nóng nảy, nói lời khi đang bực tức.',
+            'Làm việc vội vàng bỏ qua kiểm tra an toàn (đặc biệt khi thực hành điện/máy).'
+          ],
+          spiritual: 'Tượng trưng cho ngọn lửa ý chí và động lực tiến lên. Nên chuyển hóa sức nóng này thành sự bền bỉ và tập trung thay vì nóng vội.'
+        },
+        3: {
+          name: 'Thứ Tư',
+          planet: 'Sao Thủy (Thủy)',
+          energy: 'Tư duy, giao tiếp, học ngôn ngữ',
+          color: 'Xanh biển đậm, xanh lá dịu, trắng',
+          doList: [
+            'Học từ vựng tiếng Nhật, luyện nghe/nói và viết ghi chép rõ ràng.',
+            'Trao đổi bài vở, kiểm tra lại email/lịch hẹn, rà soát kế hoạch.',
+            'Thực hiện buổi tập giữa tuần theo lịch T2–T4–T6.'
+          ],
+          avoidList: [
+            'Nói lan man, hứa vội khi chưa kiểm tra kỹ thời gian và số liệu.',
+            'Dàn trải sự chú ý sang quá nhiều tab/ứng dụng cùng lúc.'
+          ],
+          spiritual: 'Ngày của trí tuệ và luồng thông tin. Theo góc nhìn chiêm nghiệm, đây là lúc lời nói và chữ viết có tác động mạnh — hãy nói gọn, thật và rõ.'
+        },
+        4: {
+          name: 'Thứ Năm',
+          planet: 'Sao Mộc (Mộc)',
+          energy: 'Mở rộng, tầm nhìn dài hạn, may mắn từ sự chuẩn bị',
+          color: 'Xanh rêu, xanh dương đậm, vàng nhạt',
+          doList: [
+            'Ôn định hướng dài hạn đi Nhật 2028, học sâu kiến thức chuyên ngành ô tô.',
+            'Kết nối người có kinh nghiệm, tham khảo thông tin visa/kỹ thuật.',
+            'Học tiếng Nhật trung tâm và tổng hợp lỗi sai để tiến bộ.'
+          ],
+          avoidList: [
+            'Chủ quan, tiêu tiền vượt kế hoạch vì tâm lý lạc quan quá mức.',
+            'Bỏ qua chi tiết nhỏ khi lên kế hoạch tài chính hay học tập.'
+          ],
+          spiritual: 'Biểu trưng cho sự sinh trưởng và tri thức. Gợi ý chiêm nghiệm: gieo thói quen nhỏ đều đặn hôm nay là cách thực tế nhất để tạo "vận may" sau này.'
+        },
+        5: {
+          name: 'Thứ Sáu',
+          planet: 'Sao Kim (Kim)',
+          energy: 'Thẩm mỹ, cân bằng, kết nối',
+          color: 'Kem, xanh ngọc nhạt, đen tối giản',
+          doList: [
+            'Hoàn tất nốt đầu việc trong tuần, chăm chút ngoại hình gọn gàng.',
+            'Tập luyện buổi cuối tuần (T6), gặp gỡ hoặc chia sẻ với người thân/bạn bè.',
+            'Nghe nhạc, thư giãn lành mạnh hoặc viết ghi chép/nhật ký cá nhân.'
+          ],
+          avoidList: [
+            'Mua sắm bốc đồng để xả stress cuối tuần.',
+            'Thức quá khuya làm lệch nhịp sinh học của Thứ Bảy.'
+          ],
+          spiritual: 'Năng lượng hòa hợp và tinh tế. Hợp để trân trọng những điều mình đã làm được trong tuần và nuôi dưỡng sự bình tĩnh trong các mối quan hệ.'
+        },
+        6: {
+          name: 'Thứ Bảy',
+          planet: 'Sao Thổ (Thổ)',
+          energy: 'Cấu trúc, trách nhiệm, nền móng',
+          color: 'Đen, xám đậm, nâu sẫm',
+          doList: [
+            'Ôn lại bài cũ Minna no Nihongo, củng cố nền tảng trước khi học mới.',
+            'Đi học tiếng Nhật trung tâm đúng giờ; sao lưu dữ liệu/JSON trong tuần.',
+            'Sắp xếp phòng ở, kiểm tra lại thiết bị, tài chính tuần vừa qua.'
+          ],
+          avoidList: [
+            'Tự trách bản thân quá khắt khe nếu tuần qua chưa đạt 100% kế hoạch.',
+            'Khởi động việc mạo hiểm thiếu dữ kiện hoặc thiếu kế hoạch dự phòng.'
+          ],
+          spiritual: 'Sao Thổ gắn với chữ "bền". Theo truyền thống chiêm nghiệm, ngày này không ưu tiên ồn ào mà ưu tiên sự chắc chắn, kỷ luật và việc âm thầm xây nền.'
+        },
+        0: {
+          name: 'Chủ Nhật',
+          planet: 'Mặt Trời (Nhật)',
+          energy: 'Tái tạo năng lượng, rõ ràng, định tâm',
+          color: 'Vàng ấm, be, trắng sáng',
+          doList: [
+            'Nghỉ ngơi đúng nghĩa, phơi nắng sáng nhẹ và vận động giãn cơ.',
+            'Tổng kết tuần vừa rồi: giữ điều làm tốt, bỏ bớt việc gây rối.',
+            'Chuẩn bị tinh thần và lịch gọn cho Thứ Hai đầu tuần.'
+          ],
+          avoidList: [
+            'Kiệt sức vì chạy theo việc tồn đọng suốt cả ngày không nghỉ.',
+            'Thức xuyên đêm xem màn hình làm sáng Thứ Hai mệt mỏi.'
+          ],
+          spiritual: 'Biểu trưng cho ánh sáng và sức sống tự thân. Hợp để nạp lại năng lượng sạch, biết ơn sức khỏe hiện tại và nhìn rõ hướng đi phía trước.'
+        }
+      };
+
+      const NUM_MEANINGS = {
+        1: 'Khởi đầu & tự chủ: hợp chủ động bắt tay vào một việc cụ thể, ít phụ thuộc.',
+        2: 'Lắng nghe & phối hợp: hợp trao đổi nhẹ nhàng, học tập đều, tránh vội vã.',
+        3: 'Diễn đạt & sáng tạo: hợp viết ghi chép, luyện nói tiếng Nhật, làm nội dung.',
+        4: 'Kỷ luật & nền móng: hợp bám lịch tập, làm bài kỹ thuật, sắp xếp ngăn nắp.',
+        5: 'Linh hoạt & đổi mới: hợp thử phương pháp học mới, giữ sự tỉnh táo trước phân tâm.',
+        6: 'Trách nhiệm & chăm sóc: hợp hoàn tất cam kết, chăm sức khỏe và không gian sống.',
+        7: 'Tư duy sâu & chiêm nghiệm: hợp tự học yên tĩnh, phân tích lỗi sai, nghỉ ngơi tinh thần.',
+        8: 'Thực tế & mục tiêu: hợp rà soát tài chính, tiến độ 2028 và hiệu quả công việc.',
+        9: 'Khép lại & thanh lọc: hợp dọn việc dang dở, bỏ thói quen thừa để sẵn sàng chu kỳ mới.',
+        11: 'Master 11 — trực giác mạnh: ưu tiên tĩnh tâm, giữ nhịp ngủ và chuyển ý tưởng thành hành động nhỏ.',
+        22: 'Master 22 — kiến tạo dài hạn: bám sát nền móng thực tế từng ngày thay vì nóng vội.'
+      };
+
+      // Strictly NO Kanji — only Hiragana/Katakana + Romaji + Vietnamese
+      const DEFAULT_VOCAB = [
+        { id: 'v1', kana: 'エンジン', romaji: 'enjin', vi: 'Động cơ' },
+        { id: 'v2', kana: 'ブレーキ', romaji: 'burēki', vi: 'Phanh xe' },
+        { id: 'v3', kana: 'タイヤ', romaji: 'taiya', vi: 'Lốp xe' },
+        { id: 'v4', kana: 'バッテリー', romaji: 'batterī', vi: 'Ắc quy / Pin' },
+        { id: 'v5', kana: 'オイル', romaji: 'oiru', vi: 'Dầu nhớt' },
+        { id: 'v6', kana: 'ハンドル', romaji: 'handoru', vi: 'Vô lăng' },
+        { id: 'v7', kana: 'クラッチ', romaji: 'kuracchi', vi: 'Ly hợp (côn)' },
+        { id: 'v8', kana: 'ハイブリッド', romaji: 'haiburiddo', vi: 'Xe lai (hybrid)' },
+        { id: 'v9', kana: 'ワイパー', romaji: 'waipā', vi: 'Cần gạt mưa' },
+        { id: 'v10', kana: 'スイッチ', romaji: 'suicchi', vi: 'Công tắc' },
+        { id: 'v11', kana: 'ライト', romaji: 'raito', vi: 'Đèn xe' },
+        { id: 'v12', kana: 'ギア', romaji: 'gia', vi: 'Hộp số / Bánh răng' },
+        { id: 'v13', kana: 'せいび', romaji: 'seibi', vi: 'Bảo dưỡng' },
+        { id: 'v14', kana: 'てんけん', romaji: 'tenken', vi: 'Kiểm tra định kỳ' },
+        { id: 'v15', kana: 'こうかん', romaji: 'kōkan', vi: 'Thay thế' },
+        { id: 'v16', kana: 'こしょう', romaji: 'koshō', vi: 'Hỏng hóc' },
+        { id: 'v17', kana: 'じゅうでん', romaji: 'jūden', vi: 'Sạc điện' },
+        { id: 'v18', kana: 'あんぜん', romaji: 'anzen', vi: 'An toàn' },
+        { id: 'v19', kana: 'こうぐ', romaji: 'kōgu', vi: 'Dụng cụ / đồ nghề' },
+        { id: 'v20', kana: 'はいせん', romaji: 'haisen', vi: 'Đi dây điện' }
+      ];
+
+      const NEWS_CATEGORIES = [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'auto_tokutei', label: 'Ô tô & Tokutei' },
+        { id: 'visa_policy', label: 'Visa & Chính sách' },
+        { id: 'yen_economy', label: 'Tỷ giá & Kinh tế' },
+        { id: 'japan_general', label: 'Nhật Bản chung' },
+      ];
+
+      const QUICK_SEARCH_LINKS = [
+        { label: 'Kỹ sư / Tokutei ô tô Nhật', q: 'kỹ sư ô tô tokutei Nhật Bản' },
+        { label: 'Chính sách visa Nhật mới', q: 'chính sách visa lao động Nhật Bản' },
+        { label: 'Tỷ giá yên Nhật hôm nay', q: 'tỷ giá yên Nhật hôm nay JPY VND' },
+      ];
+
+      /* ===========================================================
+         2. STATE & STORAGE
+         =========================================================== */
+      function defaultState() {
+        return {
+          version: 1,
+          profile: {
+            name: 'Vũ',
+            dob: '2007-06-07',
+            japanTarget: '2028-06-01',
+            theme: 'dark'
+          },
+          habitDefs: [
+            { id: 'h1', label: 'Ôn tiếng Nhật tối thiểu 30 phút' },
+            { id: 'h2', label: 'Đọc lướt tin đi Nhật & tỷ giá Yên' },
+            { id: 'h3', label: 'Vận động / tập theo lịch trong ngày' },
+            { id: 'h4', label: 'Uống đủ nước & ngủ đúng giờ' }
+          ],
+          jpDailyDefs: [
+            { id: 'jd1', label: 'Ôn 10 từ vựng (Hiragana/Katakana + Romaji)' },
+            { id: 'jd2', label: 'Luyện 1 mẫu ngữ pháp Minna no Nihongo' },
+            { id: 'jd3', label: 'Nghe tiếng Nhật cơ bản 15 phút' }
+          ],
+          workoutDefs: [
+            { id: 'w1', label: 'Khởi động khớp & giãn cơ (5–7 phút)' },
+            { id: 'w2', label: 'Chống đẩy (Push-up) — 3 hiệp × 8–12 cái' },
+            { id: 'w3', label: 'Squat không tạ — 3 hiệp × 12–15 cái' },
+            { id: 'w4', label: 'Plank giữ thẳng lưng — 3 hiệp × 30–45 giây' },
+            { id: 'w5', label: 'Kéo lưng / Lunge đổi chân — 2–3 hiệp × 10 cái' }
+          ],
+          japanMilestones: [
+            { id: 'm1', label: 'Hoàn thành chương trình CĐ Kỹ thuật ô tô điện (Huế)' },
+            { id: 'm2', label: 'Nắm vững Minna no Nihongo 25 bài đầu' },
+            { id: 'm3', label: 'Thuộc bộ từ vựng kỹ thuật ô tô cốt lõi' },
+            { id: 'm4', label: 'Chốt diện đi (Kỹ sư / Tokutei) & khu vực (Aichi / Osaka / Kyushu)' },
+            { id: 'm5', label: 'Chuẩn bị hồ sơ, sức khỏe & tích lũy chi phí ban đầu' }
+          ],
+          jpLessons: {},
+          vocabLearned: {},
+          customVocab: [],
+          dailyLogs: {},
+          activeDateKey: getVnParts().dateKey
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+          return {
+            ...base,
+            ...parsed,
+            profile: { ...base.profile, ...(parsed.profile || {}) },
+            habitDefs: Array.isArray(parsed.habitDefs) ? parsed.habitDefs : base.habitDefs,
+            jpDailyDefs: Array.isArray(parsed.jpDailyDefs) ? parsed.jpDailyDefs : base.jpDailyDefs,
+            workoutDefs: Array.isArray(parsed.workoutDefs) ? parsed.workoutDefs : base.workoutDefs,
+            japanMilestones: Array.isArray(parsed.japanMilestones) ? parsed.japanMilestones : base.japanMilestones,
+            jpLessons: parsed.jpLessons && typeof parsed.jpLessons === 'object' ? parsed.jpLessons : {},
+            vocabLearned: parsed.vocabLearned && typeof parsed.vocabLearned === 'object' ? parsed.vocabLearned : {},
+            customVocab: Array.isArray(parsed.customVocab) ? parsed.customVocab : [],
+            dailyLogs: parsed.dailyLogs && typeof parsed.dailyLogs === 'object' ? parsed.dailyLogs : {},
+            activeDateKey: getVnParts().dateKey
+          };
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let currentTab = 'overview';
+      let selectedCalKey = getVnParts().dateKey;
+      let selectedWeekdayOverride = null; // null = follow selectedCalKey
+      let newsData = null;
+      let newsLoadError = null;
+      let activeNewsCat = 'all';
+      let flashIdx = 0;
+      let flashFlipped = false;
+
+      // Timer state
+      let timerTotal = 60;
+      let timerLeft = 60;
+      let timerInterval = null;
+      let audioCtx = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          showToast('Không thể lưu dữ liệu (bộ nhớ trình duyệt đầy hoặc bị chặn).');
+        }
+      }
+
+      function ensureLog(dateKey) {
+        if (!state.dailyLogs[dateKey]) {
+          state.dailyLogs[dateKey] = { habits: {}, japanese: {}, workout: {}, workoutNote: '' };
+        }
+        return state.dailyLogs[dateKey];
+      }
+
+      /* ===========================================================
+         3. VIETNAM TIME (UTC+7) & HELPERS
+         =========================================================== */
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function getVnParts(ms = Date.now()) {
+        const d = new Date(ms + 7 * 3600 * 1000);
+        const y = d.getUTCFullYear();
+        const m = d.getUTCMonth() + 1;
+        const day = d.getUTCDate();
+        const wd = d.getUTCDay();
+        const hh = d.getUTCHours();
+        const mm = d.getUTCMinutes();
+        const ss = d.getUTCSeconds();
+        return {
+          y, m, day, wd, hh, mm, ss,
+          dateKey: `${y}-${pad2(m)}-${pad2(day)}`,
+          displayDate: `${pad2(day)}/${pad2(m)}/${y}`,
+          displayTime: `${pad2(hh)}:${pad2(mm)}:${pad2(ss)}`
+        };
+      }
+
+      function parseDateKey(key) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key || '');
+        if (!m) {
+          const p = getVnParts();
+          return { y: p.y, m: p.m, day: p.day };
+        }
+        return { y: Number(m[1]), m: Number(m[2]), day: Number(m[3]) };
+      }
+
+      function dateKeyToWeekday(key) {
+        const { y, m, day } = parseDateKey(key);
+        return new Date(Date.UTC(y, m - 1, day)).getUTCDay();
+      }
+
+      function shiftDateKey(key, delta) {
+        const { y, m, day } = parseDateKey(key);
+        const d = new Date(Date.UTC(y, m - 1, day + delta));
+        return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+      }
+
+      function diffDays(fromKey, toKey) {
+        const a = parseDateKey(fromKey);
+        const b = parseDateKey(toKey);
+        const msA = Date.UTC(a.y, a.m - 1, a.day);
+        const msB = Date.UTC(b.y, b.m - 1, b.day);
+        return Math.round((msB - msA) / 86400000);
+      }
+
+      function formatVN(key) {
+        const { y, m, day } = parseDateKey(key);
+        return `${pad2(day)}/${pad2(m)}/${y}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(url) {
+        const u = String(url || '').trim();
+        return /^https?:\/\//i.test(u) ? u : '#';
+      }
+
+      function uid(prefix) {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      /* ===========================================================
+         4. VIETNAMESE LUNAR CALENDAR (Ho Ngoc Duc, UTC+7)
+         =========================================================== */
+      function jdFromDate(dd, mm, yy) {
+        const a = Math.floor((14 - mm) / 12);
+        const y = yy + 4800 - a;
+        const m = mm + 12 * a - 3;
+        let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+        if (jd < 2299161) {
+          jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+        }
+        return jd;
+      }
+
+      function getNewMoonDay(k, timeZone) {
+        const T = k / 1236.85;
+        const T2 = T * T;
+        const T3 = T2 * T;
+        const dr = Math.PI / 180;
+        let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+        Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+        const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+        const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+        const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+        let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+        C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+        C1 -= 0.0004 * Math.sin(dr * 3 * Mpr);
+        C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+        C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+        C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+        C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+        const deltat = T < -11
+          ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+          : -0.000278 + 0.000265 * T + 0.000262 * T2;
+        return Math.floor(Jd1 + C1 - deltat + 0.5 + timeZone / 24);
+      }
+
+      function getSunLongitude(jdn, timeZone) {
+        const T = (jdn - 2451545.5 - timeZone / 24) / 36525;
+        const T2 = T * T;
+        const dr = Math.PI / 180;
+        const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+        const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+        let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+        DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+        let L = (L0 + DL) * dr;
+        L -= Math.PI * 2 * Math.floor(L / (Math.PI * 2));
+        return Math.floor((L / Math.PI) * 6);
+      }
+
+      function getLunarMonth11(yy, timeZone) {
+        const off = jdFromDate(31, 12, yy) - 2415021;
+        const k = Math.floor(off / 29.530588853);
+        let nm = getNewMoonDay(k, timeZone);
+        if (getSunLongitude(nm, timeZone) >= 9) nm = getNewMoonDay(k - 1, timeZone);
+        return nm;
+      }
+
+      function getLeapMonthOffset(a11, timeZone) {
+        const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+        let last = 0;
+        let i = 1;
+        let arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+        do {
+          last = arc;
+          i += 1;
+          arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+        } while (arc !== last && i < 14);
+        return i - 1;
+      }
+
+      function getLunarInfo(dateKey) {
+        const { y: yy, m: mm, day: dd } = parseDateKey(dateKey);
+        const tz = 7;
+        const jd = jdFromDate(dd, mm, yy);
+        const k = Math.floor((jd - 2415021.076998695) / 29.530588853);
+        let monthStart = getNewMoonDay(k + 1, tz);
+        if (monthStart > jd) monthStart = getNewMoonDay(k, tz);
+        let a11 = getLunarMonth11(yy, tz);
+        let b11 = a11;
+        let ly;
+        if (a11 >= monthStart) {
+          ly = yy;
+          a11 = getLunarMonth11(yy - 1, tz);
+        } else {
+          ly = yy + 1;
+          b11 = getLunarMonth11(yy + 1, tz);
+        }
+        const ld = jd - monthStart + 1;
+        const diff = Math.floor((monthStart - a11) / 29);
+        let leap = 0;
+        let lm = diff + 11;
+        if (b11 - a11 > 365) {
+          const leapDiff = getLeapMonthOffset(a11, tz);
+          if (diff >= leapDiff) {
+            lm = diff + 10;
+            if (diff === leapDiff) leap = 1;
+          }
+        }
+        if (lm > 12) lm -= 12;
+        if (lm >= 11 && diff < 4) ly -= 1;
+
+        const canYIdx = (ly + 6) % 10;
+        const chiYIdx = (ly + 8) % 12;
+        const canMIdx = (ly * 12 + lm + 3) % 10;
+        const chiMIdx = (lm + 1) % 12;
+        const canDIdx = (jd + 9) % 10;
+        const chiDIdx = (jd + 1) % 12;
+
+        const trucName = TRUC[(chiDIdx - chiMIdx + 12) % 12];
+        const tlDayStart = THANH_LONG_START[chiMIdx];
+        const dayThan = THAN_12[(chiDIdx - tlDayStart + 12) % 12];
+
+        const tlHourStart = THANH_LONG_START[chiDIdx];
+        const goodHours = [];
+        for (const offset of [0, 1, 4, 5, 7, 10]) {
+          const hIdx = (tlHourStart + offset) % 12;
+          goodHours.push(`${CHI[hIdx]} (${CHI_HOURS[hIdx]})`);
+        }
+
+        return {
+          ld, lm, ly, leap, jd,
+          lunarText: `${pad2(ld)}/${pad2(lm)}${leap ? ' (nhuận)' : ''}/${ly}`,
+          canChiYear: `${CAN[canYIdx]} ${CHI[chiYIdx]}`,
+          canChiMonth: `${CAN[canMIdx]} ${CHI[chiMIdx]}`,
+          canChiDay: `${CAN[canDIdx]} ${CHI[chiDIdx]}`,
+          canElement: CAN_ELEMENT[canDIdx],
+          trucName,
+          trucDesc: TRUC_MEANING[trucName],
+          dayThan,
+          goodHours
+        };
+      }
+
+      /* ===========================================================
+         5. PYTHAGORAS NUMEROLOGY
+         =========================================================== */
+      function digitSum(n) {
+        return String(Math.abs(n)).split('').reduce((a, b) => a + Number(b), 0);
+      }
+
+      function reduceNum(n, keepMaster = false) {
+        let v = Math.abs(Math.floor(n));
+        while (v > 9) {
+          if (keepMaster && (v === 11 || v === 22)) break;
+          v = digitSum(v);
+        }
+        return v;
+      }
+
+      function getNumerology(dobKey, targetKey) {
+        const dob = parseDateKey(dobKey);
+        const tgt = parseDateKey(targetKey);
+        const lpRaw = reduceNum(dob.day) + reduceNum(dob.m) + reduceNum(digitSum(dob.y));
+        const lifePath = reduceNum(lpRaw, true);
+        const lifePathLabel = (lifePath === 11 || lifePath === 22)
+          ? `${lifePath}/${reduceNum(lifePath, false)}`
+          : String(lifePath);
+
+        const py = reduceNum(reduceNum(dob.day) + reduceNum(dob.m) + reduceNum(digitSum(tgt.y)));
+        const pm = reduceNum(py + reduceNum(tgt.m));
+        const pd = reduceNum(pm + reduceNum(tgt.day));
+        return {
+          lifePath,
+          lifePathLabel,
+          personalYear: py,
+          personalMonth: pm,
+          personalDay: pd,
+          dayMeaning: NUM_MEANINGS[pd] || ''
+        };
+      }
+
+      /* ===========================================================
+         6. PROGRESS, STREAK & VOCAB HELPERS
+         =========================================================== */
+      function allVocab() {
+        return [...DEFAULT_VOCAB, ...state.customVocab];
+      }
+
+      function dayCounts(dateKey) {
+        const log = state.dailyLogs[dateKey] || { habits: {}, japanese: {}, workout: {} };
+        const hDone = state.habitDefs.filter((i) => !!log.habits?.[i.id]).length;
+        const jDone = state.jpDailyDefs.filter((i) => !!log.japanese?.[i.id]).length;
+        const wDone = state.workoutDefs.filter((i) => !!log.workout?.[i.id]).length;
+        const totalDone = hDone + jDone + wDone;
+        const totalMax = state.habitDefs.length + state.jpDailyDefs.length + state.workoutDefs.length;
+        return { hDone, hMax: state.habitDefs.length, jDone, jMax: state.jpDailyDefs.length, wDone, wMax: state.workoutDefs.length, totalDone, totalMax };
+      }
+
+      function computeStreak() {
+        const today = getVnParts().dateKey;
+        let streak = 0;
+        let cursor = dayCounts(today).totalDone > 0 ? today : shiftDateKey(today, -1);
+        for (let i = 0; i < 365; i++) {
+          if (dayCounts(cursor).totalDone > 0) {
+            streak += 1;
+            cursor = shiftDateKey(cursor, -1);
+          } else {
+            break;
+          }
+        }
+        return streak;
+      }
+
+      function todayScheduleText(wd) {
+        if (wd === 1 || wd === 3 || wd === 5) return 'Ngày tập sức mạnh (lịch mặc định 15:00–17:00)';
+        if (wd === 2 || wd === 4 || wd === 6) return 'Ngày học tiếng Nhật tại trung tâm (T3 / T5 / T7)';
+        return 'Chủ Nhật — Nghỉ ngơi, ôn tổng hợp & chuẩn bị tuần mới';
+      }
+
+      /* ===========================================================
+         7. RENDERING
+         =========================================================== */
+      function applyTheme() {
+        const theme = state.profile.theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.getElementById('themeToggleBtn').textContent = theme === 'dark' ? 'Sáng' : 'Tối';
+        document.getElementById('metaThemeColor').setAttribute('content', theme === 'dark' ? '#141417' : '#f6f6f3');
+      }
+
+      function buildNav() {
+        const dNav = document.getElementById('desktopNav');
+        const mNav = document.getElementById('mobileNav');
+        dNav.innerHTML = NAV_ITEMS.map((item) => `
+          <button class="nav-btn ${item.id === currentTab ? 'active' : ''}" type="button" data-tab="${item.id}">
+            <span class="nav-icon">${SVG_ICONS[item.icon]}</span>
+            <span>${escapeHtml(item.label)}</span>
+          </button>
+        `).join('');
+        mNav.innerHTML = NAV_ITEMS.map((item) => `
+          <button class="bottom-btn ${item.id === currentTab ? 'active' : ''}" type="button" data-tab="${item.id}">
+            <span class="nav-icon">${SVG_ICONS[item.icon]}</span>
+            <span>${escapeHtml(item.short)}</span>
+          </button>
+        `).join('');
+      }
+
+      function switchTab(tabId) {
+        currentTab = tabId;
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        const activePanel = document.getElementById(`tab-${tabId}`);
+        if (activePanel) activePanel.classList.add('active');
+        const navItem = NAV_ITEMS.find((x) => x.id === tabId);
+        document.getElementById('topbarTitle').textContent = navItem ? navItem.label : 'Vũ Hub';
+        buildNav();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function updateClock() {
+        const now = getVnParts();
+        const meta = `${WEEKDAYS_VI[now.wd]}, ${now.displayDate} • ${now.displayTime} (UTC+7)`;
+        document.getElementById('topbarMeta').textContent = meta;
+        document.getElementById('sidebarClock').textContent = `${WEEKDAYS_SHORT[now.wd]} ${now.displayDate} • ${now.displayTime}`;
+        document.getElementById('sidebarSub').textContent = `${state.profile.name || 'Vũ'} • UTC+7`;
+      }
+
+      function checkDateRollover() {
+        const nowKey = getVnParts().dateKey;
+        if (nowKey !== state.activeDateKey) {
+          const wasViewingToday = selectedCalKey === state.activeDateKey;
+          state.activeDateKey = nowKey;
+          if (wasViewingToday) {
+            selectedCalKey = nowKey;
+            selectedWeekdayOverride = null;
+          }
+          ensureLog(nowKey);
+          saveState();
+          renderAll();
+          loadNewsData(false);
+          showToast(`Đã sang ngày mới (${formatVN(nowKey)}). Danh sách hôm nay đã làm mới, lịch sử cũ vẫn giữ.`);
+        }
+      }
+
+      function renderOverview() {
+        const today = state.activeDateKey;
+        const wd = dateKeyToWeekday(today);
+        const counts = dayCounts(today);
+        const streak = computeStreak();
+        const lunar = getLunarInfo(today);
+        const sp = WEEKDAY_SPIRITUAL[wd];
+        const num = getNumerology(state.profile.dob, today);
+        const lessonsDone = Object.values(state.jpLessons).filter(Boolean).length;
+        const daysLeft = diffDays(today, state.profile.japanTarget);
+
+        document.getElementById('streakBadge').textContent = `${streak} ngày`;
+
+        document.getElementById('overviewKpis').innerHTML = `
+          <div class="card">
+            <div class="kpi-label">Hôm nay (${formatVN(today)})</div>
+            <div class="kpi-value tabular">${counts.hDone}/${counts.hMax}</div>
+            <div class="kpi-foot">${counts.hMax ? Math.round((counts.hDone / counts.hMax) * 100) : 0}% việc hằng ngày</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Chuỗi duy trì</div>
+            <div class="kpi-value tabular">${streak} ngày</div>
+            <div class="kpi-foot">Mỗi ngày chỉ cần ≥1 mục</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Minna no Nihongo</div>
+            <div class="kpi-value tabular">${lessonsDone}/25</div>
+            <div class="kpi-foot">${Object.values(state.vocabLearned).filter(Boolean).length}/${allVocab().length} từ kỹ thuật đã thuộc</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Mốc sang Nhật</div>
+            <div class="kpi-value tabular">${daysLeft >= 0 ? `${daysLeft} ngày` : 'Đã qua mốc'}</div>
+            <div class="kpi-foot">Mục tiêu ${formatVN(state.profile.japanTarget)}</div>
+          </div>
+        `;
+
+        document.getElementById('todayScheduleSub').textContent = todayScheduleText(wd);
+        document.getElementById('todayLunarBadge').textContent = `Âm ${pad2(lunar.ld)}/${pad2(lunar.lm)}`;
+        document.getElementById('dailyProgressBar').style.width = `${counts.hMax ? Math.round((counts.hDone / counts.hMax) * 100) : 0}%`;
+
+        const log = ensureLog(today);
+        document.getElementById('habitChecklist').innerHTML = state.habitDefs.length
+          ? state.habitDefs.map((item) => {
+              const checked = !!log.habits[item.id];
+              return `
+                <div class="check-item ${checked ? 'done' : ''}">
+                  <input type="checkbox" id="chk_h_${escapeHtml(item.id)}" data-scope="habits" data-id="${escapeHtml(item.id)}" ${checked ? 'checked' : ''} />
+                  <label class="check-label" for="chk_h_${escapeHtml(item.id)}">${escapeHtml(item.label)}</label>
+                  <button class="del-btn" type="button" data-del-def="habitDefs" data-id="${escapeHtml(item.id)}" aria-label="Xóa">×</button>
+                </div>`;
+            }).join('')
+          : '<div class="notice">Chưa có mục nào. Thêm việc lặp lại ở ô bên dưới.</div>';
+
+        document.getElementById('overviewSpiritualSub').textContent = `${WEEKDAYS_VI[wd]} • ${sp.planet} • Can Chi: ${lunar.canChiDay}`;
+        document.getElementById('overviewSpiritualBody').innerHTML = `
+          <div class="row mb-8">
+            <span class="badge ${lunar.dayThan.good ? 'good' : 'warn'}">${lunar.dayThan.name} (${lunar.dayThan.good ? 'Hoàng Đạo' : 'Hắc Đạo'})</span>
+            <span class="badge">Trực ${lunar.trucName}</span>
+            <span class="badge">Ngày cá nhân: ${num.personalDay}</span>
+          </div>
+          <div class="small"><strong>Nên:</strong> ${escapeHtml(sp.doList[0])}</div>
+          <div class="small mt-8"><strong>Tránh:</strong> ${escapeHtml(sp.avoidList[0])}</div>
+        `;
+
+        // News preview
+        if (newsData && Array.isArray(newsData.items) && newsData.items.length) {
+          document.getElementById('overviewNewsSub').textContent = `Cập nhật: ${newsData.updated_at_vn || '—'}`;
+          document.getElementById('overviewNewsBody').innerHTML = newsData.items.slice(0, 3).map((it) => `
+            <a class="news-item mt-8" href="${escapeHtml(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">
+              <div class="news-title" style="font-size:13.5px; margin-bottom:3px;">${escapeHtml(it.title)}</div>
+              <div class="news-meta"><span>${escapeHtml(it.source)}</span><span>•</span><span>${escapeHtml(it.published_at_vn || '')}</span></div>
+            </a>
+          `).join('');
+        } else {
+          document.getElementById('overviewNewsSub').textContent = newsLoadError ? 'Chế độ file nội bộ' : 'Chưa chạy GitHub Actions';
+          document.getElementById('overviewNewsBody').innerHTML = `<div class="notice">${escapeHtml(newsLoadError || 'Vào mục Tin tức & Đi Nhật để xem hướng dẫn bật tự động cập nhật trên GitHub.')}</div>`;
+        }
+
+        // 14-day heatmap
+        const cells = [];
+        for (let i = 13; i >= 0; i--) {
+          const k = shiftDateKey(today, -i);
+          const c = dayCounts(k);
+          const pct = c.totalMax ? c.totalDone / c.totalMax : 0;
+          let lvl = '';
+          if (pct >= 0.75) lvl = 'lvl-3';
+          else if (pct >= 0.35) lvl = 'lvl-2';
+          else if (c.totalDone > 0) lvl = 'lvl-1';
+          const { day, m } = parseDateKey(k);
+          cells.push(`<div class="heat-cell ${lvl} ${i === 0 ? 'today' : ''}" title="${formatVN(k)}: ${c.totalDone}/${c.totalMax} mục">
+            <div class="tabular">${day}/${m}</div>
+            <div style="font-size:9.5px;opacity:.85">${c.totalDone}</div>
+          </div>`);
+        }
+        document.getElementById('heatmap14').innerHTML = cells.join('');
+      }
+
+      function renderJapanese() {
+        const today = state.activeDateKey;
+        const log = ensureLog(today);
+        const jDone = state.jpDailyDefs.filter((x) => !!log.japanese[x.id]).length;
+        document.getElementById('jpDailyCount').textContent = `${jDone}/${state.jpDailyDefs.length}`;
+
+        document.getElementById('jpDailyList').innerHTML = state.jpDailyDefs.length
+          ? state.jpDailyDefs.map((item) => {
+              const checked = !!log.japanese[item.id];
+              return `
+                <div class="check-item ${checked ? 'done' : ''}">
+                  <input type="checkbox" id="chk_jp_${escapeHtml(item.id)}" data-scope="japanese" data-id="${escapeHtml(item.id)}" ${checked ? 'checked' : ''} />
+                  <label class="check-label" for="chk_jp_${escapeHtml(item.id)}">${escapeHtml(item.label)}</label>
+                  <button class="del-btn" type="button" data-del-def="jpDailyDefs" data-id="${escapeHtml(item.id)}" aria-label="Xóa">×</button>
+                </div>`;
+            }).join('')
+          : '<div class="notice">Chưa có mục học hằng ngày.</div>';
+
+        // Lessons 1-25
+        let lessonDone = 0;
+        const lessonHtml = [];
+        for (let i = 1; i <= 25; i++) {
+          const done = !!state.jpLessons[String(i)];
+          if (done) lessonDone++;
+          lessonHtml.push(`<button class="lesson-btn ${done ? 'done' : ''}" type="button" data-lesson="${i}">Bài ${i}</button>`);
+        }
+        document.getElementById('lessonGrid').innerHTML = lessonHtml.join('');
+        document.getElementById('lessonProgressBadge').textContent = `${lessonDone}/25`;
+
+        // Flashcard
+        const list = allVocab();
+        if (flashIdx >= list.length) flashIdx = 0;
+        if (flashIdx < 0) flashIdx = list.length - 1;
+        const current = list[flashIdx];
+        const learnedCount = list.filter((v) => !!state.vocabLearned[v.id]).length;
+        document.getElementById('vocabProgressBadge').textContent = `${learnedCount}/${list.length} đã thuộc`;
+        if (current) {
+          document.getElementById('flashKana').textContent = current.kana;
+          document.getElementById('flashRomaji').textContent = current.romaji;
+          const viEl = document.getElementById('flashVi');
+          viEl.textContent = current.vi;
+          viEl.classList.toggle('hidden', !flashFlipped);
+          document.getElementById('flashHint').textContent = flashFlipped ? 'Chạm để úp thẻ' : 'Chạm vào thẻ để xem nghĩa';
+          document.getElementById('flashMarkBtn').textContent = state.vocabLearned[current.id] ? 'Bỏ đánh dấu' : 'Đánh dấu đã thuộc';
+          document.getElementById('flashIndexText').textContent = `Thẻ ${flashIdx + 1}/${list.length}${state.vocabLearned[current.id] ? ' • Đã thuộc' : ''}`;
+        }
+
+        // Vocab table
+        document.getElementById('vocabTableBody').innerHTML = list.map((v) => {
+          const isCustom = state.customVocab.some((c) => c.id === v.id);
+          const learned = !!state.vocabLearned[v.id];
+          return `
+            <tr>
+              <td><strong>${escapeHtml(v.kana)}</strong></td>
+              <td>${escapeHtml(v.romaji)}</td>
+              <td>${escapeHtml(v.vi)}</td>
+              <td><button class="badge ${learned ? 'good' : ''}" type="button" data-toggle-vocab="${escapeHtml(v.id)}">${learned ? 'Đã thuộc' : 'Đang học'}</button></td>
+              <td>${isCustom ? `<button class="del-btn" type="button" data-del-vocab="${escapeHtml(v.id)}" aria-label="Xóa">×</button>` : ''}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      function renderWorkout() {
+        const today = state.activeDateKey;
+        const wd = dateKeyToWeekday(today);
+        const log = ensureLog(today);
+        const isGymDay = wd === 1 || wd === 3 || wd === 5;
+        document.getElementById('workoutDayTitle').textContent = isGymDay
+          ? `Buổi tập hôm nay (${WEEKDAYS_VI[wd]} — đúng lịch)`
+          : `Bài tập hôm nay (${WEEKDAYS_VI[wd]} — tùy chọn)`;
+
+        const wDone = state.workoutDefs.filter((x) => !!log.workout[x.id]).length;
+        document.getElementById('workoutCountBadge').textContent = `${wDone}/${state.workoutDefs.length}`;
+
+        document.getElementById('workoutList').innerHTML = state.workoutDefs.length
+          ? state.workoutDefs.map((item) => {
+              const checked = !!log.workout[item.id];
+              return `
+                <div class="check-item ${checked ? 'done' : ''}">
+                  <input type="checkbox" id="chk_w_${escapeHtml(item.id)}" data-scope="workout" data-id="${escapeHtml(item.id)}" ${checked ? 'checked' : ''} />
+                  <label class="check-label" for="chk_w_${escapeHtml(item.id)}">${escapeHtml(item.label)}</label>
+                  <button class="del-btn" type="button" data-del-def="workoutDefs" data-id="${escapeHtml(item.id)}" aria-label="Xóa">×</button>
+                </div>`;
+            }).join('')
+          : '<div class="notice">Chưa có bài tập nào.</div>';
+
+        const noteEl = document.getElementById('workoutNoteInput');
+        if (document.activeElement !== noteEl) {
+          noteEl.value = log.workoutNote || '';
+        }
+      }
+
+      function renderJapanTab() {
+        const today = state.activeDateKey;
+        const daysLeft = diffDays(today, state.profile.japanTarget);
+        document.getElementById('japanCountdownValue').textContent = daysLeft >= 0 ? `${daysLeft} ngày` : 'Đã đến/qua';
+        document.getElementById('japanTargetMeta').textContent = `Mục tiêu: ${formatVN(state.profile.japanTarget)}`;
+
+        // Milestones
+        const mDone = state.japanMilestones.filter((m) => !!m.done).length;
+        document.getElementById('milestoneCountBadge').textContent = `${mDone}/${state.japanMilestones.length}`;
+        document.getElementById('milestoneList').innerHTML = state.japanMilestones.map((m) => `
+          <div class="check-item ${m.done ? 'done' : ''}">
+            <input type="checkbox" id="chk_m_${escapeHtml(m.id)}" data-milestone="${escapeHtml(m.id)}" ${m.done ? 'checked' : ''} />
+            <label class="check-label" for="chk_m_${escapeHtml(m.id)}">${escapeHtml(m.label)}</label>
+            <button class="del-btn" type="button" data-del-milestone="${escapeHtml(m.id)}" aria-label="Xóa">×</button>
+          </div>
+        `).join('');
+
+        // News meta & FX
+        const noticeEl = document.getElementById('newsStatusNotice');
+        if (newsData) {
+          const syncText = newsData.updated_at_vn ? `Cập nhật lúc: ${newsData.updated_at_vn}` : 'Chưa chạy lần đầu';
+          document.getElementById('newsSyncMeta').textContent = syncText;
+          document.getElementById('sidebarNewsMeta').textContent = `Tin: ${newsData.updated_at_vn || 'chờ Actions'}`;
+          if (typeof newsData.jpy_vnd_rate === 'number' && newsData.jpy_vnd_rate > 0) {
+            document.getElementById('fxRateValue').textContent = `${newsData.jpy_vnd_rate.toLocaleString('vi-VN')} ₫`;
+            document.getElementById('fxRateMeta').textContent = `${newsData.jpy_rate_source || 'Nguồn tham khảo'}`;
+          } else {
+            document.getElementById('fxRateValue').textContent = 'Chưa có';
+            document.getElementById('fxRateMeta').textContent = 'Sẽ cập nhật sau khi chạy Actions';
+          }
+
+          if (newsData.status === 'pending_first_run') {
+            noticeEl.innerHTML = `<div class="notice warn"><strong>Chưa lấy tin lần đầu:</strong> Khi đã đưa lên GitHub, vào tab <strong>Actions → Cập nhật hằng ngày → Run workflow</strong> để tự động tải tin tức và tỷ giá JPY/VND thật vào <code>data/news.json</code>.</div>`;
+          } else if (newsData.note) {
+            noticeEl.innerHTML = `<div class="notice warn">${escapeHtml(newsData.note)}</div>`;
+          } else {
+            noticeEl.innerHTML = `<div class="notice">Trạng thái: <strong>${escapeHtml(newsData.status)}</strong>${newsData.errors?.length ? ` • Có ${newsData.errors.length} cảnh báo nguồn.` : ' • Nguồn RSS hoạt động bình thường.'}</div>`;
+          }
+        } else {
+          document.getElementById('newsSyncMeta').textContent = newsLoadError ? 'Không đọc được data/news.json' : 'Đang chờ tải...';
+          document.getElementById('sidebarNewsMeta').textContent = 'Tin: mở qua GitHub Pages';
+          noticeEl.innerHTML = `<div class="notice warn">${escapeHtml(newsLoadError || 'Chưa tải được file data/news.json.')}</div>`;
+        }
+
+        // Category chips
+        document.getElementById('newsCategoryChips').innerHTML = NEWS_CATEGORIES.map((c) => `
+          <button class="chip ${activeNewsCat === c.id ? 'active' : ''}" type="button" data-news-cat="${c.id}">${escapeHtml(c.label)}</button>
+        `).join('');
+
+        // Filtered news
+        const items = (newsData && Array.isArray(newsData.items)) ? newsData.items : [];
+        const filtered = activeNewsCat === 'all' ? items : items.filter((it) => it.category === activeNewsCat);
+        document.getElementById('newsList').innerHTML = filtered.length
+          ? filtered.map((it) => `
+              <a class="news-item" href="${escapeHtml(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">
+                <div class="news-title">${escapeHtml(it.title)}</div>
+                <div class="news-meta">
+                  <span class="badge">${escapeHtml(it.category_label || it.category || 'Tin tức')}</span>
+                  <span>${escapeHtml(it.source || 'Google News')}</span>
+                  ${it.published_at_vn ? `<span>• ${escapeHtml(it.published_at_vn)}</span>` : ''}
+                </div>
+              </a>
+            `).join('')
+          : `<div class="notice">Chưa có bài viết trong mục này. Chạy GitHub Actions hoặc dùng các liên kết tra cứu trực tiếp ngay bên dưới.</div>`;
+
+        document.getElementById('quickSearchLinks').innerHTML = QUICK_SEARCH_LINKS.map((l) => `
+          <a class="btn sm" href="https://news.google.com/search?q=${encodeURIComponent(l.q)}&hl=vi&gl=VN&ceid=VN:vi" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>
+        `).join('');
+      }
+
+      function renderCalendar() {
+        const key = selectedCalKey;
+        const wd = dateKeyToWeekday(key);
+        const displayWd = selectedWeekdayOverride !== null ? selectedWeekdayOverride : wd;
+        const lunar = getLunarInfo(key);
+        const sp = WEEKDAY_SPIRITUAL[displayWd];
+        const num = getNumerology(state.profile.dob, key);
+
+        document.getElementById('calDateInput').value = key;
+        document.getElementById('calHeaderTitle').textContent = `${WEEKDAYS_VI[wd]}, ${formatVN(key)}`;
+
+        document.getElementById('calKvGrid').innerHTML = `
+          <div class="kv-box">
+            <div class="kv-k">Âm lịch (UTC+7)</div>
+            <div class="kv-v tabular">${lunar.lunarText}</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-k">Ngày / Tháng / Năm Can Chi</div>
+            <div class="kv-v">${lunar.canChiDay}</div>
+            <div class="small muted">Tháng ${lunar.canChiMonth} • Năm ${lunar.canChiYear}</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-k">12 Thần & Ngũ hành Can</div>
+            <div class="kv-v">${lunar.dayThan.name} (${lunar.dayThan.good ? 'Hoàng Đạo' : 'Hắc Đạo'})</div>
+            <div class="small muted">Hành Can ngày: ${lunar.canElement}</div>
+          </div>
+          <div class="kv-box">
+            <div class="kv-k">Trực ngày</div>
+            <div class="kv-v">Trực ${lunar.trucName}</div>
+            <div class="small muted">${escapeHtml(lunar.trucDesc)}</div>
+          </div>
+        `;
+        document.getElementById('calTechNote').innerHTML = `<strong>Giờ Hoàng Đạo ngày ${lunar.canChiDay}:</strong> ${lunar.goodHours.map((h) => `<span class="badge good" style="margin:2px">${escapeHtml(h)}</span>`).join(' ')}`;
+
+        // Weekday strip T2 -> CN (order: 1,2,3,4,5,6,0)
+        document.getElementById('weekdayStrip').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => `
+          <button class="wd-pill ${displayWd === d ? 'active' : ''}" type="button" data-wd="${d}">${WEEKDAYS_SHORT[d]}</button>
+        `).join('');
+
+        document.getElementById('weekdayDetailTitle').textContent = `${sp.name} — ${sp.planet}`;
+        document.getElementById('weekdayDetailBody').innerHTML = `
+          <div class="row mb-8">
+            <span class="badge">Năng lượng: ${escapeHtml(sp.energy)}</span>
+          </div>
+          <div class="small muted mb-8"><strong>Màu gợi ý:</strong> ${escapeHtml(sp.color)}</div>
+          <div class="small"><strong>Việc nên làm:</strong></div>
+          <ul class="info-list">${sp.doList.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+          <div class="small mt-8"><strong>Việc nên tránh:</strong></div>
+          <ul class="info-list">${sp.avoidList.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+          <div class="notice mt-12"><strong>Góc tâm linh & chiêm nghiệm:</strong> ${escapeHtml(sp.spiritual)}</div>
+        `;
+
+        // Numerology
+        document.getElementById('numSub').textContent = `Ngày sinh: ${formatVN(state.profile.dob)} • Đang xét: ${formatVN(key)}`;
+        document.getElementById('numKvGrid').innerHTML = `
+          <div class="kv-box"><div class="kv-k">Số chủ đạo</div><div class="kv-v tabular">${num.lifePathLabel}</div></div>
+          <div class="kv-box"><div class="kv-k">Năm cá nhân</div><div class="kv-v tabular">${num.personalYear}</div></div>
+          <div class="kv-box"><div class="kv-k">Tháng cá nhân</div><div class="kv-v tabular">${num.personalMonth}</div></div>
+          <div class="kv-box"><div class="kv-k">Ngày cá nhân</div><div class="kv-v tabular">${num.personalDay}</div></div>
+        `;
+        document.getElementById('numDetailBody').innerHTML = `
+          <div class="notice"><strong>Ý nghĩa Ngày cá nhân ${num.personalDay}:</strong> ${escapeHtml(num.dayMeaning)}</div>
+          <div class="small muted mt-8">Số chủ đạo ${escapeHtml(num.lifePathLabel)}: ${escapeHtml(NUM_MEANINGS[num.lifePath] || '')}</div>
+        `;
+      }
+
+      function renderHistoryTable() {
+        const today = state.activeDateKey;
+        const rows = [];
+        for (let i = 0; i < 30; i++) {
+          const k = shiftDateKey(today, -i);
+          const c = dayCounts(k);
+          rows.push(`<tr>
+            <td class="tabular">${formatVN(k)}${i === 0 ? ' (nay)' : ''}</td>
+            <td class="tabular">${c.hDone}/${c.hMax}</td>
+            <td class="tabular">${c.jDone}/${c.jMax}</td>
+            <td class="tabular">${c.wDone}/${c.wMax}</td>
+          </tr>`);
+        }
+        document.getElementById('historyTableBody').innerHTML = rows.join('');
+      }
+
+      function renderAll() {
+        applyTheme();
+        buildNav();
+        updateClock();
+        renderOverview();
+        renderJapanese();
+        renderWorkout();
+        renderJapanTab();
+        renderCalendar();
+      }
+
+      /* ===========================================================
+         8. NEWS LOADER (data/news.json updated by GitHub Actions)
+         =========================================================== */
+      async function loadNewsData(notify = false) {
+        if (window.location.protocol === 'file:') {
+          newsData = null;
+          newsLoadError = 'Đang mở trực tiếp file trên máy (file://) nên trình duyệt chặn đọc data/news.json. Hãy mở qua link GitHub Pages để tin tự cập nhật.';
+          renderOverview();
+          renderJapanTab();
+          return;
+        }
+        try {
+          const resp = await fetch(`./data/news.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const payload = await resp.json();
+          newsData = payload;
+          newsLoadError = null;
+          if (notify) showToast('Đã tải lại data/news.json.');
+        } catch (err) {
+          newsLoadError = `Không tải được data/news.json (${err.message}). Kiểm tra file đã có trong repo GitHub chưa.`;
+          if (notify) showToast('Không tải được file tin tức.');
+        }
+        renderOverview();
+        renderJapanTab();
+      }
+
+      /* ===========================================================
+         9. WORKOUT REST TIMER (Web Audio API)
+         =========================================================== */
+      function renderTimer() {
+        const m = Math.floor(timerLeft / 60);
+        const s = timerLeft % 60;
+        document.getElementById('timerDisplay').textContent = `${pad2(m)}:${pad2(s)}`;
+        document.getElementById('timerStartBtn').textContent = timerInterval ? 'Tạm dừng' : 'Bắt đầu';
+      }
+
+      function initAudio() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC && !audioCtx) audioCtx = new AC();
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        } catch {}
+      }
+
+      function playBeep() {
+        try {
+          initAudio();
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 660;
+          gain.gain.value = 0.14;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+          if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
+        } catch {}
+      }
+
+      /* ===========================================================
+         10. MODAL & EVENTS
+         =========================================================== */
+      function openSettings() {
+        document.getElementById('setName').value = state.profile.name || 'Vũ';
+        document.getElementById('setDob').value = state.profile.dob || '2007-06-07';
+        document.getElementById('setJapanTarget').value = state.profile.japanTarget || '2028-06-01';
+        renderHistoryTable();
+        document.getElementById('settingsModal').classList.add('open');
+      }
+
+      function closeSettings() {
+        document.getElementById('settingsModal').classList.remove('open');
+      }
+
+      // Global delegated click handlers
+      document.addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
+
+        const goTab = e.target.closest('[data-go-tab]');
+        if (goTab) { switchTab(goTab.dataset.goTab); return; }
+
+        const delDef = e.target.closest('[data-del-def]');
+        if (delDef) {
+          const listKey = delDef.dataset.delDef;
+          const id = delDef.dataset.id;
+          state[listKey] = state[listKey].filter((x) => x.id !== id);
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const lessonBtn = e.target.closest('[data-lesson]');
+        if (lessonBtn) {
+          const k = lessonBtn.dataset.lesson;
+          state.jpLessons[k] = !state.jpLessons[k];
+          saveState();
+          renderJapanese();
+          renderOverview();
+          return;
+        }
+
+        const vocabBtn = e.target.closest('[data-toggle-vocab]');
+        if (vocabBtn) {
+          const id = vocabBtn.dataset.toggleVocab;
+          state.vocabLearned[id] = !state.vocabLearned[id];
+          saveState();
+          renderJapanese();
+          renderOverview();
+          return;
+        }
+
+        const delVocab = e.target.closest('[data-del-vocab]');
+        if (delVocab) {
+          const id = delVocab.dataset.delVocab;
+          state.customVocab = state.customVocab.filter((x) => x.id !== id);
+          delete state.vocabLearned[id];
+          saveState();
+          renderJapanese();
+          renderOverview();
+          return;
+        }
+
+        const delMs = e.target.closest('[data-del-milestone]');
+        if (delMs) {
+          const id = delMs.dataset.delMilestone;
+          state.japanMilestones = state.japanMilestones.filter((x) => x.id !== id);
+          saveState();
+          renderJapanTab();
+          return;
+        }
+
+        const catBtn = e.target.closest('[data-news-cat]');
+        if (catBtn) {
+          activeNewsCat = catBtn.dataset.newsCat;
+          renderJapanTab();
+          return;
+        }
+
+        const wdBtn = e.target.closest('[data-wd]');
+        if (wdBtn) {
+          selectedWeekdayOverride = Number(wdBtn.dataset.wd);
+          renderCalendar();
+          return;
+        }
+
+        const preset = e.target.closest('[data-sec]');
+        if (preset) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerTotal = Number(preset.dataset.sec);
+          timerLeft = timerTotal;
+          document.querySelectorAll('#timerPresets .chip').forEach((c) => c.classList.remove('active'));
+          preset.classList.add('active');
+          renderTimer();
+          return;
+        }
+      });
+
+      // Delegated checkbox changes
+      document.addEventListener('change', (e) => {
+        const el = e.target;
+        if (el.matches('input[type="checkbox"][data-scope]')) {
+          const scope = el.dataset.scope;
+          const id = el.dataset.id;
+          const log = ensureLog(state.activeDateKey);
+          log[scope][id] = el.checked;
+          saveState();
+          renderOverview();
+          if (scope === 'japanese') renderJapanese();
+          if (scope === 'workout') renderWorkout();
+          return;
+        }
+        if (el.matches('input[type="checkbox"][data-milestone]')) {
+          const id = el.dataset.milestone;
+          const item = state.japanMilestones.find((m) => m.id === id);
+          if (item) {
+            item.done = el.checked;
+            saveState();
+            renderJapanTab();
+          }
+          return;
+        }
+      });
+
+      // Forms
+      document.getElementById('addHabitForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newHabitInput');
+        const val = input.value.trim();
+        if (!val) return;
+        state.habitDefs.push({ id: uid('h'), label: val });
+        input.value = '';
+        saveState();
+        renderOverview();
+      });
+
+      document.getElementById('addJpDailyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newJpDailyInput');
+        const val = input.value.trim();
+        if (!val) return;
+        state.jpDailyDefs.push({ id: uid('jd'), label: val });
+        input.value = '';
+        saveState();
+        renderJapanese();
+        renderOverview();
+      });
+
+      document.getElementById('addWorkoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newWorkoutInput');
+        const val = input.value.trim();
+        if (!val) return;
+        state.workoutDefs.push({ id: uid('w'), label: val });
+        input.value = '';
+        saveState();
+        renderWorkout();
+        renderOverview();
+      });
+
+      document.getElementById('addMilestoneForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newMilestoneInput');
+        const val = input.value.trim();
+        if (!val) return;
+        state.japanMilestones.push({ id: uid('m'), label: val, done: false });
+        input.value = '';
+        saveState();
+        renderJapanTab();
+      });
+
+      document.getElementById('addVocabForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const kana = document.getElementById('vocabKanaInput').value.trim();
+        const romaji = document.getElementById('vocabRomajiInput').value.trim();
+        const vi = document.getElementById('vocabViInput').value.trim();
+        if (!kana || !romaji || !vi) return;
+        state.customVocab.push({ id: uid('vc'), kana, romaji, vi });
+        document.getElementById('vocabKanaInput').value = '';
+        document.getElementById('vocabRomajiInput').value = '';
+        document.getElementById('vocabViInput').value = '';
+        saveState();
+        renderJapanese();
+        renderOverview();
+        showToast('Đã lưu từ vựng mới.');
+      });
+
+      // Flashcard interactions
+      const flipFlash = () => {
+        flashFlipped = !flashFlipped;
+        renderJapanese();
+      };
+      document.getElementById('flashcardBox').addEventListener('click', flipFlash);
+      document.getElementById('flashcardBox').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipFlash(); }
+      });
+      document.getElementById('flashPrevBtn').addEventListener('click', () => {
+        flashIdx--;
+        flashFlipped = false;
+        renderJapanese();
+      });
+      document.getElementById('flashNextBtn').addEventListener('click', () => {
+        flashIdx++;
+        flashFlipped = false;
+        renderJapanese();
+      });
+      document.getElementById('flashMarkBtn').addEventListener('click', () => {
+        const list = allVocab();
+        const cur = list[flashIdx];
+        if (!cur) return;
+        state.vocabLearned[cur.id] = !state.vocabLearned[cur.id];
+        saveState();
+        renderJapanese();
+        renderOverview();
+      });
+
+      // Workout note autosave
+      let noteTimer = null;
+      document.getElementById('workoutNoteInput').addEventListener('input', (e) => {
+        const val = e.target.value;
+        document.getElementById('workoutNoteSaved').textContent = 'Đang lưu...';
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => {
+          ensureLog(state.activeDateKey).workoutNote = val;
+          saveState();
+          document.getElementById('workoutNoteSaved').textContent = `Đã lưu (${getVnParts().displayTime})`;
+        }, 300);
+      });
+
+      // Timer controls
+      document.getElementById('timerStartBtn').addEventListener('click', () => {
+        initAudio();
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        } else {
+          if (timerLeft <= 0) timerLeft = timerTotal;
+          timerInterval = setInterval(() => {
+            timerLeft--;
+            if (timerLeft <= 0) {
+              timerLeft = 0;
+              clearInterval(timerInterval);
+              timerInterval = null;
+              playBeep();
+              showToast('Hết giờ nghỉ.');
+            }
+            renderTimer();
+          }, 1000);
+        }
+        renderTimer();
+      });
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerLeft = timerTotal;
+        renderTimer();
+      });
+
+      // Calendar controls
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        selectedCalKey = shiftDateKey(selectedCalKey, -1);
+        selectedWeekdayOverride = null;
+        renderCalendar();
+      });
+      document.getElementById('calTodayBtn').addEventListener('click', () => {
+        selectedCalKey = getVnParts().dateKey;
+        selectedWeekdayOverride = null;
+        renderCalendar();
+      });
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        selectedCalKey = shiftDateKey(selectedCalKey, 1);
+        selectedWeekdayOverride = null;
+        renderCalendar();
+      });
+      document.getElementById('calDateInput').addEventListener('change', (e) => {
+        if (e.target.value) {
+          selectedCalKey = e.target.value;
+          selectedWeekdayOverride = null;
+          renderCalendar();
+        }
+      });
+
+      // News reload
+      document.getElementById('reloadNewsBtn').addEventListener('click', () => loadNewsData(true));
+
+      // Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.profile.theme = state.profile.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      // Modal controls
+      document.getElementById('sidebarSettingsBtn').addEventListener('click', openSettings);
+      document.getElementById('mobileSettingsBtn').addEventListener('click', openSettings);
+      document.getElementById('openHistoryBtn').addEventListener('click', openSettings);
+      document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+      document.getElementById('settingsModal').addEventListener('click', (e) => {
+        if (e.target.id === 'settingsModal') closeSettings();
+      });
+
+      document.getElementById('profileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.profile.name = document.getElementById('setName').value.trim() || 'Vũ';
+        if (document.getElementById('setDob').value) state.profile.dob = document.getElementById('setDob').value;
+        if (document.getElementById('setJapanTarget').value) state.profile.japanTarget = document.getElementById('setJapanTarget').value;
+        saveState();
+        renderAll();
+        showToast('Đã lưu cài đặt.');
+      });
+
+      // Export JSON
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `vu-hub-backup-${getVnParts().dateKey}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Đã xuất file backup JSON.');
+      });
+
+      // Import JSON
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result));
+            if (!data || typeof data !== 'object' || !data.profile || !data.dailyLogs) {
+              throw new Error('File không đúng định dạng Vũ Hub.');
+            }
+            const base = defaultState();
+            state = {
+              ...base,
+              ...data,
+              profile: { ...base.profile, ...data.profile },
+              activeDateKey: getVnParts().dateKey
+            };
+            saveState();
+            renderAll();
+            renderHistoryTable();
+            showToast('Đã nhập dữ liệu thành công.');
+          } catch (err) {
+            showToast(`Lỗi nhập JSON: ${err.message}`);
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Reset today
+      document.getElementById('resetTodayBtn').addEventListener('click', () => {
+        if (!confirm(`Đặt lại toàn bộ ô tích riêng ngày hôm nay (${formatVN(state.activeDateKey)})? Lịch sử các ngày trước vẫn giữ nguyên.`)) return;
+        state.dailyLogs[state.activeDateKey] = { habits: {}, japanese: {}, workout: {}, workoutNote: '' };
+        saveState();
+        renderAll();
+        renderHistoryTable();
+        showToast('Đã đặt lại hôm nay.');
+      });
+
+      // Wipe all
+      document.getElementById('wipeAllBtn').addEventListener('click', () => {
+        if (!confirm('Xóa toàn bộ dữ liệu trên trình duyệt này? Nên xuất JSON trước khi xóa.')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        state = defaultState();
+        saveState();
+        renderAll();
+        renderHistoryTable();
+        showToast('Đã đặt lại toàn bộ về mặc định.');
+      });
+
+      /* ===========================================================
+         11. BOOT
+         =========================================================== */
+      ensureLog(state.activeDateKey);
+      renderAll();
+      renderTimer();
+      loadNewsData(false);
+
+      setInterval(updateClock, 1000);
+      setInterval(checkDateRollover, 15000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          checkDateRollover();
+          updateClock();
+        }
+      });
+      window.addEventListener('focus', checkDateRollover);
+    })();
+  </script>
+</body>
+</html>
