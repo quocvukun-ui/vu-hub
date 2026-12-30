@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Vu Hub">
+  <rect width="192" height="192" rx="40" fill="#18181b"/>
+  <rect x="14" y="14" width="164" height="164" rx="28" fill="none" stroke="#3f3f46" stroke-width="2.5"/>
+  <!-- Minimalist geometric V + H monogram -->
+  <path d="M44 62 L66 130 L88 62" fill="none" stroke="#fafafa" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 62 L108 130 M148 62 L148 130 M108 96 L148 96" fill="none" stroke="#fafafa" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
