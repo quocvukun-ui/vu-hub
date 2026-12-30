@@ -1,0 +1,37 @@
+name: Cập nhật hằng ngày
+
+on:
+  schedule:
+    # 00:05 UTC = 07:05 sáng giờ Việt Nam (UTC+7) mỗi ngày
+    - cron: '5 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tải mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Thiết lập Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Lấy tin tức & tỷ giá JPY/VND
+        run: python scripts/update_daily.py
+
+      - name: Lưu thay đổi vào GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          if git diff --staged --quiet; then
+            echo "Không có thay đổi mới trong data/news.json."
+          else
+            git commit -m "chore: cap nhat tin tuc hang ngay $(date -u +'%Y-%m-%d')"
+            git push
+          fi
