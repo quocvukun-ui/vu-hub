@@ -2494,7 +2494,7 @@
 
       // Export JSON
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ ...state, extra: JSON.parse(localStorage.getItem('vuhub-extra') || 'null') }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -2517,6 +2517,8 @@
             if (!data || typeof data !== 'object' || !data.profile || !data.dailyLogs) {
               throw new Error('File không đúng định dạng Vũ Hub.');
             }
+            if (data.extra) { localStorage.setItem('vuhub-extra', JSON.stringify(data.extra)); window.dispatchEvent(new Event('vuhub-extra')); }
+            delete data.extra;
             const base = defaultState();
             state = {
               ...base,
@@ -2551,6 +2553,8 @@
       document.getElementById('wipeAllBtn').addEventListener('click', () => {
         if (!confirm('Xóa toàn bộ dữ liệu trên trình duyệt này? Nên xuất JSON trước khi xóa.')) return;
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem('vuhub-extra');
+        window.dispatchEvent(new Event('vuhub-extra'));
         state = defaultState();
         saveState();
         renderAll();
@@ -2577,6 +2581,8 @@
       window.addEventListener('focus', checkDateRollover);
     })();
   </script>
-<script src="kana-game.js"></script>
+<script src="kana-game.js?v=4"></script>
+<script src="extras.js?v=5"></script>
+<script src="theme.js?v=6"></script>
 </body>
 </html>
