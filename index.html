@@ -2506,7 +2506,7 @@
 
       // Export JSON
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify({ ...state, extra: JSON.parse(localStorage.getItem('vuhub-extra') || 'null') }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ ...state, extra: JSON.parse(localStorage.getItem('vuhub-extra') || 'null'), nihongo: JSON.parse(localStorage.getItem('vuhub-nihongo') || 'null') }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -2529,6 +2529,7 @@
             if (!data || typeof data !== 'object' || !data.profile || !data.dailyLogs) {
               throw new Error('File không đúng định dạng Vũ Hub.');
             }
+            if (data.nihongo) { localStorage.setItem('vuhub-nihongo', JSON.stringify(data.nihongo)); window.dispatchEvent(new Event('vuhub-nihongo')); }
             if (data.extra) { localStorage.setItem('vuhub-extra', JSON.stringify(data.extra)); window.dispatchEvent(new Event('vuhub-extra')); }
             delete data.extra;
             const base = defaultState();
@@ -2566,6 +2567,8 @@
         if (!confirm('Xóa toàn bộ dữ liệu trên trình duyệt này? Nên xuất JSON trước khi xóa.')) return;
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem('vuhub-extra');
+        localStorage.removeItem('vuhub-nihongo');
+        window.dispatchEvent(new Event('vuhub-nihongo'));
         window.dispatchEvent(new Event('vuhub-extra'));
         state = defaultState();
         saveState();
@@ -2594,6 +2597,7 @@
     })();
   </script>
 <script src="kana-game.js?v=4"></script>
+<script src="nihongo.js?v=1"></script>
 <script src="extras.js?v=18"></script>
 <script src="theme.js?v=17"></script>
 <script src="journal.js?v=19"></script>
