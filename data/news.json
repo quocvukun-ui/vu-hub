@@ -1,46 +1,158 @@
 {
-  "updated_at": "2026-12-31T07:56:24.308143+07:00",
-  "jpy_vnd": 159.72,
-  "news": [
+  "schema_version": 1,
+  "status": "ok",
+  "updated_at_vn": "31/12/2026 20:29 UTC+7",
+  "date_vn": "2026-12-31",
+  "weekday_vi": "Thứ Năm",
+  "jpy_vnd_rate": 159.72,
+  "jpy_rate_source": "open.er-api.com (tỷ giá tham khảo)",
+  "jpy_rate_updated_at": "Thu, 31 Dec 2026 00:02:31 +0000",
+  "items": [
     {
-      "title": "Doanh nghiệp chật vật tìm lao động đi Nhật - VnExpress",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMVdaYzNLS0c3cXRUcV82SVJkU1RZaEVyLWJDSzhHS1VlWXFOcldIbXlHQ3JEWXlpTmZNMDYxNzgwNWg1MXUzOGVCUnNyLXNoTUtsSmZqVHpneDczcXV2RWF5Vlo1Z1JndTlaR1hUOFU4bWFueGQzWS1WVy1hYnRVMUdJcw?oc=5",
-      "published": "Fri, 30 Oct 2026 07:00:00 GMT"
+      "category": "japan_general",
+      "category_label": "Nhật Bản chung",
+      "title": "Công nghệ Nhật Bản lần đầu được ứng dụng tại cây cầu “khó làm và chưa từng có trên thế giới”, doanh nghiệp Việt đảm nhận thi công",
+      "source": "tin.skydoor.net",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdEdLY1BPWkxrdG9zTTNaaW5NV2tjaHJJQ3pkYzAyS2c4MkhRVE1CR2duVWNpUGVSSlZ5Q3pnMnFDUWxuVkEySEgyYzhuZFF5UFo1NDNUSHp6ZUM4b0lDckphZzluQ01FQ0t0WUI4V3JNbnhRUUN3R25famhtOU5rXzQ5dFdWSnE5RFppVFVVLTNSSEFhMzVjb0NlT3RrV3VyMGV1dFdkVUxrUQ?oc=5",
+      "published_at_vn": "31/12/2026 19:29"
     },
     {
-      "title": "Đà Nẵng xúc tiến đưa người lao động đi làm việc tại Nhật Bản - Báo Đà Nẵng",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQX3JFOUNlT19LQy1qMk1fT1NuU1hLYmRNdEM1NFh4Z2VaU2ZnTlotMWhIaVJIMGdRd01ZejJ3SGFSamN2SWJ4TFozVmtsVFNlV1NWX0dFLUthT3VFOUFNUmdaN2R3NXJabGYyUGR3T0xQVHk0bThkLV9LRU5xcHJnampnR3VsQl9kLUFNUDlLZjNmdjZoeUYya0hB?oc=5",
-      "published": "Mon, 21 Dec 2026 12:05:01 GMT"
+      "category": "japan_general",
+      "category_label": "Nhật Bản chung",
+      "title": "Xây dựng cơ chế chuyên biệt hỗ trợ thủ công truyền thống",
+      "source": "Báo Nhân Dân điện tử",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORXBQRTl1RkViUEFBUEx1aWNFMlNKalFPSnIzZVZIRkVyXzV0NWdQYWVnSXdTSVduQ2lXZ0NIZzNIM0EtMUNnNHoySGgxRDk2NktfZ0s3dkd4aEllNGZYTHhxbXRFZXBuZnNpSHF0azhLdEx4M2FXaXZ4Zjh2dHJEdnBMQzJ4N1laTXZXTlhXTUItUnVNaEJJ?oc=5",
+      "published_at_vn": "31/12/2026 16:21"
     },
     {
-      "title": "Cà Mau đặt mục tiêu đưa 1.000 lao động đi làm việc ở nước ngoài năm 2027 - Laodong.vn",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcFBNRlJLU1lUWWtJTWg1VnpjR2RJUVI5bVdxQk01LUdwMUtIeFpWRjZxbFdHSzE0c0RiTFd2ZWRreTY3ZUNjdkVIWDhVaXQ2SGliYWRGeFF0aUNHNHVSSGZlcDJGdmRPY2NUenE2SUktZl94Rnk3R1ktTDVMVlZBc09XbmFYVjNmSTJ3WXdhQVE2ZFpDUk95U1lnanhCM3VndDctb0RneXBVRUVmZEczanBB?oc=5",
-      "published": "Wed, 23 Dec 2026 00:30:00 GMT"
+      "category": "japan_general",
+      "category_label": "Nhật Bản chung",
+      "title": "Nỗi sợ bị AI thay thế là 'từ của năm' ở Nhật Bản",
+      "source": "Cổng tri thức Thánh Gióng",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUnRqUWhFWWdUNFhBcENGZHlmSnlCUzUwdE1CdWVQTjlweFZKWWpCTExnbHJPRDdrU3A5bGZyem8xU2ZFbmwyLWlheEhmUUZMRTV3QVRvZzVrWU5GVnJWUHdfT2RRbzMzc3RjNG1RUE5VUV9vbnZXdFEweGk1ZWpaMzdwdV9QZw?oc=5",
+      "published_at_vn": "31/12/2026 11:25"
     },
     {
-      "title": "Vì sao nhiều người Nhật lên tiếng về Quyết định 44 của Việt Nam? - BBC",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE96eGQ2N3NlUHBYOVBOaHpNRDhUVm9Mc3BmYmJFdFg0VktpdERlNjAxdml4TFNuQXpSMDE1Q2Jqbmp4UzZfNEdmNE0yaDI0Rk5WUERnZTBYanF6dVJTMHhtVmlmNNIBaEFVX3lxTE02bnNHSFFEeDVmWmhUV05udlg1dUZEdk8tV04xa3lrSDFhWFBIUGpCYkVqYm1RTHhYWGNjMHE4V1FpeDlGTC0wSmMzQ29DR095dlVfOXRmWFRZNF8wRzN5UmpVYmNlRWVT?oc=5",
-      "published": "Sun, 20 Dec 2026 08:00:00 GMT"
+      "category": "yen_economy",
+      "category_label": "Tỷ giá & Kinh tế Nhật",
+      "title": "Tỷ giá Yên Nhật hôm nay 31/12/2026: Yên Nhật lùi quanh 162 USD/JPY, chịu sức ép từ lợi suất Mỹ",
+      "source": "Tạp chí Doanh nghiệp và Hội nhập",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWFFUMkNHSXNpelRIVVlISXFkUkhsZUthN1FnZktRM0k4WHVxOFBiV2trNHpxdkxSLTU2bTJPYzFfc1VPZkZVMkMwNXllQUszR0RaVnNnbDBCM1JtSlRYQUNpQkNobVBYczNIckNaOHpncHBBRDczNFRVRVYyR3Ezcm9EbGhMenhfNVJZcm1IRm4yWDJ1MjZaaS1Ea1ViTDRCaDA4UkhYVU50QWlBN2wxT3BRRVN3Qk0zWnRqTGxoTnVfU1Z4bFJiVkdKVQ?oc=5",
+      "published_at_vn": "31/12/2026 11:02"
     },
     {
-      "title": "Bộ Nội vụ đề xuất giảm chi phí cho lao động đi làm việc ở nước ngoài - VnEconomy",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQd18zelRvRVpsMHdJLVdtSFZTYTVCQnZSZnQ5elNpUG9xY2piLVhvV2JUV1hqOUpnX0ZaRVZKRUoyZHU1elIzN0I5bWM3SGt6cS10YW5ZNEZNX1ZBdm5ISm1iX1RTeHp6Y0ZuLWNPREVuVmhmQlZEaXAyTnZfc1paWng5ckFMQjFpTWRzc2lkQk9yWWRVR05pUg?oc=5",
-      "published": "Wed, 16 Dec 2026 08:00:00 GMT"
+      "category": "japan_general",
+      "category_label": "Nhật Bản chung",
+      "title": "Sức hút của những giá trị nguyên bản",
+      "source": "Báo Cần Thơ",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1MTEdZT0Z6SGJCUGtIODcxcThqSGthaGZBblEzZVphbHBJWjBZNXd0NmIyOGtHWU85Q0NGSkVWNHdqYUF6eklyYl8xb0JGRWowR185ekZqU1RmZVBWS2Y0RXVQeHlTVGJ5R2VVWnV5cTBaWTFPM3o3dTlhMnNDQmM?oc=5",
+      "published_at_vn": "31/12/2026 10:19"
     },
     {
-      "title": "Japan’s yen continues slide, nearing low that triggered intervention - Al Jazeera",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUW4zZTRDNmF0UkpHSXFDSVVMU3YyU0hTRUw1NkN6N3lpN2ticllkZHdaWkVzaGU4a0t1eEVQUC0tNVc1S0tOOGlSWVhJUnpMSVJUckhJSy1sVTVwWEFoV0hHY1ljV1dCQTRHa3pseXhoQUl0UEl4Wkx6U3JKckpuSUZ5SGRDOWxrRjNkS0JHNkx1RzV1X3E3b3J2dG9lMDB3RU5NOG0tdjRqY3JqNGtsbdIBtgFBVV95cUxQbVA4U29wR3l2THlFcU9zY0RiLWRtdWpTVWZUMDk2NXZ6NDhtOFpkQUpqVW51dXdjQjFCbGY5MmJ5VjVWQUljTmtRRENzaFRWSDhqYVdUZnRWSXRieUtWNDg1NGl6bkRCOUlfZGhEcHV5R0RtMWk2M25CR2Q5bGJvejl1b21CUGNkRFJkNlo3enI4MWZzS2hiMlB5c1U2MjdtRXE4cUQyN2tHbE5NUWJNMlpZSkU0UQ?oc=5",
-      "published": "Wed, 16 Dec 2026 08:00:00 GMT"
+      "category": "yen_economy",
+      "category_label": "Tỷ giá & Kinh tế Nhật",
+      "title": "Tỷ giá USD hôm nay 31/12: Tỷ giá trung tâm tiếp tục tăng",
+      "source": "Thể Thao 247",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMnVkOHhkSW1lbWV4NTU4OHU3dEhfWnVIVEdyTnJoNFl1TGdTdWV0bE5WbGN4Mlc3d004bE5vVkZicmw5RzhTY0QzaWFzeGlGT3U5V0lRTVE0VFJVRW5pYVNnamdJTzd6Z3B6elFiRFh5ek1OOEZXZFBFOERFd2daSnJKMlh3X0xDSWJ1U2xsd0JSaFlGTGg3M3RkTGxHZ1lY?oc=5",
+      "published_at_vn": "31/12/2026 09:36"
     },
     {
-      "title": "Bank of Japan debated inflationary impact of weak yen, December summary shows - Reuters",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdTM2TEZzNWpBaDE1bkJ0azZRUDNrUzJ1QkxVVGQwcVFVeU5QcDFnQU5LcmlhbFJsZlVVa2oyemQ0SG15TXA4NXlEQUNXMHBKS09rVE1ZbzJIbmQ5bFk5WHZKT0FhZEx1YW1leXZ4SThQbDk0eDJuZ2gxdUtjSmtfYV9uQ0MzWkU1T2p5VUxMaU91X0VhdzN1N1ZPVWNEQ25Xdmd0MC1IMGZZek5rdzZ1U1dYcGdDWjA?oc=5",
-      "published": "Mon, 28 Dec 2026 00:15:00 GMT"
+      "category": "yen_economy",
+      "category_label": "Tỷ giá & Kinh tế Nhật",
+      "title": "Tỷ giá USD hôm nay 31/12/2026: Vietcombank bán ra 26.140 đồng",
+      "source": "Tạp chí Doanh nghiệp & Kinh tế xanh",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcWF0Yi1SdncxOFp2UUJZcUFLRFpIOUYyY2R6UktlanBWZFAzWl9pS014NThIaTd6ZDN4N1RYMk1ucnpCSUNQTmJLTmlLblRmSXRySHVZd2RSaEpDQnRQZE81QnFjR0hXeHNTNnExUXp4R2MzU1A0SDZsVV9zTTFidnBaNUo0azBwWU1FZEpFT0tNZEViUmdYZTZMeGo2WXVCamt5bw?oc=5",
+      "published_at_vn": "31/12/2026 07:33"
     },
     {
-      "title": "Yen’s sudden spike puts traders on alert for intervention - The Japan Times",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5JX2R1QW0zanEtUWszblJORUF0bnpNMTREaDBFNEZjbXJkVkF3dXViVkVMT1FPUE9NSjVaZjBzc0p1V0s2S1AydURtNnQ2WUttd1hGZWhMdU1IZXdUS214YWl0Wnc2TVFaQlJ3RS12V2JEc0FSdThxQTNxQjc3c1E?oc=5",
-      "published": "Wed, 30 Dec 2026 06:59:00 GMT"
+      "category": "yen_economy",
+      "category_label": "Tỷ giá & Kinh tế Nhật",
+      "title": "Tỷ giá ngoại tệ hôm nay 31/12: USD giữ đà tăng sau biên bản Fed",
+      "source": "Tạp chí Thương trường",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNUpSNFU1eFBsODBPMEpqWkxJYUp6T2x2VEM1ajNVSnFLekNlTHRKYTJBWVRoYlNReFotYnBRcGM3MU5vbi15Z1U3SzNZTUtTTzVYZnRUb3VPTkkxdWl2ZHhuTFhFVEVDOVlBeTdOMnNCRjBaY1FVdG9JbDJiNFhjR1BwUTlDdjlQZVpoZC1pSmMydElwdzFUZ2t3akY1NjlnOF85WFhvWHR6dw?oc=5",
+      "published_at_vn": "31/12/2026 07:22"
+    },
+    {
+      "category": "yen_economy",
+      "category_label": "Tỷ giá & Kinh tế Nhật",
+      "title": "Tỷ giá USD hôm nay 31/12/2026: Đồng USD áp sát đỉnh 22 tháng, Fed phát tín hiệu tăng lãi suất",
+      "source": "Tạp chí Doanh nghiệp và Hội nhập",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPVk1xS0hmQ1JmUDVRdFFkOFpqT1ZPR2k5TzVzUkM2aTZNR2JZdDBNaXZrRmFheVF0YnJzRGRSZTQ2c29SRGhHSWlJTUJ1QUxWUUdSb0pGQWdXMDJxR3BuOGFzZXVHWGQ2OFlyMWRYOU1XZHRpYWhGQmk2dy1uZjRXRklFLXM3RzNJY1Z6YmhLLWhRNEw0cUVNZ3JxOGJ4aDZJdWF3cnBHbzBiWWlTUy0xNXl3OVl4Z1hHeTJZRFN3OFlBZWpwLU9sTzljRQ?oc=5",
+      "published_at_vn": "31/12/2026 07:00"
+    },
+    {
+      "category": "visa_policy",
+      "category_label": "Visa & Chính sách",
+      "title": "Du lịch Nhật Bản lập kỷ lục quốc tế nhưng hụt hơi tại Việt Nam",
+      "source": "Khoa học và Đời sống",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQWUQ4d0hlenhVaENJNVFDSjN1cVJLZkdNV28wVzNBMFBPc3M1c1pvQkYtMWQ1RmQydV8ycXRZSkZHdzNKVzFxNkJfdWdxR29GcTZyWDFYU3RTcTNiMlhCdFJzaTFqOGl5XzlqN1g5dDNHN0oyQ2s5R0U0SEZ5QmNSaVlRR0dTbzREUnBzM1Vrb2V0c1ZpU0Npa1dXcmVBYi0xTVI3LUR3Mkhod29u?oc=5",
+      "published_at_vn": "01/12/2026 15:00"
+    },
+    {
+      "category": "visa_policy",
+      "category_label": "Visa & Chính sách",
+      "title": "Cập nhật chi tiết 50 điểm đến không yêu cầu công dân Việt Nam xin visa trước",
+      "source": "Người Quan Sát",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOY1RRNWRNYXh4YmsxeDNmZEJLa1E4Z2lfSUNqZm5mOTgwWUdoVG1id3R0XzhuVktEMXVLM3l6UUdZeDUwcnRYakJNTVNWSGtQYXFtU3RVVzZOcUlTR0h4NDQzS0pXdVMyMkdlNHRtYXpUcFdrRURuNWRwVW1ZVFJLWlZQc0tiT0E0OXZtNG41Um82ODRTMFF5TXZ5ckRPYnlFSHF5T3h6VTJZWVhfN3NuSWpR?oc=5",
+      "published_at_vn": "30/11/2026 15:00"
+    },
+    {
+      "category": "visa_policy",
+      "category_label": "Visa & Chính sách",
+      "title": "Người dân có nhu cầu làm visa cần đặc biệt chú ý thông tin quan trọng này",
+      "source": "Gia đình & Xã hội",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRjg5ZGNJbEE2OUFzd1pVcy1RdFNVeXhEQzBjb1NiemY0Z1FaTGxadnVnTWVrY2laVjFETEhIcUxlSFo5VFBfekJKek1nTlk0a3B2ZE0wZkpxMDY3MG11eDVRM2ZONzlJbzFzWXVDNzNRVVBrb25HMUxxUmJ3ZHB4M3g1SVltNHhfQmJta0p6LVFBS05oY2lVUFhnUjNPRXg3RFdXZ1U5SzNiSG1BVkZ4eVVOaDVNSmxNTC03Wm9GQV9XdHk1RllfSW5R?oc=5",
+      "published_at_vn": "26/11/2026 15:00"
+    },
+    {
+      "category": "visa_policy",
+      "category_label": "Visa & Chính sách",
+      "title": "Người Việt thu nhập từ 8.000 USD/năm được xét visa Hàn Quốc nhiều lần",
+      "source": "Báo Dân trí",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNmNJeHVVc09yS2pCQzRqaTlLRFAzUXA4cEVLenRaZkRjYUItVVd2TzJWVElfekNMZUFUb2Fka2pUbVNNM29rVHZiMDcxQWZCcVZWRGNURktPOXZJZ2JOOFR3V2RRNUNRQjMtQTBFOGFrTUN5LUZNS3ZzTGh5eHU1TW9MTkp0QlR6cTFoNXRtS0pkajY5S3dWVWZvdm9QVE16U0M2UHk3UXlna3FBbS1nVGF5UGhFSmpWOHNj?oc=5",
+      "published_at_vn": "25/11/2026 15:00"
+    },
+    {
+      "category": "visa_policy",
+      "category_label": "Visa & Chính sách",
+      "title": "Đường bay thẳng và chính sách visa tạo cú hích cho du lịch Việt Nam-Trung Quốc",
+      "source": "Vietnam+ (VietnamPlus)",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOR2dXdU1MdXNsOFF1Y2laVS1TQ3RRcWhHVVkzWXVETDE1dVBMZWROcjlZZ1N2SThEVzVVcUR2bmFRT213eXlyR2JabGFLU2NGQUljRWk3dVFLUndkNDRnaThPYmp1dzAyWF9vRnRnWUtRVFRoMjRjMVFCTUFkTlhXbEtYNF9tb0dzaGxyal9RSUJZOF9nVHB3Z3hxSVpBU1dicmYybHlfOEVSY3hpZlhoTFJsa1FUNl9qMXlwdzNB?oc=5",
+      "published_at_vn": "16/11/2026 15:00"
+    },
+    {
+      "category": "visa_policy",
+      "category_label": "Visa & Chính sách",
+      "title": "Mở visa để du lịch rộng cửa bứt phá",
+      "source": "Thanh Niên",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTXphQjZUZUZMRXZqbGFjVUFZMW9tMTdGMHdYZVkyaEMyV2I1d1V0TDZmT3dZQ01QVS1PMWFWcEh2bmREcS16cUE4TlAwTGFXU1NyVFpqWDFNQzZmbFlQeVNZRWp0QmhleHNaRGZoTEtqYzFITmxpSUdBU05Bd1NTN2N2QVBGUQ?oc=5",
+      "published_at_vn": "11/11/2026 15:00"
+    },
+    {
+      "category": "auto_tokutei",
+      "category_label": "Ô tô & Tokutei",
+      "title": "🇯🇵 👥 Nhật Bản bổ sung lĩnh vực tiếp nhận lao động kỹ năng đặc định và triển khai chương trình mới",
+      "source": "Facebook",
+      "url": "https://news.google.com/rss/articles/CBMiigNBVV95cUxNR0J4VnJzckNUVGVKRDdHVXM4T29wNTBSbkFONnRZdXZlTDlzQVJrMmNaQzkwYmR4YUhHMXdaNjBub1NsVmZSRGdqUkJZM3IwWXM4U3RZVXcxRl9PUVJza3JqWlNHcjUtWnJaUUJWOWQybk1NdEFKYUVWbHQ3UnJ0TGZmMWFYQUZOWmRYMjQxbjRVbXdFdnQ1cVRiRGhrRkdNeENaZ3llNU9CcUdLbDB3azBnQWRtVWgtMGVOYzNxSXVNN2k0Z091UXY2OXRQMlQ0ZVlyaGE3c0VNUHdLSUxVekdrU1ljaWRLb19QUFpEemN0T2F1cXhvSDdKNmZRSFV6NUVtakFDWGVlU0s3TmNFSEM5WFBYRG5BcGFQYVh2LWdhNWNTVnMyN1N6bnVLRTNPZUxtWXlfMUVtdXoxY3FIRlpCeU9LWnRaNHpmbDBjRUdlUUhhM3J6R2tseXNfUU1QR25SMEJva2szS0NTbC1HUGlFN1QzYUpzN2JOWnl6VUZ1RjZTSmlyTXNn?oc=5",
+      "published_at_vn": "14/04/2026 14:00"
+    },
+    {
+      "category": "auto_tokutei",
+      "category_label": "Ô tô & Tokutei",
+      "title": "Sang Nhật làm hộ lý, cô gái Việt nhận 'thù lao' đặc biệt từ người bệnh cao tuổi",
+      "source": "Báo VietNamNet",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVzBoYjZ1cmtoUHRrUnpjUTB5cFYtSlBMaUlRM0U4UVVveG14TEVrNjIxZXNQNW5HQTltTnJnYnBxN3laSE5lZWJQUGd2MmFXUEtSOFpSUmNyS3NKdGZKSEcwSktyZVhNSVMwczR6M0VaYnZVV0ppR21PeW8tUjFrZ201X3FXVFdpWDRpWnRuVFNlYlRRWDVKRnFDaFhOWWEwbE51QmFBR2NKV2FndlpFWA?oc=5",
+      "published_at_vn": "24/10/2024 14:00"
+    },
+    {
+      "category": "auto_tokutei",
+      "category_label": "Ô tô & Tokutei",
+      "title": "FPT Software chi 125 tỷ đồng cho nhân sự ICT học tiếng Nhật",
+      "source": "Báo VietNamNet",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONHVFc1lZcEJsdUpBdGlqLXBPUEI2SW9majBKNEVzazRtcXdULXJGc1RQaXA5QW9xOHFna1ZrSlc3MHJaRm9fN1VfQTBEeW00ZW1qLTE3LVFlUERneWgtYnhyWkR3U0RGM3g1Z1RtN1RadURYU3NSUW93dWdiM180LVBYZ0RDam94N29BQkNEN2U2dkM1YXY3WVBB?oc=5",
+      "published_at_vn": "15/10/2024 14:00"
     }
-  ]
+  ],
+  "errors": [],
+  "note": null
 }
