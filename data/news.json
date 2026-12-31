@@ -1,13 +1,46 @@
 {
-  "schema_version": 1,
-  "status": "pending_first_run",
-  "updated_at_vn": null,
-  "date_vn": null,
-  "weekday_vi": null,
-  "jpy_vnd_rate": null,
-  "jpy_rate_source": null,
-  "jpy_rate_updated_at": null,
-  "items": [],
-  "errors": [],
-  "note": "Chưa chạy GitHub Actions lần đầu. Hãy vào tab Actions -> Cập nhật hằng ngày -> Run workflow để lấy tin tức và tỷ giá thật."
+  "updated_at": "2026-12-31T07:35:16.756459+07:00",
+  "jpy_vnd": 159.72,
+  "news": [
+    {
+      "title": "Doanh nghiệp chật vật tìm lao động đi Nhật - VnExpress",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMVdaYzNLS0c3cXRUcV82SVJkU1RZaEVyLWJDSzhHS1VlWXFOcldIbXlHQ3JEWXlpTmZNMDYxNzgwNWg1MXUzOGVCUnNyLXNoTUtsSmZqVHpneDczcXV2RWF5Vlo1Z1JndTlaR1hUOFU4bWFueGQzWS1WVy1hYnRVMUdJcw?oc=5",
+      "published": "Fri, 30 Oct 2026 07:00:00 GMT"
+    },
+    {
+      "title": "Đà Nẵng xúc tiến đưa người lao động đi làm việc tại Nhật Bản - Báo Đà Nẵng",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQX3JFOUNlT19LQy1qMk1fT1NuU1hLYmRNdEM1NFh4Z2VaU2ZnTlotMWhIaVJIMGdRd01ZejJ3SGFSamN2SWJ4TFozVmtsVFNlV1NWX0dFLUthT3VFOUFNUmdaN2R3NXJabGYyUGR3T0xQVHk0bThkLV9LRU5xcHJnampnR3VsQl9kLUFNUDlLZjNmdjZoeUYya0hB?oc=5",
+      "published": "Mon, 21 Dec 2026 12:05:01 GMT"
+    },
+    {
+      "title": "Cà Mau đặt mục tiêu đưa 1.000 lao động đi làm việc ở nước ngoài năm 2027 - Laodong.vn",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcFBNRlJLU1lUWWtJTWg1VnpjR2RJUVI5bVdxQk01LUdwMUtIeFpWRjZxbFdHSzE0c0RiTFd2ZWRreTY3ZUNjdkVIWDhVaXQ2SGliYWRGeFF0aUNHNHVSSGZlcDJGdmRPY2NUenE2SUktZl94Rnk3R1ktTDVMVlZBc09XbmFYVjNmSTJ3WXdhQVE2ZFpDUk95U1lnanhCM3VndDctb0RneXBVRUVmZEczanBB?oc=5",
+      "published": "Wed, 23 Dec 2026 00:30:00 GMT"
+    },
+    {
+      "title": "Vì sao nhiều người Nhật lên tiếng về Quyết định 44 của Việt Nam? - BBC",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE96eGQ2N3NlUHBYOVBOaHpNRDhUVm9Mc3BmYmJFdFg0VktpdERlNjAxdml4TFNuQXpSMDE1Q2Jqbmp4UzZfNEdmNE0yaDI0Rk5WUERnZTBYanF6dVJTMHhtVmlmNNIBaEFVX3lxTE02bnNHSFFEeDVmWmhUV05udlg1dUZEdk8tV04xa3lrSDFhWFBIUGpCYkVqYm1RTHhYWGNjMHE4V1FpeDlGTC0wSmMzQ29DR095dlVfOXRmWFRZNF8wRzN5UmpVYmNlRWVT?oc=5",
+      "published": "Sun, 20 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "Bộ Nội vụ đề xuất giảm chi phí cho lao động đi làm việc ở nước ngoài - VnEconomy",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQd18zelRvRVpsMHdJLVdtSFZTYTVCQnZSZnQ5elNpUG9xY2piLVhvV2JUV1hqOUpnX0ZaRVZKRUoyZHU1elIzN0I5bWM3SGt6cS10YW5ZNEZNX1ZBdm5ISm1iX1RTeHp6Y0ZuLWNPREVuVmhmQlZEaXAyTnZfc1paWng5ckFMQjFpTWRzc2lkQk9yWWRVR05pUg?oc=5",
+      "published": "Wed, 16 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "Japan’s yen continues slide, nearing low that triggered intervention - Al Jazeera",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUW4zZTRDNmF0UkpHSXFDSVVMU3YyU0hTRUw1NkN6N3lpN2ticllkZHdaWkVzaGU4a0t1eEVQUC0tNVc1S0tOOGlSWVhJUnpMSVJUckhJSy1sVTVwWEFoV0hHY1ljV1dCQTRHa3pseXhoQUl0UEl4Wkx6U3JKckpuSUZ5SGRDOWxrRjNkS0JHNkx1RzV1X3E3b3J2dG9lMDB3RU5NOG0tdjRqY3JqNGtsbdIBtgFBVV95cUxQbVA4U29wR3l2THlFcU9zY0RiLWRtdWpTVWZUMDk2NXZ6NDhtOFpkQUpqVW51dXdjQjFCbGY5MmJ5VjVWQUljTmtRRENzaFRWSDhqYVdUZnRWSXRieUtWNDg1NGl6bkRCOUlfZGhEcHV5R0RtMWk2M25CR2Q5bGJvejl1b21CUGNkRFJkNlo3enI4MWZzS2hiMlB5c1U2MjdtRXE4cUQyN2tHbE5NUWJNMlpZSkU0UQ?oc=5",
+      "published": "Wed, 16 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "Bank of Japan debated inflationary impact of weak yen, December summary shows - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdTM2TEZzNWpBaDE1bkJ0azZRUDNrUzJ1QkxVVGQwcVFVeU5QcDFnQU5LcmlhbFJsZlVVa2oyemQ0SG15TXA4NXlEQUNXMHBKS09rVE1ZbzJIbmQ5bFk5WHZKT0FhZEx1YW1leXZ4SThQbDk0eDJuZ2gxdUtjSmtfYV9uQ0MzWkU1T2p5VUxMaU91X0VhdzN1N1ZPVWNEQ25Xdmd0MC1IMGZZek5rdzZ1U1dYcGdDWjA?oc=5",
+      "published": "Mon, 28 Dec 2026 00:15:00 GMT"
+    },
+    {
+      "title": "Yen’s sudden spike puts traders on alert for intervention - The Japan Times",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5JX2R1QW0zanEtUWszblJORUF0bnpNMTREaDBFNEZjbXJkVkF3dXViVkVMT1FPUE9NSjVaZjBzc0p1V0s2S1AydURtNnQ2WUttd1hGZWhMdU1IZXdUS214YWl0Wnc2TVFaQlJ3RS12V2JEc0FSdThxQTNxQjc3c1E?oc=5",
+      "published": "Wed, 30 Dec 2026 06:59:00 GMT"
+    }
+  ]
 }
