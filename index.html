@@ -2134,6 +2134,8 @@
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           const payload = await resp.json();
           newsData = payload;
+          if (!Array.isArray(payload.items) && Array.isArray(payload.news)) payload.items = payload.news.map((n) => ({ ...n, url: n.url || n.link }));
+          if (!payload.jpy_vnd_rate && payload.jpy_vnd) payload.jpy_vnd_rate = payload.jpy_vnd;
           newsLoadError = null;
           if (notify) showToast('Đã tải lại data/news.json.');
         } catch (err) {
@@ -2583,6 +2585,6 @@
   </script>
 <script src="kana-game.js?v=4"></script>
 <script src="extras.js?v=5"></script>
-<script src="theme.js?v=6"></script>
+<script src="theme.js?v=9"></script>
 </body>
 </html>
