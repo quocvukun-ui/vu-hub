@@ -2,26 +2,26 @@
 (function () {
   const font = document.createElement('link');
   font.rel = 'stylesheet';
-  font.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;700&display=swap';
+  font.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;700&display=swap';
   const css = document.createElement('style');
   css.textContent = `
 html:root,html:root[data-theme]{--bg:#080808;--surface:#111;--surface-2:#191919;--text:#f2eee6;--muted:#9b968c;--border:#232220;--accent:#c9ad72;--accent-text:#0b0a08;--good:#c9ad72;color-scheme:dark}
-body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:#080808}
-.card-title,#topbarTitle{font-family:'Playfair Display',Georgia,serif}
+body{font-family:'Montserrat',system-ui,sans-serif;background:#080808}
+.card-title,#topbarTitle{font-family:'Cormorant Garamond',Georgia,serif}
 .card{border-radius:14px;min-width:0;max-width:100%;box-shadow:none}
 .tab-panel,.tab-panel div{min-width:0}.tab-panel .card{margin-bottom:14px}
 .btn.primary{background:#c9ad72;border-color:#c9ad72;color:#0b0a08}
 .bottom-btn.active{color:#e6d3a3}
 #themeToggleBtn{display:none}
 .vh-hero{text-align:center;padding:24px 14px;margin-bottom:14px}
-.vh-name{font:700 clamp(20px,6.4vw,30px)/1.4 'Playfair Display',Georgia,serif;letter-spacing:.06em;background:linear-gradient(110deg,#c9ad72 30%,#fff 45%,#cfe3ff 52%,#c9ad72 68%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vh-shine 6s linear infinite}
+.vh-name{font:700 clamp(20px,6.4vw,30px)/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;background:linear-gradient(110deg,#c9ad72 30%,#fff 45%,#cfe3ff 52%,#c9ad72 68%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vh-shine 6s linear infinite}
 @keyframes vh-shine{to{background-position:-250% 0}}
 .vh-hero svg{width:min(290px,100%);margin-top:14px}
-.vh-time{font:500 40px 'Playfair Display',Georgia,serif;letter-spacing:.08em;font-variant-numeric:tabular-nums;margin-top:8px}
+.vh-time{font:500 40px 'Cormorant Garamond',Georgia,serif;letter-spacing:.08em;font-variant-numeric:tabular-nums;margin-top:8px}
 .vh-muted{color:#9b968c;font-size:14px}
-.vh-slogan{margin:16px 0 0;font:500 italic 16px 'Playfair Display',Georgia,serif;color:#c9ad72}
-.vh-oath summary{cursor:pointer;font:700 18px 'Playfair Display',Georgia,serif;color:#e6d3a3;text-align:center}
-.vh-oath p{font:500 17px/1.85 'Playfair Display',Georgia,serif;margin:16px 0 0}
+.vh-slogan{margin:16px 0 0;font:500 italic 16px 'Cormorant Garamond',Georgia,serif;color:#c9ad72}
+.vh-oath summary{cursor:pointer;font:700 18px 'Cormorant Garamond',Georgia,serif;color:#e6d3a3;text-align:center}
+.vh-oath p{font:500 17px/1.85 'Cormorant Garamond',Georgia,serif;margin:16px 0 0}
 .vh-photo{margin-bottom:12px;text-align:right}.vh-photo img{display:block;width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:4px}
 .vh-photo label{color:#9b968c;font-size:13px;cursor:pointer}
 .vh-links{display:flex;flex-wrap:wrap;gap:8px}
@@ -30,7 +30,7 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:#080808}
   const tab = document.getElementById('tab-overview');
   if (!tab) return;
   const at = (deg, r) => [100 + Math.sin(deg * Math.PI / 180) * r, 100 - Math.cos(deg * Math.PI / 180) * r];
-  const romans = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'].map((n, i) => { const [x, y] = at(i * 30, 66); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="13" fill="#10222e">${n}</text>`; }).join('');
+  const romans = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'].map((n, i) => { const [x, y] = at(i * 30, 66); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="13" fill="#10222e">${n}</text>`; }).join('');
   const minutes = Array.from({ length: 60 }, (_, i) => `<line x1="100" y1="21" x2="100" y2="${i % 5 ? 24 : 26}" stroke="#2c4757" stroke-width=".8" transform="rotate(${i * 6} 100 100)"/>`).join('');
   const stones = Array.from({ length: 12 }, (_, i) => { const [x, y] = at(i * 30 + 15, 86); return `<path d="M${x} ${y - 3.5}L${x + 3.5} ${y}L${x} ${y + 3.5}L${x - 3.5} ${y}Z" fill="#fff" stroke="#8aa0b8" stroke-width=".7"><animate attributeName="opacity" values="1;.35;1" dur="3s" begin="${i / 4}s" repeatCount="indefinite"/></path>`; }).join('');
   const hand = (id, len, w, fill) => `<polygon id="${id}" points="${100 - w},100 100,${100 - len} ${100 + w},100 100,112" fill="${fill}"/>`;
@@ -39,7 +39,7 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:#080808}
   hero.innerHTML = `<div class="vh-name">PHẠM NGUYỄN<br>QUỐC VŨ</div>
 <svg viewBox="0 0 200 200" role="img" aria-label="Đồng hồ kim"><defs><linearGradient id="vhSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#8d949c"/><stop offset=".55" stop-color="#eef1f4"/><stop offset="1" stop-color="#5d646d"/></linearGradient><radialGradient id="vhIce" cx=".4" cy=".35"><stop offset="0" stop-color="#e4f4f8"/><stop offset="1" stop-color="#8fbccb"/></radialGradient></defs>
 <rect x="191" y="90" width="9" height="20" rx="3" fill="url(#vhSteel)"/><circle cx="100" cy="100" r="95" fill="url(#vhSteel)"/><circle cx="100" cy="100" r="90" fill="#c9ced4"/><circle cx="100" cy="100" r="82" fill="url(#vhSteel)"/><circle cx="100" cy="100" r="80" fill="url(#vhIce)"/>${stones}${minutes}${romans}
-<text x="100" y="62" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="8" letter-spacing="2" fill="#10222e">QUỐC VŨ</text>
+<text x="100" y="62" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="8" letter-spacing="2" fill="#10222e">QUỐC VŨ</text>
 ${hand('vhH', 42, 4, '#14252f')}${hand('vhM', 62, 3, '#14252f')}${hand('vhS', 70, 1, '#8a6a2f')}<circle cx="100" cy="100" r="4" fill="url(#vhSteel)"/></svg>
 <div class="vh-time"></div><div class="vh-muted"></div><p class="vh-slogan">Discipline today, class tomorrow.</p>`;
   tab.prepend(hero);
@@ -89,52 +89,118 @@ ${hand('vhH', 42, 4, '#14252f')}${hand('vhM', 62, 3, '#14252f')}${hand('vhS', 70
     });
   }
 
-  // Ảnh riêng cho từng mục, chỉ lưu trên máy này
-  document.querySelectorAll('.tab-panel').forEach(panel => {
-    if (panel.id === 'tab-overview') return;
-    const key = 'vuhub-photo-' + panel.id, wrap = document.createElement('div');
+  // Ảnh nền riêng cho từng mục, chỉ lưu trên máy này
+  const bg = document.createElement('div');
+  bg.id = 'vh-bg';
+  document.body.prepend(bg);
+  const panels = [...document.querySelectorAll('.tab-panel')];
+  const keyOf = p => 'vuhub-photo-' + p.id;
+  const paint = () => {
+    const p = panels.find(x => x.classList.contains('active'));
+    let src = null;
+    try { src = p && localStorage.getItem(keyOf(p)); } catch (e) {}
+    bg.style.backgroundImage = src ? `linear-gradient(#050a12b3,#050a12e0),url("${src}")` : '';
+  };
+  panels.forEach(panel => {
+    const wrap = document.createElement('div');
     wrap.className = 'vh-photo';
-    wrap.innerHTML = '<img alt="Ảnh của mục" hidden><label>＋ Chọn ảnh<input type="file" accept="image/*" hidden></label>';
-    panel.prepend(wrap);
-    const img = wrap.querySelector('img');
-    const show = src => { if (src) { img.src = src; img.hidden = false; } };
-    try { show(localStorage.getItem(key)); } catch (e) {}
+    wrap.innerHTML = '<label>＋ Ảnh nền<input type="file" accept="image/*" hidden></label><button type="button">Bỏ ảnh</button>';
+    panel.append(wrap);
+    wrap.querySelector('button').addEventListener('click', () => { try { localStorage.removeItem(keyOf(panel)); } catch (e) {} paint(); });
     wrap.querySelector('input').addEventListener('change', e => {
       const file = e.target.files[0];
       if (!file) return;
       const src = new Image();
       src.onload = () => {
-        const k = Math.min(1, 900 / src.width), c = document.createElement('canvas');
+        const k = Math.min(1, 1000 / Math.max(src.width, src.height)), c = document.createElement('canvas');
         c.width = src.width * k; c.height = src.height * k;
         c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
-        const data = c.toDataURL('image/jpeg', .75);
-        show(data);
-        try { localStorage.setItem(key, data); } catch (x) { alert('Máy hết chỗ lưu ảnh.'); }
+        try { localStorage.setItem(keyOf(panel), c.toDataURL('image/jpeg', .72)); paint(); } catch (x) { alert('Máy hết chỗ lưu ảnh. Hãy bỏ bớt ảnh nền ở mục khác.'); }
         URL.revokeObjectURL(src.src);
       };
       src.src = URL.createObjectURL(file);
     });
+    new MutationObserver(paint).observe(panel, { attributes: true, attributeFilter: ['class'] });
   });
+  paint();
+
+  // Hiệu ứng đúng/sai cho trò chơi chữ Nhật
+  const answers = document.getElementById('kgA');
+  if (answers) answers.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) b.classList.add(document.getElementById('kgMsg').textContent === 'Đúng!' ? 'vh-ok' : 'vh-no');
+  });
+
+  const lux = document.createElement('style');
+  lux.textContent = `
+html:root,html:root[data-theme]{--bg:#050a12;--surface:#0c1422;--surface-2:#121c2e;--text:#f3eee2;--muted:#98a0ad;--border:#c9a96a2e;--accent:#d4b677;--accent-text:#0b0f17;--good:#d4b677}
+body{background:radial-gradient(130% 55% at 50% 0,#15253f,#050a12 72%) fixed}
+#vh-bg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
+.tab-panel .card{background:#0b1321d9;border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 12px 30px #0006,inset 0 1px #ffffff0d}
+.tab-panel .card .card{background:#111b2d;box-shadow:none}
+.card-title,.vh-oath summary,#topbarTitle{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;color:#e8d5a4;letter-spacing:.03em}
+.tab-panel .btn{border-radius:999px;border:1px solid #d4b67755;background:#0f1929;min-height:44px;transition:transform .15s,box-shadow .25s,background .25s}
+.tab-panel .btn:active{transform:scale(.94);box-shadow:0 0 0 4px #d4b67733}
+.tab-panel .btn.primary{background:linear-gradient(135deg,#f0dfae,#b08f52);border-color:#d4b677;color:#0b0f17}
+#kgQ{font-family:serif;background:radial-gradient(circle,#1b2b47,transparent 68%);animation:vh-pop .3s ease-out}
+#kgA .btn{border-radius:14px;min-height:64px;font-size:17px}
+#kgA .btn.vh-ok{background:#1f7a55;border-color:#5fe0a8;color:#fff;box-shadow:0 0 22px #3fd69a88;animation:vh-pop .35s}
+#kgA .btn.vh-no{background:#8c2735;border-color:#ff8290;color:#fff;animation:vh-shake .35s}
+@keyframes vh-pop{50%{transform:scale(1.06)}}
+@keyframes vh-shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.bottom-btn{transition:color .25s,transform .15s}.bottom-btn.active{color:#e8d5a4;background:#d4b67718;box-shadow:inset 0 2px #d4b677}.bottom-btn:active{transform:scale(.92)}
+.vh-name{font-weight:700;background:linear-gradient(110deg,#c9a96a 30%,#fff6dc 48%,#c9a96a 66%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vh-shine 6s linear infinite}
+.vh-hero svg{filter:drop-shadow(0 16px 24px #000a)}
+.vh-slogan{color:#d4b677}
+.vh-photo{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin:6px 0 14px}
+.vh-photo label,.vh-photo button{background:none;border:0;color:#98a0ad;font-size:13px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#kgQ,#kgA .btn{animation:none!important}}`;
+  document.head.append(lux);
+  // Đồng hồ mặt xanh đêm, viền vàng, cọc số sáng
+  const svg = hero.querySelector('svg');
+  svg.querySelectorAll('#vhIce stop').forEach((st, i) => st.setAttribute('stop-color', i ? '#081326' : '#27456f'));
+  svg.querySelectorAll('#vhSteel stop').forEach((st, i) => st.setAttribute('stop-color', ['#fff0c2', '#8f7139', '#f1dca2', '#6b5226'][i]));
+  svg.querySelectorAll('text').forEach(t => t.setAttribute('fill', '#f1dfae'));
+  svg.querySelectorAll('line').forEach(l => l.setAttribute('stroke', '#c9a96a'));
+  svg.querySelectorAll('circle[fill="#c9ced4"]').forEach(c => c.setAttribute('fill', '#0c1422'));
+  ['vhH', 'vhM'].forEach(id => svg.querySelector('#' + id).setAttribute('fill', '#f6efd9'));
+  svg.querySelector('#vhS').setAttribute('fill', '#d4b677');
 })();
 
-// Phong cách phòng trưng bày: nền trắng, đường kẻ mảnh, đỏ đậm
+// Cân lại cỡ chữ cho font mới
+(function () {
+  const css = document.createElement('style');
+  css.textContent = `body,.card,.vh-time{font-variant-numeric:lining-nums}
+body,button,input,select{font-family:'Montserrat',system-ui,sans-serif}
+.card-title,.vh-oath summary,#topbarTitle{font-size:22px}
+.vh-name{font-size:clamp(28px,9vw,40px);line-height:1.2}
+.vh-time{font-size:48px}.vh-oath p{font-size:20px;line-height:1.7}.vh-slogan{font-size:20px}`;
+  document.head.append(css);
+})();
+
+// Sao băng và kim cương lấp lánh (không chặn thao tác bấm)
 (function () {
   const css = document.createElement('style');
   css.textContent = `
-html:root,html:root[data-theme]{--bg:#fff;--surface:#fff;--surface-2:#f4f3f1;--text:#111;--muted:#6b6863;--border:#e3e0db;--accent:#111;--accent-text:#fff;--good:#a4111f;color-scheme:light}
-body{background:#fff}
-.tab-panel .card{border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;padding-left:4px;padding-right:4px;margin-bottom:8px}
-.card-title,.vh-oath summary,#topbarTitle{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:500;font-size:15px;text-transform:uppercase;letter-spacing:.18em;color:#111}
-.tab-panel .btn,.tab-panel input,.tab-panel select{border-radius:0}
-.btn.primary,.tab-panel .btn.primary{background:#111;border-color:#111;color:#fff}
-.bottom-btn.active{color:#a4111f;background:none;box-shadow:inset 0 2px #a4111f}
-.tab-panel .vh-hero{padding:32px 4px}
-.vh-name{font-weight:500;background:none;color:#111;animation:none;letter-spacing:.24em;font-size:clamp(19px,5.6vw,26px)}
-.vh-hero svg{margin-top:28px;filter:drop-shadow(0 18px 18px #0003)}
-.vh-time{margin-top:22px}
-.vh-slogan{color:#a4111f;font-style:normal;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.22em}
-.vh-muted{color:#6b6863}
-.vh-oath p{text-transform:none;letter-spacing:0}
-.vh-photo img{border-radius:0}`;
+#vh-sky{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+#vh-sky i{position:absolute;display:block}
+.vh-star{width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#f5e3ae 70%,#fff);opacity:0;animation:vh-fall 9s linear infinite}
+.vh-star::after{content:'';position:absolute;right:-1px;top:-1.5px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #f5e3ae99}
+@keyframes vh-fall{0%{opacity:0;transform:translate(0,0) rotate(150deg)}3%{opacity:.9}14%{opacity:0;transform:translate(-300px,173px) rotate(150deg)}100%{opacity:0;transform:translate(-300px,173px) rotate(150deg)}}
+.vh-dia{width:9px;height:9px;background:linear-gradient(135deg,#fff 30%,#9fc3ee 50%,#fff 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:vh-twinkle 4s ease-in-out infinite}
+@keyframes vh-twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:.85;transform:scale(1.3) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){#vh-sky{display:none}}`;
   document.head.append(css);
+  const sky = document.createElement('div');
+  sky.id = 'vh-sky';
+  sky.setAttribute('aria-hidden', 'true');
+  const add = (cls, left, top, delay) => {
+    const i = document.createElement('i');
+    i.className = cls;
+    i.style.cssText = `left:${left}%;top:${top}%;animation-delay:${delay}s`;
+    sky.append(i);
+  };
+  [[70, 8, -.5], [95, 30, 3], [60, 55, 6]].forEach(s => add('vh-star', ...s));
+  [[8, 14, 0], [88, 19, -1.6], [15, 46, -2.4], [92, 58, -.8], [6, 74, -3], [80, 82, -2], [45, 10, -3.4], [55, 68, -1.2]].forEach(d => add('vh-dia', ...d));
+  document.body.append(sky);
 })();
