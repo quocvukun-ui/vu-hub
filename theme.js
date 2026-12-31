@@ -99,7 +99,7 @@ ${hand('vhH', 42, 4, '#14252f')}${hand('vhM', 62, 3, '#14252f')}${hand('vhS', 70
     const p = panels.find(x => x.classList.contains('active'));
     let src = null;
     try { src = p && localStorage.getItem(keyOf(p)); } catch (e) {}
-    bg.style.backgroundImage = src ? `linear-gradient(#050a12b3,#050a12e0),url("${src}")` : '';
+    bg.style.backgroundImage = src ? `linear-gradient(#050a1259,#050a12a6),url("${src}")` : '';
   };
   panels.forEach(panel => {
     const wrap = document.createElement('div');
@@ -203,4 +203,52 @@ body,button,input,select{font-family:'Montserrat',system-ui,sans-serif}
   [[70, 8, -.5], [95, 30, 3], [60, 55, 6]].forEach(s => add('vh-star', ...s));
   [[8, 14, 0], [88, 19, -1.6], [15, 46, -2.4], [92, 58, -.8], [6, 74, -3], [80, 82, -2], [45, 10, -3.4], [55, 68, -1.2]].forEach(d => add('vh-dia', ...d));
   document.body.append(sky);
+})();
+
+// Sửa lỗi nền che mất ảnh: nền mặc định nằm cùng lớp với ảnh
+(function () {
+  const css = document.createElement('style');
+  css.textContent = `body{background:transparent!important}
+#vh-bg{background-image:radial-gradient(130% 55% at 50% 0,#15253f,#050a12 72%)}
+.tab-panel .card{background:#0b1321bf}`;
+  document.head.append(css);
+})();
+
+// Lời khuyên mỗi ngày, đổi lúc 00:00 giờ Việt Nam
+(function () {
+  const hero = document.querySelector('.vh-hero');
+  if (!hero) return;
+  const tips = [
+    ['Làm giàu', 'Trả cho bản thân trước: nhận tiền là cất riêng một phần, rồi mới tiêu.'],
+    ['Nhìn người', 'Đừng nghe lời hứa, hãy nhìn việc họ làm khi không ai kiểm tra.'],
+    ['Thành công', 'Mỗi ngày tiến một chút vẫn hơn đợi một ngày thật hoàn hảo.'],
+    ['Làm giàu', 'Kỹ năng là vốn không ai lấy được. Đầu tư vào nó trước.'],
+    ['Nhìn người', 'Cách một người đối xử với kẻ không giúp được gì cho họ nói lên nhiều điều.'],
+    ['Thành công', 'Việc khó nhất thường là bắt đầu. Hãy làm trước năm phút.'],
+    ['Làm giàu', 'Món nào muốn mua vì sĩ diện, hãy đợi ba ngày rồi tính.'],
+    ['Nhìn người', 'Người đáng chơi là người dám nói thật khi bạn sai.'],
+    ['Thành công', 'Giữ lời với chính mình thì người khác mới tin lời mình.'],
+    ['Làm giàu', 'Ghi lại mọi khoản chi. Không biết tiền đi đâu thì khó giữ được tiền.'],
+    ['Nhìn người', 'Việc nhẹ lương cao, giục đóng tiền gấp: hãy dừng lại và kiểm tra.'],
+    ['Thành công', 'Ngủ đủ không phải là lười. Đó là chuẩn bị cho ngày mai.'],
+    ['Làm giàu', 'Đừng vay tiền để trông giàu. Hãy để năng lực làm bạn giàu.'],
+    ['Nhìn người', 'Hỏi nhiều, nghe kỹ, kết luận chậm.'],
+    ['Thành công', 'Thua một hôm không sao. Đừng bỏ hai hôm liên tiếp.'],
+    ['Làm giàu', 'Để dành quỹ khẩn cấp trước khi nghĩ đến đầu tư.'],
+    ['Nhìn người', 'Người hay nói xấu người khác với bạn cũng có thể nói xấu bạn.'],
+    ['Thành công', 'Chọn một mục tiêu cho hôm nay và làm xong nó.'],
+    ['Làm giàu', 'Không hiểu cách nó kiếm ra tiền thì đừng bỏ tiền vào.'],
+    ['Nhìn người', 'Người tử tế không ép bạn phải quyết định ngay.'],
+    ['Thành công', 'Học tiếng là chạy đường dài: đều đặn thắng dồn dập.']
+  ];
+  const box = document.createElement('div');
+  box.style.cssText = 'margin-top:18px;padding-top:14px;border-top:1px solid #c9a96a33';
+  hero.append(box);
+  const show = () => {
+    const day = Math.floor((Date.now() + 7 * 36e5) / 864e5);
+    const [topic, text] = tips[day % tips.length];
+    box.innerHTML = `<div class="vh-muted">Lời khuyên hôm nay · ${topic}</div><div style="font-size:16px;line-height:1.6;margin-top:6px">${text}</div>`;
+  };
+  show();
+  setInterval(show, 60000);
 })();

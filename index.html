@@ -925,6 +925,7 @@
                   <div class="kv-k">Đếm ngược mốc sang Nhật</div>
                   <div class="kv-v tabular" id="japanCountdownValue">—</div>
                   <div class="small muted" id="japanTargetMeta">Mục tiêu: 01/06/2028</div>
+                  <input class="input mt-8" id="japanTargetInline" type="date" aria-label="Đổi ngày sang Nhật" />
                 </div>
               </div>
               <div id="newsStatusNotice" class="mt-12"></div>
@@ -1960,6 +1961,12 @@
         const daysLeft = diffDays(today, state.profile.japanTarget);
         document.getElementById('japanCountdownValue').textContent = daysLeft >= 0 ? `${daysLeft} ngày` : 'Đã đến/qua';
         document.getElementById('japanTargetMeta').textContent = `Mục tiêu: ${formatVN(state.profile.japanTarget)}`;
+        const jpInput = document.getElementById('japanTargetInline');
+        jpInput.value = state.profile.japanTarget;
+        jpInput.onchange = () => { if (!jpInput.value) return; state.profile.japanTarget = jpInput.value; saveState(); renderAll(); };
+        const jpBox = jpInput.closest('.kv-box');
+        jpBox.style.background = daysLeft <= 0 ? '#8c1c2b' : '';
+        jpBox.style.color = daysLeft <= 0 ? '#fff' : '';
 
         // Milestones
         const mDone = state.japanMilestones.filter((m) => !!m.done).length;
@@ -2584,7 +2591,7 @@
     })();
   </script>
 <script src="kana-game.js?v=4"></script>
-<script src="extras.js?v=5"></script>
-<script src="theme.js?v=13"></script>
+<script src="extras.js?v=18"></script>
+<script src="theme.js?v=17"></script>
 </body>
 </html>
