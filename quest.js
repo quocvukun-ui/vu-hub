@@ -10,7 +10,9 @@
   const read = () => ({ xp: 0, days: {}, ...all().quest });
   const gain = (xp, key) => {
     const d = all(), q = read(), t = q.days[day(0)] || {};
-    q.xp += xp; if (key) t[key] = (t[key] || 0) + 1; q.days[day(0)] = t; d.quest = q;
+    const cap = { voice: 3, card: 10 }[key];
+    if (cap && (t[key] || 0) >= cap) return;
+    q.xp += xp; t.xp = (t.xp || 0) + xp; if (key) t[key] = (t[key] || 0) + 1; q.days[day(0)] = t; d.quest = q;
     try { localStorage.setItem('vuhub-extra', JSON.stringify(d)); } catch (e) {}
     header();
   };

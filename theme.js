@@ -53,22 +53,10 @@ ${hand('vhH', 42, 4, '#14252f')}${hand('vhM', 62, 3, '#14252f')}${hand('vhS', 70
     hero.querySelector('.vh-muted').textContent = `${['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][t.getUTCDay()]}, ${two(t.getUTCDate())}/${two(t.getUTCMonth() + 1)}/${t.getUTCFullYear()}`;
   };
   tick(); setInterval(tick, 1000);
-  const text = [
-    'Vũ à,',
-    'Mày biết cảm giác thiếu thốn là như thế nào. Biết cảm giác muốn một thứ rồi tự bảo mình thôi, vì không đủ tiền. Biết cảm giác thương người nhà mà chưa làm được gì cho họ. Đừng quên. Không phải để tủi thân, mà để nhớ vì sao mày bắt đầu.',
-    'Nghèo không phải lỗi của mày. Nhưng từ hôm nay, cố gắng đến đâu là việc của mày.',
-    'Sẽ có những tối mày mệt rã rời, chữ Kanji nhìn mãi không vào, bạn bè rủ đi chơi còn mày ngồi một mình với quyển sách. Sẽ có lúc mày tự hỏi: học thế này liệu có tới đâu? Lúc đó, chỉ cần học thêm một từ. Một từ thôi. Người đổi đời không phải người chưa từng nản, mà là người nản rồi vẫn mở sách ra.',
-    'Hãy nghĩ đến ngày mày đứng ở sân bay, hành lý trong tay, người thân nhìn theo. Nghĩ đến tháng lương đầu tiên gửi về nhà. Nghĩ đến một cuộc điện thoại mà mày được nói: “Từ giờ đừng lo nữa, có con đây.”',
-    'Ngày đó không tự đến. Nó được xây bằng những buổi sáng dậy sớm, những lần tập khi không muốn tập, những đồng tiền không tiêu hoang, và những lời hứa mày giữ dù không ai kiểm tra.',
-    'Người đàn ông lịch lãm không phải vì chiếc đồng hồ đắt tiền. Là vì nói được làm được, ngã thì đứng dậy, nghèo nhưng không hèn, thành công rồi vẫn nhớ mình từ đâu đến.',
-    'Tôi cam kết: mỗi ngày làm ít nhất một việc đưa mình gần Nhật Bản hơn. Giữ gìn sức khỏe. Không lừa dối bản thân. Và không bỏ cuộc chỉ vì một ngày tệ.',
-    'Ký tên: Phạm Nguyễn Quốc Vũ.'
-  ];
   const oath = document.createElement('details');
   oath.className = 'card vh-oath';
-  const title = document.createElement('summary');
-  title.textContent = 'Lời thề với chính mình';
-  oath.append(title, ...text.map(t => Object.assign(document.createElement('p'), { textContent: t })));
+  oath.innerHTML = '<summary>Lời thề · 誓い</summary><div class="vo-vi"><p>Những ngày túi rỗng, chưa kịp giận, ta đã thấy mình nhỏ bé.</p><p>Bị xem nhẹ, cũng chỉ biết mỉm cười cho qua.</p><p>Nỗi uất ấy, ta đã nuốt vào lòng không biết bao lần.</p><p>Không có ai để tựa, vậy cũng được.</p><p>Ngã xuống, sẽ chẳng có bàn tay nào đưa ra.</p><p>Vì thế, từ nay không biện bạch nữa.</p><p>Ta sẽ lặng lẽ vươn lên, đến nơi không còn phải cúi đầu vì đồng tiền.</p></div><h3>誓い</h3><div class="vo-ja" lang="ja"><p><ruby>金<rt>かね</rt></ruby>なき<ruby>日<rt>ひ</rt></ruby>には、<ruby>怒<rt>いか</rt></ruby>りよりも<ruby>先<rt>さき</rt></ruby>に、<ruby>己<rt>おのれ</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>ささを<ruby>知<rt>し</rt></ruby>った。<small>Kane naki hi ni wa, ikari yori mo saki ni, onore no chiisasa o shitta.</small></p><p><ruby>軽<rt>かろ</rt></ruby>んじられても、<ruby>笑<rt>わら</rt></ruby>って<ruby>受<rt>う</rt></ruby>け<ruby>流<rt>なが</rt></ruby>すほかなかった。<small>Karonjirarete mo, waratte ukenagasu hoka nakatta.</small></p><p>あの<ruby>悔<rt>くや</rt></ruby>しさを、<ruby>幾度<rt>いくど</rt></ruby>となく<ruby>胸<rt>むね</rt></ruby>の<ruby>奥<rt>おく</rt></ruby>へ<ruby>飲<rt>の</rt></ruby>み<ruby>込<rt>こ</rt></ruby>んできた。<small>Ano kuyashisa o, ikudo to naku mune no oku e nomikonde kita.</small></p><p><ruby>頼<rt>たよ</rt></ruby>る<ruby>者<rt>もの</rt></ruby>がいないなら、それでいい。<small>Tayoru mono ga inai nara, sore de ii.</small></p><p><ruby>倒<rt>たお</rt></ruby>れても、<ruby>差<rt>さ</rt></ruby>し<ruby>伸<rt>の</rt></ruby>べられる<ruby>手<rt>て</rt></ruby>はない。<small>Taorete mo, sashinoberareru te wa nai.</small></p><p>ゆえに、もう<ruby>言<rt>い</rt></ruby>い<ruby>訳<rt>わけ</rt></ruby>はしない。<small>Yue ni, mou iiwake wa shinai.</small></p><p><ruby>金<rt>かね</rt></ruby>のために<ruby>頭<rt>こうべ</rt></ruby>を<ruby>垂<rt>た</rt></ruby>れずに<ruby>済<rt>す</rt></ruby>むその<ruby>場所<rt>ばしょ</rt></ruby>まで、<ruby>静<rt>しず</rt></ruby>かに<ruby>這<rt>は</rt></ruby>い<ruby>上<rt>あ</rt></ruby>がってみせる。<small>Kane no tame ni koube o tarezu ni sumu sono basho made, shizuka ni haiagatte miseru.</small></p></div><button type="button" class="btn sm">Ẩn / hiện Romaji</button>';
+  oath.querySelector('button').onclick = () => oath.classList.toggle('no-ro');
   hero.after(oath);
 
   // Đổi yên và liên kết báo ở tab Đi Nhật

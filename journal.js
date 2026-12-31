@@ -40,7 +40,7 @@
 <textarea class="jn-text" aria-label="Nhật ký hôm nay" placeholder="Hôm nay của bạn thế nào?"></textarea>
 <div class="jn-chips">${prompts.map((p, i) => `<button type="button" data-prompt="${i}">＋ ${p.replace(': ', '')}</button>`).join('')}</div>
 <div class="jn-foot"><span class="jn-status">Tự lưu khi gõ</span><span class="jn-count"></span></div>
-<div class="jn-list"></div>`;
+<h3>Xem lại</h3><input class="jn-find" type="search" placeholder="Tìm theo chữ hoặc ngày (31/12/2026)" style="width:100%;box-sizing:border-box;padding:10px;font-size:16px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)"><div class="jn-list"></div>`;
     const area = card.querySelector('textarea');
     const count = () => { card.querySelector('.jn-count').textContent = (area.value.trim().match(/\S+/g) || []).length + ' từ'; };
     const keep = () => { card.querySelector('.jn-status').textContent = write(day, { text: area.value }) ? 'Đã lưu' : 'Không lưu được, máy hết chỗ'; count(); };
@@ -55,15 +55,24 @@
       area.value = (area.value ? area.value.trimEnd() + '\n' : '') + prompts[b.dataset.prompt];
       area.focus(); keep();
     }));
-    Object.keys(all).filter(k => k !== day).sort().reverse().slice(0, 30).forEach(k => {
+    Object.keys(all).filter(k => k !== day).sort().reverse().forEach(k => {
       const item = document.createElement('details');
       item.className = 'jn-old';
       item.innerHTML = '<summary></summary><p></p><button type="button">Xoá ngày này</button>';
-      item.querySelector('summary').textContent = vn(k) + (moods[all[k].mood] ? ' · ' + moods[all[k].mood] : '');
+      item.querySelector('summary').textContent = vn(k) + (moods[all[k].mood] ? ' · ' + moods[all[k].mood] : '') + ' — ' + all[k].text.slice(0, 40);
       item.querySelector('p').textContent = all[k].text;
       item.querySelector('button').addEventListener('click', () => { if (confirm('Xoá nhật ký ngày ' + vn(k) + '?')) { write(k, { text: '', mood: -1 }); render(); } });
+      const edit = document.createElement('button');
+      edit.type = 'button'; edit.textContent = 'Sửa · ';
+      edit.onclick = () => {
+        const p = item.querySelector('p');
+        if (edit.textContent !== 'Lưu · ') { const t = document.createElement('textarea'); t.className = 'jn-text'; t.value = all[k].text; p.hidden = true; p.after(t); edit.textContent = 'Lưu · '; return; }
+        write(k, { text: item.querySelector('textarea').value }); render();
+      };
+      item.querySelector('button').before(edit);
       card.querySelector('.jn-list').append(item);
     });
+    card.querySelector('.jn-find').oninput = e => { const q = e.target.value.toLowerCase(); card.querySelectorAll('.jn-old').forEach(i => { i.hidden = !i.textContent.toLowerCase().includes(q); }); };
   }
   render();
   window.addEventListener('vuhub-extra', render);
