@@ -1,6 +1,6 @@
 {
-  "name": "Vũ Hub — Tiến độ & Lịch hằng ngày",
-  "short_name": "Vũ Hub",
+  "name": "quocvupn",
+  "short_name": "quocvupn",
   "description": "Theo dõi học tiếng Nhật, tập luyện, tin tức đi Nhật 2028 và xem ngày hằng ngày.",
   "start_url": "./index.html",
   "scope": "./",
@@ -11,10 +11,10 @@
   "lang": "vi",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
