@@ -2555,7 +2555,7 @@
 
       // Export JSON
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify({ ...state, extra: JSON.parse(localStorage.getItem('vuhub-extra') || 'null'), nihongo: JSON.parse(localStorage.getItem('vuhub-nihongo') || 'null') }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ ...state, extra: JSON.parse(localStorage.getItem('vuhub-extra') || 'null'), nihongo: JSON.parse(localStorage.getItem('vuhub-nihongo') || 'null'), games: Object.fromEntries(['vuhub-wrong', 'vuhub-car-best', 'vuhub-kana-best'].map((k) => [k, localStorage.getItem(k)]).filter(([, v]) => v !== null)) }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -2580,6 +2580,8 @@
             }
             if (data.nihongo) { localStorage.setItem('vuhub-nihongo', JSON.stringify(data.nihongo)); window.dispatchEvent(new Event('vuhub-nihongo')); }
             if (data.extra) { localStorage.setItem('vuhub-extra', JSON.stringify(data.extra)); window.dispatchEvent(new Event('vuhub-extra')); }
+            Object.entries(data.games || {}).forEach(([k, v]) => { if (['vuhub-wrong', 'vuhub-car-best', 'vuhub-kana-best'].includes(k)) localStorage.setItem(k, v); });
+            delete data.games;
             delete data.extra;
             delete data.nihongo;
             const base = defaultState();
