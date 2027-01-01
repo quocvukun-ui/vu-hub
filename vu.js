@@ -48,6 +48,23 @@
   }
   progress(); setInterval(progress, 2000);
 
+  // Xem trước 10 bậc trưởng thành (chỉ để xem, không cộng XP)
+  const RANKS = [[1, 'Tập sự', 'vest cơ bản'], [3, 'Trinh sát', 'thêm huy hiệu'], [5, 'Đặc vụ', 'thêm mũ'], [8, 'Đặc vụ cao cấp', 'thêm kính đen và vali'], [10, 'Điệp viên bạch kim', 'vest trắng'], [13, 'Chỉ huy', 'thêm áo choàng'], [16, 'Đội trưởng mật vụ', 'thêm cầu vai vàng'], [20, 'Bậc thầy bóng đêm', 'thêm vòng sáng dưới chân'], [25, 'Huyền thoại', 'thêm tinh thể bay quanh'], [30, 'Tối thượng', 'vương miện và áo choàng đỏ']];
+  const levels = make('details', '', '<summary style="cursor:pointer;margin-top:12px">Xem trước các cấp trưởng thành</summary>');
+  const chips = make('div', ''), info = make('p', 'small muted');
+  chips.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:10px';
+  const show = i => {
+    window.vuStage = i;
+    [...chips.children].forEach((b, n) => b.classList.toggle('primary', n === i));
+    back.hidden = i == null;
+    info.textContent = i == null ? `Bạn đang ở cấp ${level()}. Bấm một cấp để xem trước.` : `Cấp ${RANKS[i][0]} · ${RANKS[i][1]}: ${RANKS[i][2]}. Cần tổng ${(RANKS[i][0] - 1) * 100} XP.`;
+  };
+  RANKS.forEach(([lv], i) => { const b = make('button', 'btn sm'); b.type = 'button'; b.textContent = `Cấp ${lv}`; b.onclick = () => { show(i); card.querySelector('.vu-3d')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }; chips.append(b); });
+  const back = make('button', 'btn sm'); back.type = 'button'; back.textContent = 'Về cấp hiện tại'; back.onclick = () => show(null);
+  levels.append(chips, info, back);
+  levels.addEventListener('toggle', () => show(null));
+  card.append(levels);
+
   const script = make('script'); script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   script.onerror = () => { card.querySelector('.vu-3d').textContent = 'Cần có mạng để hiện nhân vật 3D.'; };
   script.onload = () => {
@@ -59,7 +76,8 @@
     const sun = new T.DirectionalLight(0xffffff, .8); sun.position.set(2, 4, 5);
     scene.add(sun, new T.AmbientLight(0xffffff, .6));
     let man, shown = -1, lastW = 0;
-    const wear = () => { try { return JSON.parse(localStorage.getItem('vuhub-extra')).shop.vuLook || {}; } catch (e) { return {}; } };
+    const viewing = () => card.contains(box) ? window.vuStage : null; // chỉ xem trước trong thẻ, không ảnh hưởng shop
+    const wear = () => { if (viewing() != null) return {}; if (window.vuPreview) return window.vuPreview; try { return JSON.parse(localStorage.getItem('vuhub-extra')).shop.vuLook || {}; } catch (e) { return {}; } };
     function build(s) {
       const W = wear(), pk = W.pk || '', isHat = pk.startsWith('Mũ');
       const g = new T.Group(), P = {};
@@ -105,7 +123,7 @@
     (function loop(now) {
       requestAnimationFrame(loop);
       if (!box.offsetParent || document.hidden) return;
-      const st = stage(level()), key = st + JSON.stringify(wear()), w = box.clientWidth;
+      const st = viewing() ?? stage(level()), key = st + JSON.stringify(wear()), w = box.clientWidth;
       if (key !== shown) { if (man) scene.remove(man); man = build(st); scene.add(man); shown = key; }
       if (w !== lastW) { lastW = w; gl.setSize(w, 240, false); gl.domElement.style.width = '100%'; cam.aspect = w / 240; cam.updateProjectionMatrix(); }
       const t = now / 1000, e = Math.max(0, (now - since) / 1000), k = Math.sin(t * 6), P = man.userData;

@@ -65,8 +65,8 @@ add('pk',[['Huy hiệu vàng',250,C(124,140,8,'#d4b677')+C(124,140,3,'#10131c')]
   const body = layer(arm), extra = layer(null), hand = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   arm.append(hand);
   const find = id => ITEMS.find(i => i[0] === id);
-  function dress() {
-    const w = read().wear, get = c => find(w[c] || c + '0')[4];
+  function dress(tryOn) {
+    const w = { ...read().wear, ...tryOn }, get = c => find(w[c] || c + '0')[4];
     // bỏ tay phải của áo vì tay này cử động riêng
     const coat = get('ao').replace(/<path d="M62 112l-22 72 16 6 18-52zM138[^"]*"/, '<path d="M62 112l-22 72 16 6 18-52z"');
     body.innerHTML = `<g transform="${T}">${P('M66 270h28v12H60zM106 270h28l6 12h-34z', '#050506')}${get('quan')}${coat}${C(48, 190, 9, '#c98a45')}</g>`;
@@ -80,9 +80,9 @@ add('pk',[['Huy hiệu vàng',250,C(124,140,8,'#d4b677')+C(124,140,3,'#10131c')]
   const btn = (text, fn, on, off) => { const b = el('button', text); b.type = 'button'; b.className = 'btn sm' + (on ? ' primary' : ''); b.disabled = !!off; b.onclick = fn; return b; };
   const view = el('dialog', null, 'width:min(94vw,460px);max-height:90vh;overflow:auto;padding:14px;border-radius:18px;border:1px solid #d4b677;background:#0d1220;color:#f3eee2');
   document.body.append(view);
-  let cat = 'ao', who = 'gau', spot;
+  let cat = 'ao', who = 'gau', spot, peek = {}; // peek: đồ đang xem thử, không lưu
   const restore = () => { if (spot) { spot.replaceWith(spot.box); spot = null; } };
-  view.addEventListener('close', restore);
+  view.addEventListener('close', () => { restore(); peek = {}; window.vuPreview = null; });
   // Màu từng món để dựng lên Vũ 3D
   const vuLook = wear => Object.fromEntries(Object.entries(wear).filter(([c, id]) => id !== c + '0').map(([c, id]) => {
     const it = find(id);
@@ -94,11 +94,12 @@ add('pk',[['Huy hiệu vàng',250,C(124,140,8,'#d4b677')+C(124,140,3,'#10131c')]
     const head = el('div', null, 'display:flex;justify-content:space-between;align-items:center;gap:8px');
     head.append(el('b', TEST ? '∞ xu (thử)' : `${money} xu`), btn('Đóng', () => view.close()));
     const stage = el('div', null, 'text-align:center;padding:8px'), vu = who === 'vu', slot = vu ? 'wearVu' : 'wear';
-    const model = document.querySelector('.vu-3d');
-    if (!vu) { const pic = svg.cloneNode(true); pic.setAttribute('width', '120'); stage.append(pic); }
+    const model = document.querySelector('.vu-3d'), trying = Object.keys(peek).length > 0;
+    window.vuPreview = vu && trying ? vuLook({ ...s.wearVu, ...peek }) : null;
+    if (!vu) { dress(peek); const pic = svg.cloneNode(true); dress(); pic.setAttribute('width', '120'); stage.append(pic); }
     else if (model) { spot = document.createComment('vu'); spot.box = model; model.replaceWith(spot); stage.append(model); }
     const people = el('div', null, 'display:flex;gap:6px;margin:10px 0');
-    people.append(...[['gau', 'Gâu Gâu'], ['vu', 'Điệp viên Vũ']].map(([k, n]) => btn(n, () => { who = k; render(); }, k === who)));
+    people.append(...[['gau', 'Gâu Gâu'], ['vu', 'Điệp viên Vũ']].map(([k, n]) => btn(n, () => { who = k; peek = {}; render(); }, k === who)));
     const check = btn(today ? `Đã điểm danh · chuỗi ${n} ngày` : `Điểm danh +${REW[n % 7]} xu`, () => {
       const q = read(); q.bonus += REW[n % 7]; q.streak = n + 1; q.last = day(0); write(q); render();
     }, !today, today);
@@ -108,14 +109,21 @@ add('pk',[['Huy hiệu vàng',250,C(124,140,8,'#d4b677')+C(124,140,3,'#10131c')]
     list.append(...ITEMS.filter(i => i[1] === cat).map(([id, c, name, price]) => {
       const has = !price || s.own.includes(id), on = ((s[slot] || {})[c] || c + '0') === id;
       const box = el('div', null, 'border:1px solid #2b3247;border-radius:12px;padding:8px;text-align:center');
-      box.append(el('div', price ? name : 'Mặc định', 'margin-bottom:6px'), btn(on ? 'Đang mặc' : has ? 'Mặc' : `Mua ${price} xu`, () => {
+      const seeing = peek[c] === id;
+      if (seeing) box.style.borderColor = '#d4b677';
+      const row = el('div', null, 'display:flex;flex-wrap:wrap;gap:6px;justify-content:center');
+      box.append(el('div', price ? name : 'Mặc định', 'margin-bottom:6px'), row);
+      if (!has) row.append(btn(seeing ? 'Đang thử' : 'Xem thử', () => { if (seeing) delete peek[c]; else peek[c] = id; render(); view.scrollTop = 0; }, seeing));
+      const poor = !has && !TEST && money < price;
+      row.append(btn(on ? 'Đang mặc' : has ? 'Mặc' : poor ? `Cần ${price} xu` : `Mua ${price} xu`, () => {
         const q = read();
         if (!has && !TEST) { q.own.push(id); q.spent += price; }
+        delete peek[c];
         q[slot] = { ...q[slot], [c]: id }; q.vuLook = vuLook(q.wearVu || {}); write(q); dress(); render();
-      }, on, !has && !TEST && money < price));
+      }, on, poor));
       return box;
     }));
-    view.replaceChildren(head, people, stage, check, el('div', 'Học được 1 XP nhận thêm 2 xu.', 'font-size:12px;opacity:.7;margin-top:6px'), tabs, list);
+    view.replaceChildren(head, people, stage, ...(trying ? [btn('Bỏ xem thử', () => { peek = {}; render(); })] : []), check, el('div', 'Học được 1 XP nhận thêm 2 xu.', 'font-size:12px;opacity:.7;margin-top:6px'), tabs, list);
   }
   const open = btn('Shop điệp viên: mua đồ cho Vũ và Gâu Gâu', () => { render(); view.showModal(); }, true);
   open.style.cssText = 'width:100%;margin-bottom:12px';
