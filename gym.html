@@ -14,6 +14,7 @@ input{width:100%;margin-top:8px}button{cursor:pointer}button.on{background:var(-
 svg{width:200px;max-width:100%}
 </style></head><body><main>
 <p style="margin:0 0 8px"><a href="./index.html">← Về trang chính</a></p><h1>Phòng tập điệp viên</h1>
+<div class="box"><b id="streak" style="font-size:20px"></b><br><small id="record"></small><div id="week" style="color:var(--gold);letter-spacing:3px" aria-label="7 ngày gần nhất"></div></div>
 <div class="box"><div id="fig"></div><b id="name"></b><div class="row" id="forms"></div><div class="row"><button id="outfit">Đổi: tuxedo / cởi trần</button></div><small>Kéo ngang trên nhân vật để xoay</small><div class="row"><button id="done" class="on">Xong 1 buổi tập</button></div><small id="count"></small></div>
 <div class="box"><h2>Buổi tập</h2><div class="row" id="exs"></div><p id="tip"></p><div id="hud" style="font-size:24px;font-weight:700">Sẵn sàng</div><div style="height:8px;background:#222a3d;border-radius:8px;margin:10px 0;overflow:hidden"><div id="bar" style="height:100%;width:0;background:var(--gold)"></div></div><button id="go" class="on">Bắt đầu tập</button><br><small>3 hiệp × 12 rep, nghỉ 20 giây</small></div>
 <div class="box ex"><h2>Thêm bài tập</h2><input id="t" placeholder="Tên bài, ví dụ: Hít đất" maxlength="60"><input id="n" placeholder="Ghi chú form: lưng thẳng, khuỷu 45 độ" maxlength="200"><input id="u" type="url" placeholder="Link video (YouTube)"><label><input id="f" type="file" accept="image/*,video/*">Ảnh hoặc video ngắn trong máy</label><div class="row"><button id="add" class="on">Thêm bài</button></div></div>
@@ -23,7 +24,17 @@ svg{width:200px;max-width:100%}
 const $=i=>document.getElementById(i),FORMS=[['Ốm',0],['Cân đối',10],['Săn chắc',30],['Cơ bắp',60]];
 let sessions=0,view=null;
 const extra=()=>{try{return JSON.parse(localStorage.getItem('vuhub-extra'))||{}}catch(e){return{}}};
-const saveN=()=>{try{const d=extra();d.gym=sessions;localStorage.setItem('vuhub-extra',JSON.stringify(d))}catch(e){}};
+const vnDay=b=>new Date(Date.now()+252e5-b*864e5).toISOString().slice(0,10);
+// Cho nghỉ tối đa 1 ngày giữa hai buổi để cơ hồi phục; nghỉ 2 ngày liền là đứt chuỗi
+function chain(){
+ const days=[...(extra().gymDays||[])].sort();let n=0,best=0,prev=0;
+ days.forEach(k=>{const t=Date.parse(k);n=t-prev<=1728e5?n+1:1;prev=t;best=Math.max(best,n)});
+ const alive=Date.parse(vnDay(0))-prev<=1728e5;
+ $('streak').textContent=`🔥 Chuỗi tập: ${alive?n:0} buổi`;
+ $('record').textContent=`Kỷ lục ${best} · được nghỉ 1 ngày giữa hai buổi`;
+ $('week').textContent=[6,5,4,3,2,1,0].map(b=>days.includes(vnDay(b))?'●':'○').join(' ');
+}
+const saveN=()=>{try{const d=extra();d.gym=sessions;d.gymDays=[...new Set([...(d.gymDays||[]),vnDay(0)])];localStorage.setItem('vuhub-extra',JSON.stringify(d))}catch(e){}};
 sessions=extra().gym||0;
 const level=()=>FORMS.reduce((a,f,i)=>sessions>=f[1]?i:a,0);
 let tank=false,yaw=.25,man,drag=null;
@@ -144,6 +155,7 @@ function menu(){
 }
 function btn(t,fn,on){const b=document.createElement('button');b.textContent=t;b.onclick=fn;if(on)b.className='on';return b}
 function draw(){
+ chain();
  const real=level(),k=view??real,next=FORMS[real+1];
  figure(k);$('name').textContent=FORMS[k][0]+(view!==null&&view!==real?' (xem trước)':'');
  $('forms').replaceChildren(...FORMS.map((f,i)=>btn(`${f[0]} · ${f[1]}`,()=>{view=i;draw()},i===k)));
@@ -173,15 +185,17 @@ try{const q=indexedDB.open('vuhub-gym',1);q.onupgradeneeded=()=>q.result.createO
 draw();
 // Gâu Gâu cơ bắp: cơ to theo dạng, cổ vũ khi tập
 (function(){
- const css=document.createElement('style');
- css.textContent=`.gg{position:fixed;right:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:96px;text-align:center;z-index:9;cursor:pointer}
-.gg svg{width:96px;filter:drop-shadow(0 0 1.5px #d4b677)}.gg b{position:absolute;right:8px;bottom:100%;width:max-content;max-width:190px;background:var(--gold);color:#10131c;padding:4px 10px;border-radius:12px 12px 2px 12px;font-size:13px}
-.gg b:empty{display:none}.gg small{background:#10151f;border:1px solid var(--gold);border-radius:8px;padding:1px 7px;color:#f0dfae;font-size:10px}
+ const embed=!!window.frameElement,host=embed?parent.document:document;
+ if(embed){const c=document.createElement('style');c.textContent='body{background:transparent}main{padding:0;max-width:640px}main>p,main>h1{display:none}';document.head.append(c)}
+ const css=host.createElement('style');
+ css.textContent=`.gg{position:fixed;right:8px;bottom:calc(${embed?80:10}px + env(safe-area-inset-bottom,0px));width:96px;text-align:center;z-index:9;cursor:pointer}
+.gg svg{width:96px;filter:drop-shadow(0 0 1.5px #d4b677)}.gg b{position:absolute;right:8px;bottom:100%;width:max-content;max-width:190px;background:#d4b677;color:#10131c;padding:4px 10px;border-radius:12px 12px 2px 12px;font-size:13px}
+.gg b:empty{display:none}.gg small{background:#10151f;border:1px solid #d4b677;border-radius:8px;padding:1px 7px;color:#f0dfae;font-size:10px}
 .gg .l,.gg .r{transform-box:view-box;transition:transform .35s}.gg .l{transform-origin:34px 66px}.gg .r{transform-origin:86px 66px}
 .gg.flex .l{transform:rotate(12deg) translateY(-4px)}.gg.flex .r{transform:rotate(-12deg) translateY(-4px)}.gg.flex svg{animation:gg .5s ease}
 @keyframes gg{50%{transform:translateY(-10px) scale(1.06)}}`;
- document.head.append(css);
- const d=document.createElement('div');d.className='gg';d.innerHTML='<b></b><div></div><small>Gâu Gâu</small>';document.body.append(d);
+ host.head.append(css);
+ const d=host.createElement('div');d.className='gg';d.innerHTML='<b></b><div></div><small>Gâu Gâu</small>';host.body.append(d);
  const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,E=(x,y,a,b,f,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`;
  function dog(k){
   const fur='#c98a45',line='#8a5a26',b=5+k*2.2,w=20+k*4;
@@ -196,6 +210,7 @@ ${C(60,36,23,fur)}${E(36,31,8,18,'#6d3f1e','transform="rotate(22 36 31)"')}${E(8
  const say=t=>{d.querySelector('b').textContent=t;d.classList.remove('flex');void d.offsetWidth;d.classList.add('flex');clearTimeout(timer);timer=setTimeout(()=>{d.classList.remove('flex');d.querySelector('b').textContent=''},1800)};
  d.onclick=()=>say(['Gâu! Xem bắp tay em nè.','Tập đi sếp, đừng ngắm em.','Form chuẩn quan trọng hơn số rep.'][Math.floor(Math.random()*3)]);
  setInterval(()=>{
+  if(embed)d.style.display=frameElement.getClientRects().length?'':'none';
   const k=view??level();if(k!==shown){d.querySelector('div').innerHTML=dog(k);shown=k}
   const h=$('hud').textContent;if(h===last)return;last=h;
   const rep=+(h.match(/Rep (\d+)/)||[])[1];
