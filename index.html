@@ -259,7 +259,7 @@
       border-top: 1px solid var(--border);
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: none;grid-auto-flow:column;grid-auto-columns:minmax(78px,1fr);overflow-x:auto;scrollbar-width:thin;
       gap: 2px;
     }
 
@@ -671,7 +671,7 @@
     .hr { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
     .hidden { display: none !important; }
   </style>
-</head>
+<style>.vu-integrated{margin:16px 0;border:1px solid var(--border);border-radius:12px;padding:12px}.vu-integrated>summary{cursor:pointer;font-weight:650;margin-bottom:12px}.bottom-nav .bottom-btn{white-space:nowrap}</style></head>
 <body>
   <div class="app">
     <!-- Desktop Sidebar -->
@@ -769,7 +769,7 @@
 
         <!-- TAB 2: TIẾNG NHẬT -->
         <section class="tab-panel" id="tab-japanese">
-          <a class="dz-directorate" href="operations.html#learn">00 / AGENT ACADEMY 3.0 — TỪ VỰNG · NGỮ PHÁP · KANJI · NGHE · QUIZ</a>
+          <details class="vu-integrated" open><summary>Học ngoại ngữ nâng cao</summary><div data-vu-frame="learn"></div></details>
           <div class="grid grid-2">
             <div class="card">
               <div class="card-header">
@@ -907,7 +907,8 @@
               </div>
             </div>
           </div>
-        </section>
+        <details class="vu-integrated" open><summary>Nhật ký mức tạ và số lần</summary><div data-vu-frame="fitness"></div></details>
+</section>
 
         <!-- TAB 4: TIN TỨC & ĐI NHẬT -->
         <section class="tab-panel" id="tab-japan">
@@ -965,7 +966,8 @@
             <div class="small muted mb-8">Liên kết tìm kiếm trực tiếp trên Google News (mở tra cứu mới bất cứ lúc nào):</div>
             <div class="row" id="quickSearchLinks"></div>
           </div>
-        </section>
+        <details class="vu-integrated" open><summary>Hồ sơ và kế hoạch đi Nhật</summary><div data-vu-frame="skills"></div></details>
+</section>
 
         <!-- TAB 5: XEM NGÀY & TÂM LINH -->
         <section class="tab-panel" id="tab-calendar">
@@ -1018,6 +1020,7 @@
           </div>
         </section>
         <section class="tab-panel" id="tab-map"></section>
+<section class="tab-panel" id="tab-finance"><div data-vu-frame="finance"></div></section><section class="tab-panel" id="tab-journal"><div data-vu-frame="journal"></div></section><section class="tab-panel" id="tab-analytics"><div data-vu-frame="analytics"></div></section><section class="tab-panel" id="tab-archive"><div data-vu-frame="archive"></div></section><section class="tab-panel" id="tab-settings"><div data-vu-frame="settings"></div></section>
       </main>
     </div>
   </div>
@@ -1091,11 +1094,16 @@
       const STORAGE_KEY = 'vu_hub_state_v1';
 
       const NAV_ITEMS = [
-        { id: 'overview', label: 'Tổng quan', short: 'Home', icon: 'home' },
-        { id: 'japanese', label: 'Tiếng Nhật', short: 'Japanese', icon: 'book' },
-        { id: 'workout',  label: 'Tập luyện', short: 'Training', icon: 'bolt' },
-        { id: 'japan',    label: 'Tin tức & Đi Nhật', short: 'Japan', icon: 'globe' },
-        { id: 'calendar', label: 'Lịch và bản đồ', short: 'Lịch và bản đồ', icon: 'map' },
+        { id: 'overview', label: 'Tổng quan', short: 'Tổng quan', icon: 'home' },
+        { id: 'japanese', label: 'Tiếng Nhật', short: 'Tiếng Nhật', icon: 'book' },
+        { id: 'workout',  label: 'Tập luyện', short: 'Tập luyện', icon: 'bolt' },
+        { id: 'japan',    label: 'Tin tức & Đi Nhật', short: 'Đi Nhật', icon: 'globe' },
+        { id: 'calendar', label: 'Lịch và bản đồ', short: 'Lịch & bản đồ', icon: 'map' },
+        { id:'finance',label:'Tài chính',short:'Tài chính',icon:'book' },
+        { id:'journal',label:'Nhật ký',short:'Nhật ký',icon:'book' },
+        { id:'analytics',label:'Thống kê',short:'Thống kê',icon:'bolt' },
+        { id:'archive',label:'Cột mốc',short:'Cột mốc',icon:'globe' },
+        { id:'settings',label:'Sao lưu & đồng bộ',short:'Sao lưu',icon:'book' },
       ];
 
       const SVG_ICONS = {
@@ -1793,9 +1801,18 @@
         const navItem = NAV_ITEMS.find((x) => x.id === (tabId === 'map' ? 'calendar' : tabId));
         document.getElementById('topbarTitle').textContent = navItem ? navItem.label : 'quocvupn';
         buildNav();
+        activateVuFrames();
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
+      function activateVuFrames(){
+        document.querySelectorAll('.tab-panel.active [data-vu-frame]').forEach(host=>{
+          let iframe=host.querySelector('iframe');if(!iframe){iframe=document.createElement('iframe');iframe.title='Chức năng '+host.dataset.vuFrame;iframe.src='operations.html?embed=1#'+host.dataset.vuFrame;iframe.style.cssText='width:100%;border:0;display:block;height:650px;';host.append(iframe)}else{iframe.contentWindow?.postMessage({type:'vuhub-refresh'},location.origin)}
+        });
+        const active=document.querySelector('#mobileNav .active');if(active)active.scrollIntoView({block:'nearest',inline:'nearest'});
+      }
+      window.addEventListener('message',e=>{if(e.origin!==location.origin)return;const iframe=[...document.querySelectorAll('[data-vu-frame] iframe')].find(f=>f.contentWindow===e.source);if(!iframe)return;if(e.data?.type==='vuhub-height'){const h=Number(e.data.height);if(Number.isFinite(h)&&h>0)iframe.style.height=Math.min(100000,Math.max(120,h))+'px'}else if(e.data?.type==='vuhub-route'){const tabs={home:'overview',learn:'japanese',habits:'overview',fitness:'workout',skills:'japan',finance:'finance',journal:'journal',analytics:'analytics',archive:'archive',settings:'settings'};if(tabs[e.data.route])switchTab(tabs[e.data.route])}});
+      window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY){state=loadState();renderAll()}});
       function updateClock() {
         const now = getVnParts();
         const meta = `${WEEKDAYS_VI[now.wd]}, ${now.displayDate} • ${now.displayTime} (UTC+7)`;
@@ -2637,6 +2654,7 @@
       ensureLog(state.activeDateKey);
       renderAll();
       renderTimer();
+      const initialTab=new URLSearchParams(location.search).get("tab");if(NAV_ITEMS.some(x=>x.id===initialTab))switchTab(initialTab);
       loadNewsData(false);
 
       setInterval(updateClock, 1000);
@@ -2692,7 +2710,7 @@
   if (f.contentDocument && f.contentDocument.readyState === 'complete') hook();
 })();
 </script>
-<link rel="stylesheet" href="./double-zero.css?v=30">
-<script src="./double-zero.js?v=30"></script>
+<link rel="stylesheet" href="./double-zero.css?v=31">
+<script src="./double-zero.js?v=31"></script>
 </body>
 </html>

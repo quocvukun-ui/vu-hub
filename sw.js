@@ -1,5 +1,5 @@
 // Network-first, offline fallback. Cache is isolated to this app.
-const CACHE = 'vuhub-double-zero-v30';
+const CACHE = 'vuhub-double-zero-v31';
 const CORE = ['./','index.html','operations.html','operations.css','operations.js','academy-data.js','gym.html','nihongo.html','double-zero.css','double-zero.js','kana-game.js','fx.js','nihongo.js','quest.js','extras.js','theme.js','journal.js','maps.js','vu.js','clock.js','spy.js','cargames.js','talk.js','practice.js','mini-agent.js','shop.js','lich.js','home.js','manifest.json','apple-touch-icon.png','icon-512.png','icon-192.png','data/news.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE && (k.startsWith('vuhub-double-zero-')||/^vuhub-v\d+$/.test(k))).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
