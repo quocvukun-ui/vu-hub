@@ -60,30 +60,39 @@
     const sun = new T.DirectionalLight(0xffffff, .8); sun.position.set(2, 4, 5);
     scene.add(sun, new T.AmbientLight(0xffffff, .6));
     let man, shown = -1, lastW = 0;
+    const wear = () => { try { return JSON.parse(localStorage.getItem('vuhub-extra')).shop.vuLook || {}; } catch (e) { return {}; } };
     function build(s) {
+      const W = wear(), pk = W.pk || '', isHat = pk.startsWith('Mũ');
       const g = new T.Group(), P = {};
       const mesh = (geo, color, p, x, y, z = 0) => { const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color, roughness: .45, metalness: .15 })); m.position.set(x, y, z); p.add(m); return m; };
       const B = (w, h, d) => new T.BoxGeometry(w, h, d), S = r => new T.SphereGeometry(r, 28, 20), C = (a, b, h) => new T.CylinderGeometry(a, b, h, 20);
-      const suit = [0x1c2333,0x2a3a5c,0x24403a,0x14171f,0xf4f0e6,0x5a1420,0x14306b,0x3d1d63,0x101014,0xb8923f][s], skin = 0xf0c29a;
-      const limb = (x, y, r, len, end, color) => { const j = new T.Group(); j.position.set(x, y, 0); g.add(j); mesh(C(r, r * .85, len), suit, j, 0, -len / 2); mesh(end, color, j, 0, -len, .04); return j; };
-      P.legL = limb(-.2, .95, .16, .85, B(.26, .14, .44), 0x050505); P.legR = limb(.2, .95, .16, .85, B(.26, .14, .44), 0x050505);
+      const suit = W.ao || [0x1c2333,0x2a3a5c,0x24403a,0x14171f,0xf4f0e6,0x5a1420,0x14306b,0x3d1d63,0x101014,0xb8923f][s], skin = 0xf0c29a, hand = pk === 'Găng tay da' ? '#15171d' : skin;
+      const limb = (x, y, r, len, end, color, cloth = suit) => { const j = new T.Group(); j.position.set(x, y, 0); g.add(j); mesh(C(r, r * .85, len), cloth, j, 0, -len / 2); mesh(end, color, j, 0, -len, .04); return j; };
+      P.legL = limb(-.2, .95, .16, .85, B(.26, .14, .44), 0x050505, W.quan || suit); P.legR = limb(.2, .95, .16, .85, B(.26, .14, .44), 0x050505, W.quan || suit);
       P.torso = new T.Group(); g.add(P.torso);
       mesh(C(.46, .34, .95), suit, P.torso, 0, 1.42).scale.z = .62;
       mesh(B(.22, .6, .04), 0xffffff, P.torso, 0, 1.55, .27); mesh(B(.09, .5, .04), 0x9b1c2e, P.torso, 0, 1.5, .3); mesh(B(.2, .07, .06), 0x111111, P.torso, 0, 1.84, .3);
-      P.armL = limb(-.54, 1.8, .12, .78, S(.13), skin); P.armR = limb(.54, 1.8, .12, .78, S(.13), skin);
+      P.armL = limb(-.54, 1.8, .12, .78, S(.13), hand); P.armR = limb(.54, 1.8, .12, .78, S(.13), hand);
       P.head = new T.Group(); P.head.position.set(0, 2.35, 0); g.add(P.head);
       mesh(S(.46), skin, P.head, 0, 0);
       mesh(new T.SphereGeometry(.49, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2.5), 0x17100b, P.head, 0, .03).rotation.x = -.3;
-      [-.17, .17].forEach(x => mesh(s >= 3 ? B(.24, .12, .05) : S(.05), 0x050505, P.head, x, .03, .45));
+      [-.17, .17].forEach(x => mesh(s >= 3 || W.kinh ? B(.24, .12, .05) : S(.05), W.kinh || 0x050505, P.head, x, .03, .45));
       mesh(B(.18, .035, .03), 0x7a3b30, P.head, 0, -.18, .43);
-      if (s >= 3) mesh(B(.34, .26, .1), 0xd4b677, P.armR, .06, -.98, .04);
+      if (W.dongho) mesh(C(.14, .14, .1), W.dongho, P.armL, 0, -.62);
+      if (W.sung) { mesh(B(.1, .14, .46), W.sung, P.armR, 0, -.84, .26); mesh(B(.09, .24, .12), W.sung, P.armR, 0, -.9, .08); }
+      if (pk === 'Vali tài liệu') mesh(B(.44, .34, .14), '#6b4423', P.armL, -.06, -1.04, .04);
+      if (pk === 'Tai nghe mật vụ') mesh(S(.1), '#111111', P.head, .47, 0);
+      if (pk === 'Huy hiệu vàng') mesh(S(.1), '#ffd34d', P.torso, .24, 1.62, .3);
+      if (pk === 'Hoa cài áo') mesh(S(.1), '#e03a4a', P.torso, .24, 1.7, .3);
+      if (pk === 'Khăn choàng đỏ') { mesh(new T.TorusGeometry(.3, .09, 10, 30), '#b3202c', P.torso, 0, 1.9).rotation.x = Math.PI / 2; mesh(B(.16, .6, .06), '#b3202c', P.torso, .2, 1.6, .32); }
+      if (s >= 3 && !W.sung) mesh(B(.34, .26, .1), 0xd4b677, P.armR, .06, -.98, .04);
       if (s >= 5) mesh(B(.95, 1.5, .05), s === 9 ? 0x9b1c2e : 0x0d0f16, P.torso, 0, 1.15, -.36);
       if (s >= 6) [-.52, .52].forEach(x => mesh(B(.34, .12, .36), 0xd4b677, P.torso, x, 1.87));
       if (s >= 8) [-1, 1].forEach(x => mesh(new T.OctahedronGeometry(.16), 0x5fe0ff, g, x * 1.05, 2.4));
       if (s === 9) { [-.2, 0, .2].forEach((x, i) => mesh(new T.ConeGeometry(.1, i === 1 ? .38 : .26, 4), 0xffd34d, P.head, x, .88)); }
       if (s >= 7) mesh(new T.TorusGeometry(.95, .04, 8, 60), 0xd4b677, g, 0, .02).rotation.x = Math.PI / 2;
       if (s >= 1) mesh(S(.07), 0xd4b677, P.torso, -.24, 1.7, .3);
-      if (s >= 2) { const hat = s === 4 ? 0xf4f0e6 : 0x14171f; mesh(C(.62, .62, .06), hat, P.head, 0, .33); mesh(C(.34, .4, .34), hat, P.head, 0, .52); mesh(C(.41, .41, .08), 0xd4b677, P.head, 0, .4); }
+      if (s >= 2 || isHat) { const hat = { 'Mũ phớt': '#181b24', 'Mũ lưỡi trai': '#1c3260', 'Mũ cao bồi': '#6b4423', 'Mũ ảo thuật': '#111111' }[pk] || (s === 4 ? 0xf4f0e6 : 0x14171f); mesh(C(.62, .62, .06), hat, P.head, 0, .33); mesh(C(.34, .4, .34), hat, P.head, 0, .52); mesh(C(.41, .41, .08), 0xd4b677, P.head, 0, .4); }
       g.scale.setScalar(.98 + s * .012); g.userData = P;
       return g;
     }
@@ -97,8 +106,8 @@
     (function loop(now) {
       requestAnimationFrame(loop);
       if (!box.offsetParent || document.hidden) return;
-      const st = stage(level()), w = box.clientWidth;
-      if (st !== shown) { if (man) scene.remove(man); man = build(st); scene.add(man); shown = st; }
+      const st = stage(level()), key = st + JSON.stringify(wear()), w = box.clientWidth;
+      if (key !== shown) { if (man) scene.remove(man); man = build(st); scene.add(man); shown = key; }
       if (w !== lastW) { lastW = w; gl.setSize(w, 240, false); gl.domElement.style.width = '100%'; cam.aspect = w / 240; cam.updateProjectionMatrix(); }
       const t = now / 1000, e = Math.max(0, (now - since) / 1000), k = Math.sin(t * 6), P = man.userData;
       [P.legL, P.legR, P.armL, P.armR, P.torso, P.head].forEach(o => o.rotation.set(0, 0, 0));
