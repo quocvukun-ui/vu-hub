@@ -29,12 +29,12 @@
   const css = el('style');
   css.textContent = `.q-hero{padding:18px;border-radius:18px;background:linear-gradient(140deg,#10284a,#0b1321);border:1px solid #d4b67755;color:#f3eee2;margin-bottom:12px}
 .q-lv{font-size:34px;font-weight:800;color:#f0dfae}.q-bar{height:8px;background:#ffffff1a;border-radius:8px;overflow:hidden;margin:8px 0}.q-bar i{display:block;height:100%;background:#d4b677}
-.q-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}.q-nav button{min-height:48px;padding:4px;font-size:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}.q-nav button.on{background:#d4b677;color:#0b0f17;font-weight:700}
+.q-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}.q-nav button{min-height:48px;padding:4px;font-size:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}.q-nav button.on{background:#d4b677;color:#0b0f17;font-weight:700}
 .q-opt{display:grid;gap:8px;margin-top:10px}.q-big{font-size:22px;font-weight:700;text-align:center;padding:14px 0}`;
   document.head.append(css);
 
   // Chia các thẻ cũ vào 4 khu, không xoá thẻ nào
-  const names = ['Bảng chữ cái', 'Chuyên ngành ô tô', 'Trò chơi', 'Bài học'];
+  const names = ['Bảng chữ cái', 'Chuyên ngành ô tô', 'Trò chơi', 'Bài học', 'Giao tiếp'];
   const panes = names.map(() => el('div'));
   const old = [...tab.querySelectorAll('.card')].filter(c => !c.parentElement.closest('.card'));
   const goals = [];
