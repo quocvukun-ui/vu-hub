@@ -34,14 +34,16 @@ FEEDS = [
     {
         "category": "auto_tokutei",
         "label": "Ô tô & Tokutei",
-        "query": "(kỹ sư ô tô Nhật Bản OR tokutei ginou Nhật Bản OR bảo dưỡng ô tô Nhật)",
+        "query": '(kỹ sư ô tô Nhật Bản OR tokutei ginou OR "kỹ năng đặc định" ô tô)',
         "limit": 6,
+        "days": 30,
     },
     {
         "category": "visa_policy",
         "label": "Visa & Chính sách",
-        "query": "(visa Nhật Bản OR lao động Việt Nam tại Nhật OR chính sách nhập cư Nhật Bản)",
+        "query": '("lao động Việt Nam" Nhật Bản OR "kỹ năng đặc định" OR "visa kỹ sư" Nhật OR nhập cư Nhật Bản)',
         "limit": 6,
+        "days": 30,
     },
     {
         "category": "yen_economy",
@@ -100,7 +102,7 @@ MUST = {
     "auto_tokutei": r"ô tô|\bxe\b|kỹ sư|tokutei|kỹ năng đặc định",
     "visa_policy": r"lao động|thực tập sinh|kỹ năng đặc định|tokutei|nhập cư|tư cách lưu trú|kỹ sư|(visa|thị thực).*(làm việc|kỹ năng)",
     "yen_economy": r"\byên\b|\byen\b|\bjpy\b",
-    "japan_general": r"việc làm|lao động|người việt|lương|làm thêm|tuyển dụng",
+    "japan_general": r"việc làm|lao động|lương|làm thêm|tuyển dụng",
 }
 SKIP = r"du lịch|du khách|hàn quốc|trung quốc|đài loan|\busd\b"
 
@@ -113,7 +115,7 @@ def is_relevant(category: str, title: str) -> bool:
 
 
 def fetch_rss_items(feed: dict) -> list[dict]:
-    encoded_q = urllib.parse.quote(feed["query"] + " when:7d")
+    encoded_q = urllib.parse.quote(feed["query"] + f" when:{feed.get('days', 7)}d")
     url = (
         f"https://news.google.com/rss/search"
         f"?q={encoded_q}&hl=vi&gl=VN&ceid=VN:vi"
