@@ -67,12 +67,23 @@ ${hand('vhH', 42, 4, '#14252f')}${hand('vhM', 62, 3, '#14252f')}${hand('vhS', 70
     box.innerHTML = '<div class="card-header"><h2 class="card-title">Đổi Yên & báo chí</h2></div><input type="number" inputmode="numeric" placeholder="Nhập số Yên (¥)" style="width:100%;padding:10px;font-size:16px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)"><p class="vh-muted">Nhập số tiền để đổi sang đồng.</p><div class="vh-links">' +
       [['VnExpress: Nhật Bản','https://news.google.com/search?q=Nh%E1%BA%ADt%20B%E1%BA%A3n%20VnExpress&hl=vi&gl=VN&ceid=VN:vi'],['NHK tiếng Việt','https://www3.nhk.or.jp/nhkworld/vi/news/'],['Tuổi Trẻ','https://tuoitre.vn/'],['Cục QL lao động ngoài nước','https://dolab.gov.vn/']].map(l => `<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${l[1]}">${l[0]} ↗</a>`).join('') + '</div>';
     japan.prepend(box);
-    box.querySelector('input').addEventListener('input', async e => {
-      const out = box.querySelector('p'), yen = Number(e.target.value);
+    const input = box.querySelector('input'), out = box.querySelector('p');
+    let toYen = false; // false: Yên → Việt, true: Việt → Yên
+    const swap = document.createElement('button');
+    swap.type = 'button'; swap.className = 'btn sm'; swap.style.marginBottom = '8px';
+    const label = () => {
+      swap.textContent = toYen ? '⇄ Đang đổi: Việt → Yên' : '⇄ Đang đổi: Yên → Việt';
+      input.placeholder = toYen ? 'Nhập số tiền Việt (₫)' : 'Nhập số Yên (¥)';
+    };
+    swap.onclick = () => { toYen = !toYen; label(); input.value = ''; out.textContent = 'Nhập số tiền để đổi.'; };
+    label(); input.before(swap); out.textContent = 'Nhập số tiền để đổi.';
+    input.addEventListener('input', async () => {
+      const amount = Number(input.value);
       try {
         const d = await (await fetch('./data/news.json', { cache: 'no-store' })).json();
         const rate = d.jpy_vnd_rate || d.jpy_vnd;
-        out.textContent = rate && yen > 0 ? `≈ ${Math.round(yen * rate).toLocaleString('vi-VN')} ₫ (1 ¥ = ${rate} ₫, tham khảo)` : 'Nhập số tiền để đổi sang đồng.';
+        const result = toYen ? `${Math.round(amount / rate).toLocaleString('vi-VN')} ¥` : `${Math.round(amount * rate).toLocaleString('vi-VN')} ₫`;
+        out.textContent = rate && amount > 0 ? `≈ ${result} (1 ¥ = ${rate} ₫, tham khảo)` : 'Nhập số tiền để đổi.';
       } catch (err) { out.textContent = 'Chưa tải được tỷ giá, hãy thử lại khi có mạng.'; }
     });
   }
