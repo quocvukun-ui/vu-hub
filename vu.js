@@ -10,10 +10,10 @@
 .vh-oath h3{font:700 26px 'Shippori Mincho',serif;text-align:center;color:#d4b677}
 .vo-ja p{font:500 18px/2.2 'Shippori Mincho',serif;text-align:center}.vo-ja small{display:block;font:12px/1.5 Montserrat,sans-serif;color:var(--muted)}.no-ro small{display:none}
 .vu-jp{font:600 26px 'Cormorant Garamond',serif;color:#d4b677;text-align:center;letter-spacing:1px}
-.vu-run{position:fixed;left:0;right:0;bottom:0;z-index:30;overflow:hidden;white-space:nowrap;background:#070c16ee;border-top:1px solid #d4b67755;padding:4px 0 calc(4px + env(safe-area-inset-bottom,0px))}
-.vu-run div{display:inline-block;padding-left:100%;animation:vu 25s linear infinite;font:italic 600 18px 'Cormorant Garamond',serif;color:#e8d5a4}.vu-run a{color:inherit}.vu-run:hover div{animation-play-state:paused}
-@keyframes vu{to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.vu-run div{animation:none;padding:0;width:100%;text-align:center}}
-body{padding-bottom:36px}
+.vu-run{position:fixed;left:0;right:0;top:62%;z-index:-1;overflow:hidden;pointer-events:none;opacity:.13}
+.vu-run div{display:flex;width:max-content;animation:vu 40s linear infinite;font:italic 700 64px/1.3 'Cormorant Garamond',serif;color:#e8d5a4}
+.vu-run span{white-space:nowrap;padding-right:48px}
+@keyframes vu{to{transform:translateX(-50%)}}
 .vu-days{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.vu-days i{aspect-ratio:1;border-radius:4px;background:#ffffff14}.vu-3d{height:240px}`));
 
   // Giờ Nhật
@@ -24,9 +24,10 @@ body{padding-bottom:36px}
     tick(); setInterval(tick, 1000);
   }
 
-  // Chữ chạy (ghép email lúc hiển thị để tránh bot đơn giản)
-  const mail = ['quocvukun', 'gmail.com'].join('@');
-  const run = make('div', 'vu-run', `<div>✦ Phạm Nguyễn Quốc Vũ ✦ <a href="mailto:${mail}">${mail}</a> ✦</div>`);
+  // Chữ chạy mờ dưới nền (2 bản giống nhau để nối vòng liền mạch)
+  const line = '<span>✦ Phạm Nguyễn Quốc Vũ ✦ ' + ['quocvukun', 'gmail.com'].join('@') + '</span>';
+  const run = make('div', 'vu-run', `<div>${line}${line}</div>`);
+  run.setAttribute('aria-hidden', 'true');
   document.body.append(run);
   const nav = [...document.querySelectorAll('nav,aside')].find(n => { const s = getComputedStyle(n), r = n.getBoundingClientRect(); return s.position === 'fixed' && r.top > innerHeight / 2; });
   if (nav) run.style.bottom = nav.offsetHeight + 'px';

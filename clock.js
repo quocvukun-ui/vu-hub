@@ -82,7 +82,56 @@ big3=[[161,240],[319,240],[240,316]].map(([x,y])=>{C(x,y,36,'#0b1730',{},main);r
 ['h','m','s'].forEach(k=>{main.append(hands[k].el[1].parentNode);hands[k].el[0].parentNode.style.filter='brightness(0)'});
 main.querySelectorAll(':scope>circle').forEach(c=>{if(c.getAttribute('cx')==='240'&&+c.getAttribute('r')<=10)main.append(c)});
 sweep.remove()}
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let start=null;
+// Hiệu ứng cho điện thoại: chỉ dùng transform/opacity (GPU) nên mượt và nhẹ pin
+let sec=null;
+if(phone){
+const st=document.createElement('style');st.textContent=`
+.vh-face{position:relative;touch-action:pan-y;transition:transform .25s}
+.vh-face>svg{display:block}
+.vh-face::before{content:'';position:absolute;left:5%;top:5%;width:90%;aspect-ratio:436/456;border-radius:50%;box-shadow:0 22px 34px #000c,0 0 38px #c9a45c40;z-index:-1}
+.vh-hero .vh-watch .vh-sec{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:none}
+.vh-fx{position:absolute;left:50%;top:50%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+.vh-glass{width:77%}
+.vh-glass::after{content:'';position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,#ffffff38 50%,transparent 58%);animation:vh-sweep 6s ease-in-out infinite}
+.vh-rim{width:94.5%;-webkit-mask:radial-gradient(closest-side,transparent 84%,#000 85%);mask:radial-gradient(closest-side,transparent 84%,#000 85%)}
+.vh-rim::after{content:'';position:absolute;inset:0;background:conic-gradient(transparent 0 8%,#fff3c8b0 13%,transparent 18% 58%,#fff3c880 63%,transparent 68%);animation:vh-spin 9s linear infinite}
+.vh-spark{position:absolute;width:18px;height:18px;margin:-9px;background:#fffbe8;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:vh-spark 4s ease-in-out infinite;pointer-events:none}
+@keyframes vh-sweep{0%,20%{transform:translateX(-85%)}75%,100%{transform:translateX(85%)}}
+@keyframes vh-spin{to{transform:rotate(360deg)}}
+@keyframes vh-spark{0%,70%,100%{opacity:0;transform:scale(.2)}82%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+.no-fx .vh-fx,.no-fx .vh-spark{display:none}`;
+document.head.append(st);
+const face=document.createElement('div');face.className='vh-face';box.append(face);face.append(w);
+// Kim giây nằm ở lớp riêng, tâm lớp trùng tâm mặt số
+sec=document.createElementNS(N,'svg');sec.setAttribute('viewBox','22 22 436 456');sec.setAttribute('class','vh-sec');face.append(sec);
+const g=E('g',{transform:'translate(0 10)'},sec);
+E('line',{x1:240,y1:282,x2:240,y2:82,stroke:'#ff9d6b','stroke-width':2},g);
+C(240,269,5,'#ff9d6b',{},g);C(240,240,6,gold,{},g);
+hands.s.el.forEach(e=>e.remove());delete hands.s;
+['vh-glass','vh-rim'].forEach(c=>{const d=document.createElement('div');d.className='vh-fx '+c;face.append(d)});
+[[14,24,0],[87,30,1.3],[91,70,2.6],[11,74,3.4]].forEach(([x,y,t])=>{const i=document.createElement('i');i.className='vh-spark';i.style.cssText=`left:${x}%;top:${y}%;animation-delay:${t}s`;face.append(i)});
+const spin=sec.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:60000,iterations:Infinity});
+const sync=()=>spin.currentTime=Date.now()%60000;sync();
+document.addEventListener('visibilitychange',sync);
+// Đung đưa nhẹ; chạm và kéo ngang để nghiêng theo tay
+{const sway=face.animate([{transform:'rotateX(9deg) rotateY(-9deg)'},{transform:'rotateX(3deg) rotateY(9deg)'}],{duration:5000,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
+const tilt=e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sway.cancel();face.style.transform=`rotateX(${-y*28}deg) rotateY(${x*32}deg)`};
+const back=()=>{face.style.transform='';sway.play()};
+box.addEventListener('pointerdown',tilt);box.addEventListener('pointermove',tilt);
+['pointerup','pointercancel','pointerleave'].forEach(n=>box.addEventListener(n,back));
+// Nghiêng điện thoại: mặt số, viền vàng và số xà cừ đổi ánh sáng theo (iPhone hỏi quyền khi chạm)
+let base=null,last=0,asked=false;
+const clamp=v=>Math.max(-1,Math.min(1,v/25));
+const gyro=e=>{if(e.beta==null||!box.offsetParent)return;const now=performance.now();if(now-last<33)return;last=now;
+if(!base)base={b:e.beta,g:e.gamma};
+const x=clamp(e.gamma-base.g),y=clamp(e.beta-base.b);sway.cancel();face.style.transform=`rotateX(${6-y*14}deg) rotateY(${x*18}deg)`;
+shine.forEach((g,i)=>g.setAttribute('transform',`rotate(${(i?-1:1)*(x*50+y*30)} 240 240)`));pg.setAttribute('gradientTransform',`translate(${x*40} ${y*25})`)};
+const listen=()=>addEventListener('deviceorientation',gyro);
+const D=window.DeviceOrientationEvent;
+if(D&&D.requestPermission)box.addEventListener('click',()=>{if(asked)return;asked=true;D.requestPermission().then(r=>{if(r==='granted')listen()}).catch(()=>{asked=false})});
+else if(D)listen()}
+}
+const calm=!phone&&matchMedia('(prefers-reduced-motion: reduce)').matches;let start=null;
 function draw(t){
 // Bỏ qua khi đang ở mục khác để đỡ tốn pin
 if(!box.offsetParent){start=null;return setTimeout(()=>requestAnimationFrame(draw),400)}
@@ -90,12 +139,12 @@ if(start===null)start=t;const k0=calm?1:Math.min(1,(t-start)/1600),ease=1-Math.p
 const d=new Date(Date.now()+252e5),s=Math.floor((d.getUTCSeconds()+d.getUTCMilliseconds()/1000)*8)/8,m=d.getUTCMinutes()+s/60,h=d.getUTCHours()+m/60,wd=d.getUTCDay(),mo=d.getUTCMonth();
 const v={h:h%12*30,m:m*6,s:s*6,wd:wd*360/7,mo:mo*30,dd:(d.getUTCDate()-1)*360/31};
 if(big3){const t3=[dayL[wd].textContent,monL[mo].textContent,d.getUTCDate()];big3.forEach((e,i)=>{if(e.textContent!=t3[i])e.textContent=t3[i]})}
-for(const k in v){const o=hands[k];o.el.forEach(e=>e.setAttribute('transform',`rotate(${v[k]*ease} ${o.x} ${o.y})`))}
+for(const k in v){const o=hands[k];if(!o)continue;o.el.forEach(e=>e.setAttribute('transform',`rotate(${v[k]*ease} ${o.x} ${o.y})`))}
 [[dayL,wd],[monL,mo]].forEach(([a,i])=>a.forEach((e,j)=>e.setAttribute('fill',i==j?'#ffd98a':'#c3cde0')));
 disc.setAttribute('transform',`rotate(${(h-12)*15} 240 178)`);
 if(!phone)sweep.setAttribute('transform',`rotate(28 240 240) translate(${calm?-300:(t/5%2200)-300} 0)`);
 if(!calm&&!phone)stars.forEach((e,i)=>e.setAttribute('opacity',Math.pow(Math.max(0,Math.sin(t/700+i*2.3)),18)));
-calm||(phone&&k0===1)?setTimeout(()=>requestAnimationFrame(draw),calm?500:125):requestAnimationFrame(draw)}
+calm||(phone&&k0===1)?setTimeout(()=>requestAnimationFrame(draw),500):requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
 if(!calm&&!phone){w.style.transform='rotateX(12deg)';
 box.onpointermove=e=>{const r=box.getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5)),y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5));

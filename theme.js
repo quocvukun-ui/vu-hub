@@ -25,7 +25,7 @@ body{font-family:'Montserrat',system-ui,sans-serif;background:#080808}
 .vh-photo{margin-bottom:12px;text-align:right}.vh-photo img{display:block;width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:4px}
 .vh-photo label{color:#9b968c;font-size:13px;cursor:pointer}
 .vh-links{display:flex;flex-wrap:wrap;gap:8px}
-@media(prefers-reduced-motion:reduce){.vh-name{animation:none}}`;
+`;
   document.head.append(font, css);
   const tab = document.getElementById('tab-overview');
   if (!tab) return;
@@ -176,8 +176,7 @@ body,button,input,select{font-family:'Montserrat',system-ui,sans-serif}
 .vh-star::after{content:'';position:absolute;right:-1px;top:-1.5px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #f5e3ae99}
 @keyframes vh-fall{0%{opacity:0;transform:translate(0,0) rotate(150deg)}3%{opacity:.9}14%{opacity:0;transform:translate(-300px,173px) rotate(150deg)}100%{opacity:0;transform:translate(-300px,173px) rotate(150deg)}}
 .vh-dia{width:9px;height:9px;background:linear-gradient(135deg,#fff 30%,#9fc3ee 50%,#fff 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:vh-twinkle 4s ease-in-out infinite}
-@keyframes vh-twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:.85;transform:scale(1.3) rotate(45deg)}}
-@media(prefers-reduced-motion:reduce){#vh-sky{display:none}}`;
+@keyframes vh-twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:.85;transform:scale(1.3) rotate(45deg)}}`;
   document.head.append(css);
   const sky = document.createElement('div');
   sky.id = 'vh-sky';
