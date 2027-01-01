@@ -76,12 +76,7 @@ const glass=M('g',{'clip-path':'url(#wkv)','pointer-events':'none'}),sweep=M('re
 const stars=[[-52,200],[38,182],[128,200],[222,182],[300,200]].map(([d,r])=>{const[x,y]=P(240,240,r,d),g=M('g',{transform:`translate(${x} ${y})`,'pointer-events':'none'});return M('path',{d:'M0-13L2-2L13 0L2 2L0 13L-2 2L-13 0L-2-2Z',fill:'#fffbe8',opacity:0},g)});
 // Điện thoại: thay kim phụ bằng chữ to, dễ đọc
 let big3=null;
-if(phone){w.setAttribute('viewBox','22 22 436 456');
-big3=[[161,240],[319,240],[240,316]].map(([x,y])=>{C(x,y,36,'#0b1730',{},main);return M('text',{x,y:y+7,'text-anchor':'middle','font-size':21,'font-weight':700,'font-family':'Helvetica,Arial,sans-serif',fill:'#ffd98a'})});
-['wd','mo','dd'].forEach(k=>hands[k].el.forEach(e=>e.style.display='none'));
-['h','m','s'].forEach(k=>{main.append(hands[k].el[1].parentNode);hands[k].el[0].parentNode.style.filter='brightness(0)'});
-main.querySelectorAll(':scope>circle').forEach(c=>{if(c.getAttribute('cx')==='240'&&+c.getAttribute('r')<=10)main.append(c)});
-sweep.remove()}
+if(phone){w.setAttribute('viewBox','22 22 436 456');sweep.remove()}
 // Hiệu ứng cho điện thoại: chỉ dùng transform/opacity (GPU) nên mượt và nhẹ pin
 let sec=null;
 if(phone){
@@ -105,8 +100,7 @@ const face=document.createElement('div');face.className='vh-face';box.append(fac
 // Kim giây nằm ở lớp riêng, tâm lớp trùng tâm mặt số
 sec=document.createElementNS(N,'svg');sec.setAttribute('viewBox','22 22 436 456');sec.setAttribute('class','vh-sec');face.append(sec);
 const g=E('g',{transform:'translate(0 10)'},sec);
-E('line',{x1:240,y1:282,x2:240,y2:82,stroke:'#ff9d6b','stroke-width':2},g);
-C(240,269,5,'#ff9d6b',{},g);C(240,240,6,gold,{},g);
+L(240,240,-42,158,0,'#e6cd92',1.5,g);C(240,269,5,'#e6cd92',{},g);C(240,240,10,polish,{},g);C(240,240,5,gold,{},g);
 hands.s.el.forEach(e=>e.remove());delete hands.s;
 ['vh-glass','vh-rim'].forEach(c=>{const d=document.createElement('div');d.className='vh-fx '+c;face.append(d)});
 [[14,24,0],[87,30,1.3],[91,70,2.6],[11,74,3.4]].forEach(([x,y,t])=>{const i=document.createElement('i');i.className='vh-spark';i.style.cssText=`left:${x}%;top:${y}%;animation-delay:${t}s`;face.append(i)});
