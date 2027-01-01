@@ -70,20 +70,37 @@
   const q = tab.querySelector('#kgQ');
   if (q) { const b = el('button', 'btn sm', '🔊 Nghe phát âm'); b.type = 'button'; b.style.cssText = 'display:block;margin:0 auto 10px'; b.onclick = () => say(q.textContent); q.after(b); }
 
-  // Bảng chữ cái: chạm để nghe
+  // Bảng chữ cái đầy đủ, trò chơi chữ và quy tắc đọc
   const pane = tab.querySelector('[data-pane="abc"]');
   if (!pane) return;
-  const ro = 'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya - yu - yo ra ri ru re ro wa - - - wo n'.split(' ');
-  const sets = { Hiragana: 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもや・ゆ・よらりるれろわ・・・をん', Katakana: 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤ・ユ・ヨラリルレロワ・・・ヲン' };
-  const card = el('div', 'card mt-14'), row = el('div', 'row'), grid = el('div', 'sp-grid');
-  const draw = name => {
-    [...row.children].forEach(b => b.classList.toggle('primary', b.textContent === name));
-    grid.replaceChildren(...[...sets[name]].map((c, i) => {
-      if (c === '・') return el('span');
-      const b = el('button', 'btn'); b.type = 'button'; b.lang = 'ja'; b.append(c, el('small', '', ro[i])); b.onclick = () => say(c); return b;
-    }));
+  const game = pane.nextElementSibling.nextElementSibling;
+  const frame = (host, title, view) => {
+    const c = el('div', 'card mt-14'), f = el('iframe');
+    f.src = `nihongo.html?view=${view}&v=3`; f.title = title; f.loading = 'lazy';
+    f.style.cssText = 'width:100%;height:75vh;border:0;border-radius:12px;margin-top:12px';
+    f.onload = () => f.contentDocument.querySelector('a')?.remove();
+    c.append(el('h2', 'card-title', title), f); host.prepend(c);
   };
-  Object.keys(sets).forEach(n => { const b = el('button', 'btn sm', n); b.type = 'button'; b.onclick = () => draw(n); row.append(b); });
-  card.append(el('h2', 'card-title', 'Bảng chữ cái (chạm để nghe)'), row, grid);
-  pane.prepend(card); draw('Hiragana');
+  frame(game, 'Trò chơi Hiragana · Katakana', 'game');
+  const RULES = [
+    ['Trường âm', 'Nguyên âm kéo dài thành hai nhịp: ああ, いい, うう. Hàng え thường viết thêm い (せんせい đọc "sensee"), hàng お thường viết thêm う (がっこう đọc "gakkoo").', ['おばさん', 'おばあさん']],
+    ['Âm ngắt っ', 'っ nhỏ là một nhịp ngừng, đọc gấp đôi phụ âm phía sau.', ['かこ', 'かっこ']],
+    ['Âm ん', 'Dài một nhịp. Trước p, b, m đọc gần "m"; trước k, g đọc gần "ng"; còn lại gần "n".', ['さんぽ', 'げんき']],
+    ['Trợ từ は, へ, を', 'Khi làm trợ từ: は đọc "wa", へ đọc "e", を đọc "o".', ['わたしは', 'にほんへ']],
+    ['Tenten và Maru', 'Tenten: k→g, s→z, t→d, h→b. Maru chỉ dùng cho hàng h: h→p.', ['は', 'ば', 'ぱ']],
+    ['Âm ghép ゃゅょ', 'Chữ hàng い đi với ゃ, ゅ, ょ nhỏ đọc thành một nhịp. Viết to thì thành hai nhịp.', ['びょういん', 'びよういん']],
+    ['Dấu ー', 'Trong Katakana, ー kéo dài nguyên âm đứng trước.', ['ビル', 'ビール']],
+    ['Nguyên âm đọc lướt', 'u và i giữa hoặc sau âm vô thanh thường đọc rất nhẹ.', ['です', 'すきです']],
+    ['Cao độ', 'Tiếng Nhật phân biệt bằng giọng cao, thấp. Giọng máy chỉ để tham khảo, hãy nghe thêm người Nhật đọc.', ['はし', 'あめ']]
+  ];
+  const rules = el('div', 'card mt-14');
+  rules.append(el('h2', 'card-title', 'Quy tắc đọc'));
+  RULES.forEach(([name, text, words]) => {
+    const d = el('details'), sum = el('summary', '', name), r = el('div', 'row mt-8');
+    sum.style.cssText = 'padding:12px 0;font-weight:700;cursor:pointer';
+    words.forEach(w => { const b = el('button', 'btn sm', '🔊 ' + w); b.type = 'button'; b.onclick = () => say(w); r.append(b); });
+    d.append(sum, el('div', 'small muted', text), r); rules.append(d);
+  });
+  pane.prepend(rules);
+  frame(pane, 'Bảng chữ cái đầy đủ', 'abc');
 })();

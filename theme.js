@@ -239,14 +239,28 @@ body,button,input,select{font-family:'Montserrat',system-ui,sans-serif}
     ['Nhìn người', 'Người tử tế không ép bạn phải quyết định ngay.'],
     ['Thành công', 'Học tiếng là chạy đường dài: đều đặn thắng dồn dập.']
   ];
-  const box = document.createElement('div');
-  box.style.cssText = 'margin-top:18px;padding-top:14px;border-top:1px solid #c9a96a33';
-  hero.append(box);
-  const show = () => {
-    const day = Math.floor((Date.now() + 7 * 36e5) / 864e5);
-    const [topic, text] = tips[day % tips.length];
-    box.innerHTML = `<div class="vh-muted">Lời khuyên hôm nay · ${topic}</div><div style="font-size:16px;line-height:1.6;margin-top:6px">${text}</div>`;
+  const RULES = ["Ngày nhận lương, chia làm ba: hóa đơn, tiêu vặt, tiết kiệm.", "Đừng đứng ra bảo lãnh cho ai, kể cả anh em ruột.", "Cuối tuần chi bằng tiền mặt, bạn sẽ tiêu ít hơn.", "Trả góp cũng là nợ. Tránh được thì tránh.", "Mỗi năm so lại bảo hiểm và gói cước điện thoại.", "Thứ mất giá ngay khi rời cửa hàng thì mua đồ cũ.", "Giữ phiếu lương và hóa đơn quan trọng trong 5 năm.", "Đừng đi mua sắm khi đang buồn.", "Đừng đến nhà ai mà đi tay không.", "Tin quan trọng thì gọi điện, đừng nhắn.", "Được khen, chỉ cần nói “cảm ơn”.", "Đừng nói “đã bảo rồi mà”.", "Đừng giải quyết cãi nhau qua tin nhắn.", "Ghi sinh nhật người thân và gọi đúng ngày.", "Khi ai cho thấy con người thật, hãy tin ngay lần đầu.", "Rời bữa tiệc trước khi phải xin lỗi vào hôm sau.", "Quen đủ sáu tháng hãy giới thiệu với bố mẹ.", "Không để điện thoại trên bàn ăn.", "Để điện thoại ngủ ngoài phòng ngủ.", "Tắm nước lạnh 30 giây nếu sức khỏe cho phép; có bệnh tim, huyết áp thì hỏi bác sĩ.", "Bữa nào cũng có rau.", "Bữa sáng ít đường.", "Giãn cơ 10 phút trước khi ngủ.", "Tắt TV lúc 10 giờ tối.", "Đau kéo dài hơn hai tuần thì đi khám.", "Ra ngoài 20 phút mỗi sáng.", "Không đọc email công việc sau 7 giờ tối.", "Ghi lại thành tích ở chỗ làm để dùng khi xin tăng lương.", "Dậy đúng giờ mỗi ngày và ngủ cho đủ.", "Mỗi năm xin tăng lương một lần, có số liệu.", "Đi phỏng vấn đừng nói xấu sếp cũ.", "Việc gì dưới hai phút thì làm ngay.", "Học một khóa sơ cứu.", "Dọn phòng 5 phút trước khi ngủ.", "Gửi chìa khóa dự phòng cho người bạn tin tưởng.", "Nhờ ông bà kể chuyện đời mình và ghi âm lại.", "Sống ở một thành phố khác ít nhất một lần.", "Đừng để ai giữ quyền quản lý tiền của bạn.", "Biết giặt đồ, ủi áo và đơm cúc.", "Không ai đến cứu bạn đâu. Đời mình, mình tự xây.", "Đọc kỹ hợp đồng trước khi ký, chưa hiểu thì hỏi.", "Hẹn giờ nào thì đến sớm năm phút.", "Mượn gì trả đúng hẹn, trả nguyên vẹn.", "Chưa rõ việc thì hỏi lại, đừng đoán.", "Giữ bản sao giấy tờ tùy thân ở nơi an toàn."];
+  const css = document.createElement('style');
+  css.textContent = `@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&display=swap');
+.vh-adv{position:relative;width:100%;box-sizing:border-box;margin-top:14px;padding:20px 18px;border-radius:18px;background:linear-gradient(160deg,#121d34,#0a1020);border:1px solid #d7b86a88;text-align:center;cursor:pointer;transition:transform .25s}
+.vh-adv p{margin:8px 0 0;font:italic 500 21px/1.6 'Playfair Display',Georgia,serif;background:linear-gradient(100deg,#d9bd7d 30%,#fff6d8 50%,#d9bd7d 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vh-sh 4s linear infinite}
+@keyframes vh-sh{to{background-position:-250% 0}}
+.vh-adv::before,.vh-adv::after{content:'✦';position:absolute;color:#ffe7a3;animation:vh-tw 2.4s ease-in-out infinite}.vh-adv::before{left:14px;top:10px}.vh-adv::after{right:16px;bottom:10px;animation-delay:1.2s}
+@keyframes vh-tw{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:1;transform:scale(1.3) rotate(90deg)}}
+.vh-flip{animation:vh-fl .7s}@keyframes vh-fl{from{transform:perspective(800px) rotateX(-70deg)}}
+.vh-burst{position:fixed;width:7px;height:7px;background:#ffd978;pointer-events:none;z-index:70;animation:vh-bu .9s ease-out forwards}@keyframes vh-bu{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}`;
+  document.head.append(css);
+  const day = () => Math.floor((Date.now() + 7 * 36e5) / 864e5);
+  const make = (title, list) => {
+    const d = document.createElement('div'); d.className = 'vh-adv'; let step = 0, seen = '';
+    const draw = () => { const i = (day() + step) % list.length, key = title + i; if (key === seen) return; seen = key; d.innerHTML = `<div class="vh-muted">${title}</div><p>${list[i]}</p>`; };
+    d.onclick = e => {
+      step++; draw(); d.classList.remove('vh-flip'); void d.offsetWidth; d.classList.add('vh-flip');
+      for (let k = 0; k < 22; k++) { const s = document.createElement('i'), a = k * .286, r = 50 + Math.random() * 80; s.className = 'vh-burst'; s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px`; document.body.append(s); setTimeout(() => s.remove(), 900); }
+    };
+    hero.append(d); draw(); return draw;
   };
-  show();
+  const draws = [make('Lời khuyên hôm nay', tips.map(t => t[1])), make('Quy tắc nên biết hôm nay', RULES)];
+  const show = () => draws.forEach(f => f());
   setInterval(show, 60000);
 })();

@@ -27,6 +27,9 @@ const BASE='あa いi うu えe おo かka きki くku けke こko さsa しshi 
 const DAKU='がga ぎgi ぐgu げge ごgo ざza じji ずzu ぜze ぞzo だda ぢji づzu でde どdo ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo';
 const R={};(BASE+' '+DAKU).split(' ').forEach(x=>{if(x!='-')R[x[0]]=x.slice(1)});
 const YOON=[];[...'きしちにひみりぎじび ぴ'.replace(' ','')].forEach(c=>[...'ゃゅょ'].forEach((y,i)=>{const s=R[c].slice(0,-1);const r=s+(/^(sh|ch|j)$/.test(s)?'':'y')+'auo'[i];R[c+y]=r;YOON.push(c+y+r)}));
+const V=new URLSearchParams(location.search).get('view')||'lessons',OFF={};
+const FOREIGN='ふぁfa ふぃfi ふぇfe ふぉfo てぃti でぃdi とぅtu どぅdu うぃwi うぇwe うぉwo しぇshe じぇje ちぇche つぁtsa ゔぁva ゔぃvi ゔvu ゔぇve ゔぉvo'.split(' ');
+FOREIGN.forEach(x=>{R[x.replace(/[a-z]+$/,'')]=x.match(/[a-z]+$/)[0]});
 const kata=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
 const hira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 function romaji(s){const h=hira(s);let o='',dbl=0;for(let i=0;i<h.length;i++){let r=R[h.substr(i,2)];if(r)i++;else r=R[h[i]];if(h[i]=='っ'){dbl=1;continue}if(h[i]=='ー')r=o.slice(-1);if(r==null)r=h[i];if(dbl){o+=r[0];dbl=0}o+=r}return o}
@@ -49,13 +52,15 @@ const btn=(t,f,on)=>{const b=document.createElement('button');b.textContent=t;b.
 const el=(h,p=main,c='')=>{const d=document.createElement('div');d.innerHTML=h;d.className=c;p.append(d);return d};
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 let tab=0;
-function tabs(){$('#tabs').replaceChildren(...['Hiragana','Katakana','Bài học'].map((t,i)=>btn(t,()=>{tab=i;tabs();i<2?kana(i):lessons()},i==tab)))}
+function tabs(){$('#tabs').replaceChildren(...['Hiragana','Katakana'].map((t,i)=>btn(t,()=>{tab=i;tabs();kana(i)},i==tab)))}
 
 function kana(k){main.innerHTML='';const conv=k?kata:x=>x;const detail=el('');
  const list=[];
- [['Cơ bản',BASE.split(' ')],['Âm đục',DAKU.split(' ')],['Âm ghép',YOON]].forEach(([name,a],n)=>{el('<h3>'+name+'</h3>');const g=el('',main,'grid');if(n==2)g.style.gridTemplateColumns='repeat(3,1fr)';
+ const G=[['Cơ bản',BASE.split(' ')],['Tenten · Maru',DAKU.split(' ')],['Âm ghép',YOON]];if(k)G.push(['Âm mượn',FOREIGN]);
+  if(V=='game'){const pickRow=el('',main,'row');G.forEach(([name])=>pickRow.append(btn(name,()=>{OFF[name]=!OFF[name];kana(k)},!OFF[name])))}
+  G.forEach(([name,a],n)=>{if(V=='game'&&OFF[name])return;const show_=V!='game';const g=show_?(el('<h3>'+name+'</h3>'),el('',main,'grid')):document.createElement('div');if(n>=2)g.style.gridTemplateColumns='repeat(3,1fr)';
   a.forEach(x=>{if(x=='-')return g.append(document.createElement('span'));const h=x.replace(/[a-z]+$/,''),c=conv(h),r=R[h];list.push({j:c,v:r,r});const b=btn('',()=>show(detail,c,r));b.innerHTML=c+'<small>'+r+'</small>';g.append(b)})});
- const row=document.createElement('div');row.className='row';main.prepend(row);games(row,list,detail);}
+ if(V=='game'){main.append(detail);const row=document.createElement('div');row.className='row';detail.before(row);if(list.length)games(row,list,detail)}}
 
 function show(box,c,r){say(c);box.className='box';box.innerHTML=`<div class="big">${c} <small>${r}</small></div><p>${tip(r)}</p>${NOTE[c]?'<p>Dễ nhầm với '+NOTE[c]+'</p>':''}<div class="row" style="justify-content:center"></div><div id="ord"></div><p>Tự viết theo nét mờ:</p><canvas width="220" height="220"></canvas>`;
  const cv=box.querySelector('canvas'),x=cv.getContext('2d');let down=0;
@@ -120,5 +125,5 @@ if(P){$('h1').remove();document.body.style.cssText='max-width:none;padding:4px 0
  new ResizeObserver(()=>{const h=document.body.scrollHeight;if(h>40&&window.frameElement)frameElement.style.height=h+8+'px'}).observe(document.body);
  P.document.getElementById('lessonGrid').addEventListener('click',()=>setTimeout(()=>{if(tab==2&&main.querySelector('.grid'))lessons()}));
 }
-tabs();kana(0);
+if(V=='lessons'){$('#tabs').replaceChildren();lessons()}else{tabs();kana(0)}
 </script></body></html>

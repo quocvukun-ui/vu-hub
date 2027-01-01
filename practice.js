@@ -14,7 +14,7 @@
   // 1. Tập viết
   (function () {
     const c = card(abc, 'Tập viết chữ'), cv = el('canvas'), x = cv.getContext('2d');
-    const chars = [...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン'];
+    const chars = [...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ'];
     let i = 0, down = false;
     cv.width = cv.height = 600;
     cv.style.cssText = 'display:block;width:100%;max-width:300px;margin:10px auto;aspect-ratio:1;touch-action:none;border:1px solid #d4b67755;border-radius:14px;background:#050a12';

@@ -1,5 +1,5 @@
 // Dùng ngoại tuyến: ưu tiên bản mới trên mạng, mất mạng thì dùng bản đã lưu
-const CACHE = 'vuhub-v18';
+const CACHE = 'vuhub-v19';
 const CORE = ['./', 'index.html', 'kana-game.js', 'nihongo.js', 'quest.js', 'extras.js', 'theme.js', 'journal.js', 'maps.js', 'vu.js', 'clock.js', 'spy.js', 'practice.js', 'mini-agent.js', 'shop.js', 'lich.js', 'manifest.json', 'apple-touch-icon.png', 'icon-512.png', 'data/news.json'];
 
 self.addEventListener('install', (e) => {
