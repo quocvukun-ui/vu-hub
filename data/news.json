@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "ok",
-  "updated_at_vn": "01/01/2027 18:23 UTC+7",
+  "updated_at_vn": "01/01/2027 18:36 UTC+7",
   "date_vn": "2027-01-01",
   "weekday_vi": "Thứ Sáu",
   "jpy_vnd_rate": 159.8,
@@ -33,22 +33,6 @@
       "published_at_vn": "31/12/2026 02:22"
     },
     {
-      "category": "japan_general",
-      "category_label": "Nhật Bản chung",
-      "title": "Giải cầu lông gắn kết cộng đồng người Việt tại Nhật Bản những ngày cuối năm",
-      "source": "VOV.VN",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNT3ROTFUtTFJoNDR6dWdsWnI1WHc1U1M4TnI1M195NXN6NXJHZ0duMllQVjd5LWJmNUtCR2ROYTlCNnczSlA4Z3M2cldEX2JvN01zQTVPN0FmVVMtR3VaVzdFUm93MDVFemJlUTdYZkw5TlZXajZnaVVTQUhYa2l3MFozRl8wanAxZ1lObFF5WktrVF9xMkE3N1JMLUhUczhwQWZwRWJYd3JKZ3ZQZHlYU1hXZG96WlpT?oc=5",
-      "published_at_vn": "30/12/2026 21:41"
-    },
-    {
-      "category": "japan_general",
-      "category_label": "Nhật Bản chung",
-      "title": "Người Việt ở Nhật Bản sáng nào cũng 'đào' tuyết tìm ôtô",
-      "source": "Znews",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQMUV6ME5waHMwWF9ERDIxYzlhcjN2aW0xMDZHbEx1VjFXYlZuNnNBVVZkV2ZXQW9kZkFjaVJ1a2NueXN6aVVKUGYzRjNQeEZ6ZElrWGxhS3YzTHROZlpiNllXakxVVjJhNmhzaU5hdzNzSmxGUk8yM19qeXJ4LWdOeUhaUWtZRGJfclo5SmFRN20?oc=5",
-      "published_at_vn": "30/12/2026 12:10"
-    },
-    {
       "category": "yen_economy",
       "category_label": "Tỷ giá & Kinh tế Nhật",
       "title": "Giá USD hôm nay 30.12.2026: Đồng loạt giảm cùng euro, yen Nhật",
@@ -57,20 +41,20 @@
       "published_at_vn": "30/12/2026 10:06"
     },
     {
-      "category": "japan_general",
-      "category_label": "Nhật Bản chung",
-      "title": "30 năm trước người Nhật sang Hải Phòng dạy làm robot, nay người Việt sang Nhật hướng dẫn lắp ráp, hãng rót thêm gần 8.700 tỷ đồng",
-      "source": "tin.skydoor.net",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOeTBDdjBNV3gxRU44UzR3ZW5waFI2SHFBZE8yRV9leEtTdVU2aFZrRjlZSTFqWkpXS0M4Qlh3QThtS2l2LXQ1UkFQbTczVGNmblprS1dXUW1FS25UR21tUlVwWThZNkw2aVJndlN6eUxsQWh5RWd1QnYyUFpJRGJkOWxkSG50dVhGdzFjbWJJcWJOakxxLUl6LWNuNG8zOHRRRHF0enNn?oc=5",
-      "published_at_vn": "29/12/2026 15:00"
+      "category": "visa_policy",
+      "category_label": "Visa & Chính sách",
+      "title": "Doanh nghiệp Nhật Bản kiến nghị linh hoạt trần làm thêm giờ khắc phục thiếu hụt lao động",
+      "source": "Báo Đại biểu Nhân dân",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOWkZRdUo3NlU5eHk2cHFKckFjcVYyU1NRdWNCWGMxOVJSdHY2NmdZTkVHRmJXcHJEYV9ONUpvbERtTkkxbmpjMWdTWmlzMVRZWFIySWVPVkthVVdvZUFPQkZwSGIzeFZJX0R2SV9IWE9qMXBYOVZvX3RRN2NMOTBnSk12dGpPbnFDZGpBS3RaUnp1NTFuck16NmdLZHR4NUNzelJNVThmbXVGUzJYTmZRTW4xUTJPaW9BOC11S0MzeDZYRm15U0Qw?oc=5",
+      "published_at_vn": "21/12/2026 19:00"
     },
     {
-      "category": "japan_general",
-      "category_label": "Nhật Bản chung",
-      "title": "Gắn kết cộng đồng người Việt trên xứ tuyết Nhật Bản | Người Việt 5 châu | 26/12/2026",
-      "source": "Báo và Phát thanh Truyền hình Hà Nội",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONXkwTUE4eTBNLXRxd01oM0t4VXZqSTFNZjFmN0VtOGQtcEpybV94dWpTTjRJNVpjeHl6MlJQWFRYOU9FaFNkRDNzQkpZbkh2TVJFV1RZMlpjQzF5NWdsUlFZYmNQcnp3c3padUk2Tms0ZTVFdXVfX3lOcUZhd2VnVUVrY1owYnpXY0UxVXNyNVhoaHZQWFVwUTlrV01MSG9XaWFYU3dmZGpJSUdEVDNvTDBxNkRSaExmR2RkZjRqZnI2Wm8t?oc=5",
-      "published_at_vn": "26/12/2026 15:14"
+      "category": "visa_policy",
+      "category_label": "Visa & Chính sách",
+      "title": "Doanh nghiệp Nhật lo thiếu lao động, đề xuất nới quy định làm thêm giờ",
+      "source": "Báo Tuổi Trẻ",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPLTFNSnNUOVdVdmtMTW5sNjUwbkR4TWhDcjdaSHpncG5zY0VNLTYyUDRiRDF1QS1zZk00ZDN5SlFMU0lQWkppUlZxU29RWkdJc19mRzJlRVNMdTRZTFo3Zlg2Q1d3WVNvZGFORkFhVE5mYkVEcE02cDNkT1FXM1pwYTBOcXBVX3RVOU9ISEJuUjBQZ0JWZFdQYU5mOVBTcVBwR0Z6d1cwSkM3UG9mSzgxYw?oc=5",
+      "published_at_vn": "21/12/2026 15:00"
     }
   ],
   "errors": [],
