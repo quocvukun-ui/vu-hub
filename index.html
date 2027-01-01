@@ -1094,7 +1094,7 @@
         { id: 'japanese', label: 'Tiếng Nhật', short: 'Japanese', icon: 'book' },
         { id: 'workout',  label: 'Tập luyện', short: 'Training', icon: 'bolt' },
         { id: 'japan',    label: 'Tin tức & Đi Nhật', short: 'Japan', icon: 'globe' },
-        { id: 'calendar', label: 'Bản đồ và lịch', short: 'Bản đồ và lịch', icon: 'map' },
+        { id: 'calendar', label: 'Lịch và bản đồ', short: 'Lịch và bản đồ', icon: 'map' },
       ];
 
       const SVG_ICONS = {
@@ -2656,13 +2656,13 @@
 <script src="theme.js?v=21"></script>
 <script src="journal.js?v=21"></script>
 <script src="maps.js?v=24"></script>
-<script src="vu.js?v=9"></script>
+<script src="vu.js?v=10"></script>
 <script src="clock.js?v=5"></script>
 <script>
 ["map", "calendar"].forEach((id) => {
   const bar = document.createElement("div");
   bar.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px";
-  bar.innerHTML = [["map", "Bản đồ"], ["calendar", "Lịch"]].map(([t, n]) => `<button type="button" class="btn${t === id ? " primary" : ""}" data-tab="${t}">${n}</button>`).join("");
+  bar.innerHTML = [["calendar", "Lịch"], ["map", "Bản đồ"]].map(([t, n]) => `<button type="button" class="btn${t === id ? " primary" : ""}" data-tab="${t}">${n}</button>`).join("");
   document.getElementById("tab-" + id).prepend(bar);
 });
 </script>
@@ -2671,8 +2671,9 @@
 <script src="cargames.js?v=1"></script>
 <script src="talk.js?v=1"></script>
 <script src="mini-agent.js?v=3"></script>
-<script src="shop.js?v=3"></script>
+<script src="shop.js?v=4"></script>
 <script src="lich.js?v=1"></script>
+<script src="fx.js?v=1"></script>
   <script src="home.js?v=1"></script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 <script>

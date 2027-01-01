@@ -88,15 +88,37 @@
       P.legL = limb(-.2, .95, .16, .85, B(.26, .14, .44), 0x050505, W.quan || suit); P.legR = limb(.2, .95, .16, .85, B(.26, .14, .44), 0x050505, W.quan || suit);
       P.torso = new T.Group(); g.add(P.torso);
       mesh(C(.46, .34, .95), suit, P.torso, 0, 1.42).scale.z = .62;
-      mesh(B(.22, .6, .04), 0xffffff, P.torso, 0, 1.55, .27); mesh(B(.09, .5, .04), 0x9b1c2e, P.torso, 0, 1.5, .3); mesh(B(.2, .07, .06), 0x111111, P.torso, 0, 1.84, .3);
+      const N = W.n || {}, has = (c, re) => re.test(N[c] || '');
+      const tilt = (m, z) => { m.rotation.z = z; return m; };
+      mesh(B(.24, .6, .04), 0xffffff, P.torso, 0, 1.56, .29);
+      [-1, 1].forEach(d => tilt(mesh(B(.13, .6, .05), W.ao2 || 0x2f3a55, P.torso, d * .17, 1.6, .31), -d * .3));
+      if (has('ao', /Tuxedo|casino|nhung|rêu|tím/)) { [-1, 1].forEach(d => tilt(mesh(new T.ConeGeometry(.08, .16, 4), W.ao2 === W.ao ? 0x111111 : 0x0b0b0b, P.torso, d * .09, 1.82, .34), d * Math.PI / 2)); }
+      else { mesh(B(.09, .08, .06), W.ao2 || 0x9b1c2e, P.torso, 0, 1.82, .33); mesh(B(.1, .42, .04), 0x9b1c2e, P.torso, 0, 1.57, .33); }
+      [1.22, 1.08].forEach(y => mesh(S(.035), 0xd4b677, P.torso, 0, y, .27));
+      mesh(C(.34, .33, .1), 0x0a0a0a, P.torso, 0, .97).scale.z = .66; mesh(B(.12, .08, .05), 0xd4b677, P.torso, 0, .97, .22);
+      mesh(C(.15, .17, .22), skin, P.torso, 0, 1.96);
+      if (has('ao', /sọc|da|Giáp/)) [-.3, -.22, .22, .3].forEach(x => mesh(B(.022, .62, .02), W.ao2, P.torso, x, 1.45, .26));
+      if (has('ao', /Giáp/)) [1.2, 1.4].forEach(y => mesh(B(.6, .14, .06), 0x39434b, P.torso, 0, y, .3));
+      if (has('quan', /sọc|viền|đua/)) [P.legL, P.legR].forEach((l, i) => mesh(B(.04, .8, .06), W.quan2, l, i ? .14 : -.14, -.42, .04));
+      if (has('quan', /túi/)) [P.legL, P.legR].forEach((l, i) => mesh(B(.1, .22, .2), W.quan2, l, i ? .15 : -.15, -.45));
       P.armL = limb(-.54, 1.8, .12, .78, S(.13), hand); P.armR = limb(.54, 1.8, .12, .78, S(.13), hand);
       P.head = new T.Group(); P.head.position.set(0, 2.35, 0); g.add(P.head);
       mesh(S(.46), skin, P.head, 0, 0);
       mesh(new T.SphereGeometry(.49, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2.5), 0x17100b, P.head, 0, .03).rotation.x = -.3;
-      [-.17, .17].forEach(x => mesh(s >= 3 || W.kinh ? B(.24, .12, .05) : S(.05), W.kinh || 0x050505, P.head, x, .03, .45));
+      [-.17, .17].forEach(x => { mesh(S(.055), 0xffffff, P.head, x, .03, .42); mesh(S(.03), 0x17100b, P.head, x, .03, .47); mesh(B(.18, .035, .04), 0x17100b, P.head, x, .15, .43); });
+      mesh(S(.06), skin, P.head, 0, -.06, .46); [-.46, .46].forEach(x => mesh(S(.09), skin, P.head, x, -.02));
+      if (s >= 3 || W.kinh) {
+        const big = has('kinh', /phi công/), h = big ? .2 : has('kinh', /siêu mỏng/) ? .07 : .13;
+        [-.17, .17].forEach(x => { mesh(B(.27, h + .03, .03), 0xd4b677, P.head, x, .04, .48); mesh(B(.24, h, .04), W.kinh || 0x050505, P.head, x, .04, .495); });
+        mesh(B(.09, .025, .03), 0xd4b677, P.head, 0, .07, .49); [-.33, .33].forEach(x => mesh(B(.02, .02, .42), 0xd4b677, P.head, x * 1.25, .05, .28));
+      }
       mesh(B(.18, .035, .03), 0x7a3b30, P.head, 0, -.18, .43);
-      if (W.dongho) mesh(C(.14, .14, .1), W.dongho, P.armL, 0, -.62);
-      if (W.sung) { mesh(B(.1, .14, .46), W.sung, P.armR, 0, -.84, .26); mesh(B(.09, .24, .12), W.sung, P.armR, 0, -.9, .08); }
+      if (W.dongho) {
+        mesh(C(.125, .125, .09), W.dongho, P.armL, 0, -.64);
+        [[.105, .06, W.dongho, .13], [.078, .075, W.dongho2, .132]].forEach(([r, h, c, z]) => { mesh(C(r, r, h), c, P.armL, 0, -.64, z).rotation.x = Math.PI / 2; });
+        mesh(B(.012, .065, .01), 0xffffff, P.armL, 0, -.615, .176); mesh(B(.045, .012, .01), 0xffffff, P.armL, .018, -.64, .176);
+      }
+      if (W.sung) { mesh(B(.11, .14, .42), W.sung, P.armR, 0, -.82, .24); mesh(C(.04, .04, .2), W.sung2, P.armR, 0, -.8, .54).rotation.x = Math.PI / 2; mesh(B(.09, .24, .12), W.sung2, P.armR, 0, -.93, .08).rotation.x = .3; mesh(B(.02, .05, .04), 0xd4b677, P.armR, 0, -.73, .42); }
       if (pk === 'Vali tài liệu') mesh(B(.44, .34, .14), '#6b4423', P.armL, -.06, -1.04, .04);
       if (pk === 'Tai nghe mật vụ') mesh(S(.1), '#111111', P.head, .47, 0);
       if (pk === 'Huy hiệu vàng') mesh(S(.1), '#ffd34d', P.torso, .24, 1.62, .3);
@@ -117,7 +139,12 @@
     let act = 0, since = performance.now();
     const label = make('p', 'small muted'); label.style.textAlign = 'center'; box.after(label);
     const play = i => { act = i; since = performance.now(); label.textContent = i ? NAMES[i] : 'Chạm vào nhân vật để đổi động tác'; };
-    box.onclick = () => play((act + 1) % 5);
+    let spin = 0, px = null, moved = 0;
+    box.style.touchAction = 'pan-y';
+    box.onpointerdown = e => { px = e.clientX; moved = 0; box.setPointerCapture(e.pointerId); };
+    box.onpointermove = e => { if (px == null) return; spin += (e.clientX - px) * .02; moved += Math.abs(e.clientX - px); px = e.clientX; };
+    box.onpointerup = box.onpointercancel = () => { px = null; };
+    box.onclick = () => { if (moved < 6) play((act + 1) % 5); };
     window.addEventListener('vu-act', e => play(e.detail));
     play(0);
     (function loop(now) {
@@ -136,6 +163,7 @@
       if (act === 3) { const bow = Math.sin(Math.min(e, 2) / 2 * Math.PI) * .55; P.torso.rotation.x = bow * .4; P.head.rotation.x = bow; P.head.position.z = bow * .5; }
       if (act === 4) { man.rotation.y = Math.min(e, 1.2) / 1.2 * Math.PI * 2; man.position.y = Math.abs(Math.sin(t * 7)) * .25; P.armL.rotation.z = -2.4; P.armR.rotation.z = 2.4; }
       if (act && e > 3.5) play(0);
+      if (spin) man.rotation.y = spin;
       gl.render(scene, cam);
     })(performance.now());
   };

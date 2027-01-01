@@ -84,10 +84,10 @@ add('pk',[['Huy hiệu vàng',250,C(124,140,8,'#d4b677')+C(124,140,3,'#10131c')]
   const restore = () => { if (spot) { spot.replaceWith(spot.box); spot = null; } };
   view.addEventListener('close', () => { restore(); peek = {}; window.vuPreview = null; });
   // Màu từng món để dựng lên Vũ 3D
-  const vuLook = wear => Object.fromEntries(Object.entries(wear).filter(([c, id]) => id !== c + '0').map(([c, id]) => {
-    const it = find(id);
-    return [c, c === 'pk' ? it[2] : (it[4].match(/fill="(#\w+)"/) || [0, '#111111'])[1]];
-  }));
+  const vuLook = wear => { const o = { n: {} }; Object.entries(wear).forEach(([c, id]) => { const it = find(id); if (!it || id === c + '0') return; const f = it[4].match(/#[0-9a-f]{3,6}/gi) || ['#111111']; o.n[c] = it[2]; o[c] = c === 'pk' ? it[2] : f[0]; o[c + '2'] = f[c === 'dongho' ? f.length - 1 : 1] || f[0]; }); return o; };
+  { const q = read(); if (q.wearVu) { q.vuLook = vuLook(q.wearVu); write(q); } }
+  const VIEW = { ao: '40 104 120 100', quan: '50 190 100 90', kinh: '62 56 76 32', dongho: '30 162 36 34', sung: '140 172 56 34', pk: '20 0 160 240' };
+  const TIER = [[700, 'Huyền thoại', '#ffb02e'], [500, 'Sử thi', '#b46bff'], [300, 'Hiếm', '#3fa9ff'], [1, 'Thường', '#6b7590']];
   function render() {
     restore();
     const s = read(), money = coins(s), today = s.last === day(0), n = today || s.last === day(1) ? s.streak : 0;
@@ -109,8 +109,14 @@ add('pk',[['Huy hiệu vàng',250,C(124,140,8,'#d4b677')+C(124,140,3,'#10131c')]
     list.append(...ITEMS.filter(i => i[1] === cat).map(([id, c, name, price]) => {
       const has = !price || s.own.includes(id), on = ((s[slot] || {})[c] || c + '0') === id;
       const box = el('div', null, 'border:1px solid #2b3247;border-radius:12px;padding:8px;text-align:center');
-      const seeing = peek[c] === id;
-      if (seeing) box.style.borderColor = '#d4b677';
+      const seeing = peek[c] === id, tier = TIER.find(t => price >= t[0]);
+      if (tier) {
+        box.style.border = `2px solid ${tier[2]}`; box.style.background = `radial-gradient(circle at 50% 0,${tier[2]}33,#0d1220 70%)`;
+        if (price >= 500) box.style.boxShadow = `0 0 14px ${tier[2]}66`;
+        const pic = el('div'); pic.innerHTML = `<svg viewBox="${VIEW[c]}" width="100%" height="74">${find(id)[4]}</svg>`;
+        box.append(pic, el('div', tier[1], `font-size:12px;color:${tier[2]}`));
+      }
+      if (seeing) box.style.outline = '3px solid #fff';
       const row = el('div', null, 'display:flex;flex-wrap:wrap;gap:6px;justify-content:center');
       box.append(el('div', price ? name : 'Mặc định', 'margin-bottom:6px'), row);
       if (!has) row.append(btn(seeing ? 'Đang thử' : 'Xem thử', () => { if (seeing) delete peek[c]; else peek[c] = id; render(); view.scrollTop = 0; }, seeing));
