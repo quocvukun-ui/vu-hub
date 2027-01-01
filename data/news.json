@@ -1,20 +1,44 @@
 {
   "schema_version": 1,
   "status": "ok",
-  "updated_at_vn": "31/12/2026 20:29 UTC+7",
-  "date_vn": "2026-12-31",
-  "weekday_vi": "Thứ Năm",
-  "jpy_vnd_rate": 159.72,
+  "updated_at_vn": "01/01/2027 08:02 UTC+7",
+  "date_vn": "2027-01-01",
+  "weekday_vi": "Thứ Sáu",
+  "jpy_vnd_rate": 159.8,
   "jpy_rate_source": "open.er-api.com (tỷ giá tham khảo)",
-  "jpy_rate_updated_at": "Thu, 31 Dec 2026 00:02:31 +0000",
+  "jpy_rate_updated_at": "Fri, 01 Jan 2027 00:02:31 +0000",
   "items": [
     {
-      "category": "japan_general",
-      "category_label": "Nhật Bản chung",
-      "title": "Công nghệ Nhật Bản lần đầu được ứng dụng tại cây cầu “khó làm và chưa từng có trên thế giới”, doanh nghiệp Việt đảm nhận thi công",
-      "source": "tin.skydoor.net",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdEdLY1BPWkxrdG9zTTNaaW5NV2tjaHJJQ3pkYzAyS2c4MkhRVE1CR2duVWNpUGVSSlZ5Q3pnMnFDUWxuVkEySEgyYzhuZFF5UFo1NDNUSHp6ZUM4b0lDckphZzluQ01FQ0t0WUI4V3JNbnhRUUN3R25famhtOU5rXzQ5dFdWSnE5RFppVFVVLTNSSEFhMzVjb0NlT3RrV3VyMGV1dFdkVUxrUQ?oc=5",
-      "published_at_vn": "31/12/2026 19:29"
+      "category": "yen_economy",
+      "category_label": "Tỷ giá & Kinh tế Nhật",
+      "title": "Tỷ giá USD hôm nay 1/1/2027: Đồng USD tăng vọt",
+      "source": "Tạp chí Doanh nghiệp và Hội nhập",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOUGZySXhQM21xcXFRbEw0NUp2N1lrZTBESURQbkxrZ1c4V2xXMWZ0bi1lYlc5TmRLSnpzVk9oTFpCUGtGdUw1MVRtWHUtSEZiWGI1Y2xjTWx1VE5QOEFQUFdoTUM2UHNCU01Sam9nMEJVT2tpaUlXQVBza1F3WWRUa0xqRkE3eGlEbEtxa3dB?oc=5",
+      "published_at_vn": "01/01/2027 07:00"
+    },
+    {
+      "category": "yen_economy",
+      "category_label": "Tỷ giá & Kinh tế Nhật",
+      "title": "Tỷ giá USD hôm nay (1-1-2027): Đồng USD khép lại năm 2026 với mức tăng mạnh nhất trong hơn một thập kỷ",
+      "source": "Báo Quân đội nhân dân",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQUkZYcDVYMG1lRUdaU2pXRkxYOXhVY1hYR0xubmx1XzlTUTdrbDVJWEgxOFpLQXlveXFadHN4NFVUT0UxbExpNEg2bUZQdGdnbXB4d2RGQzRiZS04eHRDbnRTT3JpYkNtNGZaUFBNUGp1d3JpTkFPZ3dDX3AtRUVXNGxfU3oyQnFvTV9LcmU2RWlhN3hJSHZ2bDJPeVVuSjh2WWlYNGRkT3ZvTk1kZXV6ZHlrRTdPREdNWE13Rk9FUGd4b2pZcXM3RFVYV2pRQXBBVm1VdW5jNTY0N0E?oc=5",
+      "published_at_vn": "01/01/2027 06:06"
+    },
+    {
+      "category": "yen_economy",
+      "category_label": "Tỷ giá & Kinh tế Nhật",
+      "title": "Tỷ giá USD hôm nay 1/1: Giá USD tăng mạnh",
+      "source": "Thuonghieucongluan.com.vn",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQLUNXdjRPdm5xRFRSekh0TkRSWTB2YWxHRkNRaGxEbThRLWh0c1hmZXpXX3FaTVdnUGFUdmtGZGkxU2o1WGUxNXVTUG43ZU5IVVdaT2d2Sm81YXlldzR6TW1wdGhJRS1zU1JTVnhkRk1JQWFjSjZMeG8zSld6YUtqMWtTYy1UWjZIVzBqdTItZS0?oc=5",
+      "published_at_vn": "01/01/2027 05:56"
+    },
+    {
+      "category": "yen_economy",
+      "category_label": "Tỷ giá & Kinh tế Nhật",
+      "title": "Tỷ giá USD hôm nay 1/1: Giá USD tăng nhanh tại nhiều ngân hàng lớn",
+      "source": "VOV.VN",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVjJ0eXNiSVczR3Y5REVDVGsyenEzeDRhRS1TX0Y2X0hHN1RPZVRSRngzTHdfMlQ3TUtIalRGWk1Ub3IzaVVZZ3hjRmNhMFo2TGllcUNRSkVTZ1lFbXlqUjZqVXE3YVBXSEtGZkRLQ2l6ZUpzcWFZeG5JTGRXeWpQbDFOakxfVDRNLW91QTFPWXJSRHBuOXY1ZFRET3FWbDhZV0ZONmxGeXVtdw?oc=5",
+      "published_at_vn": "01/01/2027 05:00"
     },
     {
       "category": "japan_general",
@@ -25,60 +49,36 @@
       "published_at_vn": "31/12/2026 16:21"
     },
     {
-      "category": "japan_general",
-      "category_label": "Nhật Bản chung",
-      "title": "Nỗi sợ bị AI thay thế là 'từ của năm' ở Nhật Bản",
-      "source": "Cổng tri thức Thánh Gióng",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUnRqUWhFWWdUNFhBcENGZHlmSnlCUzUwdE1CdWVQTjlweFZKWWpCTExnbHJPRDdrU3A5bGZyem8xU2ZFbmwyLWlheEhmUUZMRTV3QVRvZzVrWU5GVnJWUHdfT2RRbzMzc3RjNG1RUE5VUV9vbnZXdFEweGk1ZWpaMzdwdV9QZw?oc=5",
-      "published_at_vn": "31/12/2026 11:25"
-    },
-    {
       "category": "yen_economy",
       "category_label": "Tỷ giá & Kinh tế Nhật",
-      "title": "Tỷ giá Yên Nhật hôm nay 31/12/2026: Yên Nhật lùi quanh 162 USD/JPY, chịu sức ép từ lợi suất Mỹ",
-      "source": "Tạp chí Doanh nghiệp và Hội nhập",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWFFUMkNHSXNpelRIVVlISXFkUkhsZUthN1FnZktRM0k4WHVxOFBiV2trNHpxdkxSLTU2bTJPYzFfc1VPZkZVMkMwNXllQUszR0RaVnNnbDBCM1JtSlRYQUNpQkNobVBYczNIckNaOHpncHBBRDczNFRVRVYyR3Ezcm9EbGhMenhfNVJZcm1IRm4yWDJ1MjZaaS1Ea1ViTDRCaDA4UkhYVU50QWlBN2wxT3BRRVN3Qk0zWnRqTGxoTnVfU1Z4bFJiVkdKVQ?oc=5",
-      "published_at_vn": "31/12/2026 11:02"
+      "title": "Tỷ giá USD hôm nay 31/12: Đồng USD cao chưa từng có, những lưu ý khi mua USD lúc này?",
+      "source": "Gia đình & Xã hội",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNY0daaU4tMHdEQTM1aTNYdmdORkhFT3A0Q21vVDFnSXRjODlvWFR3QmhUZmZvSl9vSU9qaXRBZVE4YlEtQ0tXN3RxYlVtMVpvblNJYi1HSlBoOFdWV3V6RXlaY25jWXBvcWJpdWlJeW1DVjNEWDc2UXBMWmVEZkx0eUo2UnI4dkRDTkVBblZDZ3hQTHQ0ckxieFp1cngyVVFadVc1ZDB4RjRwMnlQbHNGenZkc2tjelNJQndSLWRhaHFiTnpscDBjSWtGS2psQlQxS2pXWTF3?oc=5",
+      "published_at_vn": "31/12/2026 14:08"
     },
     {
       "category": "japan_general",
       "category_label": "Nhật Bản chung",
-      "title": "Sức hút của những giá trị nguyên bản",
-      "source": "Báo Cần Thơ",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1MTEdZT0Z6SGJCUGtIODcxcThqSGthaGZBblEzZVphbHBJWjBZNXd0NmIyOGtHWU85Q0NGSkVWNHdqYUF6eklyYl8xb0JGRWowR185ekZqU1RmZVBWS2Y0RXVQeHlTVGJ5R2VVWnV5cTBaWTFPM3o3dTlhMnNDQmM?oc=5",
-      "published_at_vn": "31/12/2026 10:19"
+      "title": "Robot hình người của tỷ phú Phạm Nhật Vượng chính thức làm việc tại TTTM Vincom",
+      "source": "CafeF",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZ2Nja3hKR0pHNWJvWTQtY1Vkb0pWU2dYTXAxcTFWMlg3N2FlbGRqM3Y5V1pBcld4SUljd0xaYUxITUxxeDdUSFVFNS1vdFZBc2tSYmk0TEd5aVFOZTBRQWw3SkVVcDFTSGxORU8yVFhUMmFTQ2pEV3RnNTdpcFJHdmRLWEF1Wm5KZmpmZ2poYzA3T2lyeU1mUXVzcFZJZ0NqaEhwVEpYZWJ2S1FoSkxYYW93XzhZMXkxYlE?oc=5",
+      "published_at_vn": "31/12/2026 10:24"
     },
     {
-      "category": "yen_economy",
-      "category_label": "Tỷ giá & Kinh tế Nhật",
-      "title": "Tỷ giá USD hôm nay 31/12: Tỷ giá trung tâm tiếp tục tăng",
-      "source": "Thể Thao 247",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMnVkOHhkSW1lbWV4NTU4OHU3dEhfWnVIVEdyTnJoNFl1TGdTdWV0bE5WbGN4Mlc3d004bE5vVkZicmw5RzhTY0QzaWFzeGlGT3U5V0lRTVE0VFJVRW5pYVNnamdJTzd6Z3B6elFiRFh5ek1OOEZXZFBFOERFd2daSnJKMlh3X0xDSWJ1U2xsd0JSaFlGTGg3M3RkTGxHZ1lY?oc=5",
-      "published_at_vn": "31/12/2026 09:36"
+      "category": "japan_general",
+      "category_label": "Nhật Bản chung",
+      "title": "Nhật Bản chọn từ lóng chỉ người mất việc vì AI làm từ của năm 2026",
+      "source": "CafeF",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRVhJQy1wS2xKdzhsRHRLRF92ZWNuYWFFMXREV0xMd0VlZzR6MDJGY2FFLWUxMnk1SkNyMnlSUmk4WVJuY1k5b3M2Xy1PRkhaZFVXaXVGQXpJWElsT1NJUk0zajZaUmZiUHJhRXhLa3NCNmFINl9vU0JmcWJSdHZYYTJDZ2Z5VHI5TzFuUUtBbTR5S2cwRXc1S1VLVmgzZEkyWlNGbmllZ3R6QQ?oc=5",
+      "published_at_vn": "29/12/2026 20:04"
     },
     {
-      "category": "yen_economy",
-      "category_label": "Tỷ giá & Kinh tế Nhật",
-      "title": "Tỷ giá USD hôm nay 31/12/2026: Vietcombank bán ra 26.140 đồng",
-      "source": "Tạp chí Doanh nghiệp & Kinh tế xanh",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcWF0Yi1SdncxOFp2UUJZcUFLRFpIOUYyY2R6UktlanBWZFAzWl9pS014NThIaTd6ZDN4N1RYMk1ucnpCSUNQTmJLTmlLblRmSXRySHVZd2RSaEpDQnRQZE81QnFjR0hXeHNTNnExUXp4R2MzU1A0SDZsVV9zTTFidnBaNUo0azBwWU1FZEpFT0tNZEViUmdYZTZMeGo2WXVCamt5bw?oc=5",
-      "published_at_vn": "31/12/2026 07:33"
-    },
-    {
-      "category": "yen_economy",
-      "category_label": "Tỷ giá & Kinh tế Nhật",
-      "title": "Tỷ giá ngoại tệ hôm nay 31/12: USD giữ đà tăng sau biên bản Fed",
-      "source": "Tạp chí Thương trường",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNUpSNFU1eFBsODBPMEpqWkxJYUp6T2x2VEM1ajNVSnFLekNlTHRKYTJBWVRoYlNReFotYnBRcGM3MU5vbi15Z1U3SzNZTUtTTzVYZnRUb3VPTkkxdWl2ZHhuTFhFVEVDOVlBeTdOMnNCRjBaY1FVdG9JbDJiNFhjR1BwUTlDdjlQZVpoZC1pSmMydElwdzFUZ2t3akY1NjlnOF85WFhvWHR6dw?oc=5",
-      "published_at_vn": "31/12/2026 07:22"
-    },
-    {
-      "category": "yen_economy",
-      "category_label": "Tỷ giá & Kinh tế Nhật",
-      "title": "Tỷ giá USD hôm nay 31/12/2026: Đồng USD áp sát đỉnh 22 tháng, Fed phát tín hiệu tăng lãi suất",
-      "source": "Tạp chí Doanh nghiệp và Hội nhập",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPVk1xS0hmQ1JmUDVRdFFkOFpqT1ZPR2k5TzVzUkM2aTZNR2JZdDBNaXZrRmFheVF0YnJzRGRSZTQ2c29SRGhHSWlJTUJ1QUxWUUdSb0pGQWdXMDJxR3BuOGFzZXVHWGQ2OFlyMWRYOU1XZHRpYWhGQmk2dy1uZjRXRklFLXM3RzNJY1Z6YmhLLWhRNEw0cUVNZ3JxOGJ4aDZJdWF3cnBHbzBiWWlTUy0xNXl3OVl4Z1hHeTJZRFN3OFlBZWpwLU9sTzljRQ?oc=5",
-      "published_at_vn": "31/12/2026 07:00"
+      "category": "japan_general",
+      "category_label": "Nhật Bản chung",
+      "title": "Doanh nghiệp Nhật Bản muốn nới lỏng giờ làm thêm",
+      "source": "VnExpress",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOX2FHQVdNZmZvd0NuN0JzVHR6ZTA2Z1A4dE9ETmc0ajVQeXBpUjJibGdtZzZxck0yX2k1WEtUemduZjRpbGNSLTJ0YW8xTmlLd1c1MnRXRXVsaHZmWUJrR0hEWVhEQTFLVjJKYUNjc1VNOVJCanlwTTdMbkpYclRWV0NtcHl0ZkpFVUtV?oc=5",
+      "published_at_vn": "21/12/2026 15:00"
     },
     {
       "category": "visa_policy",
@@ -143,14 +143,6 @@
       "source": "Báo VietNamNet",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVzBoYjZ1cmtoUHRrUnpjUTB5cFYtSlBMaUlRM0U4UVVveG14TEVrNjIxZXNQNW5HQTltTnJnYnBxN3laSE5lZWJQUGd2MmFXUEtSOFpSUmNyS3NKdGZKSEcwSktyZVhNSVMwczR6M0VaYnZVV0ppR21PeW8tUjFrZ201X3FXVFdpWDRpWnRuVFNlYlRRWDVKRnFDaFhOWWEwbE51QmFBR2NKV2FndlpFWA?oc=5",
       "published_at_vn": "24/10/2024 14:00"
-    },
-    {
-      "category": "auto_tokutei",
-      "category_label": "Ô tô & Tokutei",
-      "title": "FPT Software chi 125 tỷ đồng cho nhân sự ICT học tiếng Nhật",
-      "source": "Báo VietNamNet",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONHVFc1lZcEJsdUpBdGlqLXBPUEI2SW9majBKNEVzazRtcXdULXJGc1RQaXA5QW9xOHFna1ZrSlc3MHJaRm9fN1VfQTBEeW00ZW1qLTE3LVFlUERneWgtYnhyWkR3U0RGM3g1Z1RtN1RadURYU3NSUW93dWdiM180LVBYZ0RDam94N29BQkNEN2U2dkM1YXY3WVBB?oc=5",
-      "published_at_vn": "15/10/2024 14:00"
     }
   ],
   "errors": [],
