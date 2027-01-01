@@ -8,14 +8,18 @@
   const day = back => new Date(Date.now() + 7 * 36e5 - back * 864e5).toISOString().slice(0, 10);
   const all = () => { try { return JSON.parse(localStorage.getItem('vuhub-extra')) || {}; } catch (e) { return {}; } };
   const read = () => ({ xp: 0, days: {}, ...all().quest });
-  const gain = (xp, key) => {
+  // Nhiệm vụ mỗi ngày: [việc, số lần, tên, mục, EXP]. Chỉ hoàn thành nhiệm vụ mới được EXP
+  const POOL = [['right', 15, 'Trả lời đúng 15 câu', 2, 30], ['voice', 3, 'Nhại 3 câu', 1, 30], ['card', 10, 'Nhớ 10 flashcard', 1, 30], ['shift', 1, 'Hoàn thành 1 ca làm ở xưởng', 2, 40], ['lesson', 1, 'Học xong 1 bài và đánh dấu', 3, 40], ['right', 30, 'Trả lời đúng 30 câu', 2, 50]];
+  const today = () => { const n = Math.floor((Date.now() + 7 * 36e5) / 864e5); return [0, 1, 2].map(i => POOL[(n + i * 2 + (i === 2 ? n % 2 : 0)) % POOL.length]); };
+  const count = key => {
     const d = all(), q = read(), t = q.days[day(0)] || {};
-    const cap = { voice: 3, card: 10 }[key];
-    if (cap && (t[key] || 0) >= cap) return;
-    q.xp += xp; t.xp = (t.xp || 0) + xp; if (key) t[key] = (t[key] || 0) + 1; q.days[day(0)] = t; d.quest = q;
+    t[key] = (t[key] || 0) + 1; t.done = t.done || {};
+    today().forEach(([k, need, label, , xp]) => { if (!t.done[label] && (t[k] || 0) >= need) { t.done[label] = 1; q.xp += xp; t.xp = (t.xp || 0) + xp; } });
+    q.days[day(0)] = t; d.quest = q;
     try { localStorage.setItem('vuhub-extra', JSON.stringify(d)); } catch (e) {}
     header();
   };
+  const gain = (xp, key) => { if (key) count(key); };
   const say = text => {
     if (!window.speechSynthesis) return;
     speechSynthesis.cancel();
@@ -25,12 +29,12 @@
   const css = el('style');
   css.textContent = `.q-hero{padding:18px;border-radius:18px;background:linear-gradient(140deg,#10284a,#0b1321);border:1px solid #d4b67755;color:#f3eee2;margin-bottom:12px}
 .q-lv{font-size:34px;font-weight:800;color:#f0dfae}.q-bar{height:8px;background:#ffffff1a;border-radius:8px;overflow:hidden;margin:8px 0}.q-bar i{display:block;height:100%;background:#d4b677}
-.q-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}.q-nav button{min-height:48px;padding:4px;font-size:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}.q-nav button.on{background:#d4b677;color:#0b0f17;font-weight:700}
+.q-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}.q-nav button{min-height:48px;padding:4px;font-size:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}.q-nav button.on{background:#d4b677;color:#0b0f17;font-weight:700}
 .q-opt{display:grid;gap:8px;margin-top:10px}.q-big{font-size:22px;font-weight:700;text-align:center;padding:14px 0}`;
   document.head.append(css);
 
   // Chia các thẻ cũ vào 4 khu, không xoá thẻ nào
-  const names = ['Bảng chữ cái', 'Chuyên ngành ô tô', 'Trò chơi'];
+  const names = ['Bảng chữ cái', 'Chuyên ngành ô tô', 'Trò chơi', 'Bài học'];
   const panes = names.map(() => el('div'));
   const old = [...tab.querySelectorAll('.card')].filter(c => !c.parentElement.closest('.card'));
   const goals = [];
@@ -38,7 +42,7 @@
   old.forEach(c => {
     const h = c.querySelector('h2')?.textContent || '';
     if (/Mục tiêu/.test(h)) goals.push(c);
-    else panes[/Trò chơi/.test(h) ? 2 : /Phòng luyện|Flashcard/.test(h) ? 1 : 0].append(c);
+    else panes[/Tiến độ Minna/.test(h) ? 3 : /Trò chơi/.test(h) ? 2 : /Phòng luyện|Flashcard/.test(h) ? 1 : 0].append(c);
   });
   const hero = el('div', 'q-hero'), nav = el('div', 'q-nav');
   const show = i => { panes.forEach((p, j) => p.hidden = i !== j); [...nav.children].forEach((b, j) => b.classList.toggle('on', i === j)); };
@@ -47,21 +51,38 @@
   tab.replaceChildren(hero, quests, ...goals, nav, ...panes);
 
   const card = (pane, title) => { const c = el('div', 'card mt-14'), body = el('div'); c.append(el('h2', 'card-title', title), body); pane.append(c); return body; };
-    const QUESTS = [['shift', 1, 'Hoàn thành 1 ca làm ở xưởng', 2], ['voice', 3, 'Nhại 3 câu', 1], ['card', 10, 'Nhớ 10 flashcard trong Phòng luyện', 1]];
-  function header() {
+    function header() {
     const q = read(), lv = Math.floor(q.xp / 100) + 1, t = q.days[day(0)] || {};
     let streak = 0;
     for (let i = q.days[day(0)] ? 0 : 1; q.days[day(i)]; i++) streak++;
-    const rank = ['Tập sự', 'Thợ phụ', 'Thợ chính', 'Tổ trưởng', 'Kỹ sư'][Math.min(Math.floor((lv - 1) / 3), 4)];
-    hero.innerHTML = `<div class="q-lv">Cấp ${lv} · ${rank}</div><div class="q-bar"><i style="width:${q.xp % 100}%"></i></div><div>${100 - q.xp % 100} XP nữa lên cấp · Chuỗi ${streak} ngày</div>`;
-    quests.replaceChildren(el('h2', 'card-title', 'Nhiệm vụ học hôm nay'), ...QUESTS.map(([k, need, label, pane]) => {
+    const rank = ['Tập sự', 'Trinh sát', 'Đặc vụ', 'Đặc vụ cao cấp', 'Điệp viên bạch kim', 'Chỉ huy', 'Đội trưởng mật vụ', 'Bậc thầy bóng đêm', 'Huyền thoại', 'Tối thượng'][[1, 3, 5, 8, 10, 13, 16, 20, 25, 30].filter(m => lv >= m).length - 1];
+    hero.innerHTML = `<div class="q-lv">Vũ · Cấp ${lv} · ${rank}</div><div class="q-bar"><i style="width:${q.xp % 100}%"></i></div><div>${100 - q.xp % 100} XP nữa lên cấp · Chuỗi ${streak} ngày</div>`;
+    quests.replaceChildren(el('h2', 'card-title', 'Nhiệm vụ học hôm nay'), ...today().map(([k, need, label, pane, xp]) => {
       const have = Math.min(t[k] || 0, need);
-      const b = btn(`${have >= need ? '✓ ' : ''}${label} (${have}/${need})`, () => show(pane), 'btn' + (have >= need ? ' primary' : ''));
+      const b = btn(`${have >= need ? '✓ ' : ''}${label} (${have}/${need}) +${xp} EXP`, () => show(pane), 'btn' + (have >= need ? ' primary' : ''));
       b.style.cssText = 'width:100%;margin-top:8px';
       return b;
     }));
   }
   tab.addEventListener('click', e => { if (e.target.textContent === 'Đã nhớ') gain(2, 'card'); });
+
+  // Đếm câu trả lời đúng và bài vừa đánh dấu
+  const right = list => { if (list.some(r => [r.target, ...r.addedNodes].some(n => /^Đúng[!:]/.test((n.textContent || '').trim())))) count('right'); };
+  new MutationObserver(right).observe(tab, { childList: true, subtree: true, characterData: true });
+  const frame = tab.querySelector('iframe');
+  if (frame) frame.addEventListener('load', () => { const d = frame.contentDocument; if (d && d.body) new frame.contentWindow.MutationObserver(right).observe(d.body, { childList: true, subtree: true, characterData: true }); });
+  document.addEventListener('click', e => {
+    const k = e.target.closest && e.target.closest('[data-lesson]')?.dataset.lesson;
+    if (!k) return;
+    setTimeout(() => {
+      let on; try { on = JSON.parse(localStorage.getItem('vu_hub_state_v1')).jpLessons[k]; } catch (err) {}
+      const seen = (read().days[day(0)] || {}).seen || [];
+      if (!on || seen.includes(k)) return;
+      const d = all(), q2 = read(), t = q2.days[day(0)] || {}; t.seen = [...seen, k]; q2.days[day(0)] = t; d.quest = q2;
+      try { localStorage.setItem('vuhub-extra', JSON.stringify(d)); } catch (err) {}
+      count('lesson');
+    });
+  });
 
   // Ca làm ở xưởng
   const ORDERS = 'でんげんをきってください,dengen o kitte kudasai,Ngắt nguồn điện|ボルトをしめてください,boruto o shimete kudasai,Siết bu lông|ねじをゆるめてください,neji o yurumete kudasai,Nới lỏng ốc vít|タイヤをはずしてください,taiya o hazushite kudasai,Tháo lốp xe|バッテリーをとりつけてください,batterī o toritsukete kudasai,Lắp ắc quy|でんあつをはかってください,den\'atsu o hakatte kudasai,Đo điện áp|ブレーキをしらべてください,burēki o shirabete kudasai,Kiểm tra phanh|ヒューズをこうかんしてください,hyūzu o kōkan shite kudasai,Thay cầu chì|ぜつえんてぶくろをしてください,zetsuen tebukuro o shite kudasai,Đeo găng cách điện|さわらないでください,sawaranaide kudasai,Đừng chạm vào|トルクレンチをもってきてください,toruku renchi o motte kite kudasai,Mang cờ lê lực lại đây|じゅうでんをとめてください,jūden o tomete kudasai,Dừng sạc'.split('|').map(x => x.split(','));

@@ -1,4 +1,4 @@
-// Điệp viên Mèo mini: đứng góc màn hình ở phần tiếng Nhật, ăn mừng khi trả lời đúng
+// Điệp viên Cún mini: đứng góc màn hình ở phần tiếng Nhật, ăn mừng khi trả lời đúng
 (function () {
   const tab = document.getElementById('tab-japanese');
   if (!tab) return;
@@ -17,10 +17,13 @@
   m.className = 'mg';
   m.innerHTML = '<b></b><svg viewBox="0 0 80 100" width="74">' +
     '<path d="M22 58h36l6 36H16z" fill="#2b3550"/><path d="M33 58h14l-7 18z" fill="#fff"/><path d="M38 62h4l3 14-5 5-5-5z" fill="#c8323c"/>' +
-    '<g class="arm"><path d="M56 62l14 18" stroke="#2b3550" stroke-width="9" stroke-linecap="round"/><circle cx="71" cy="81" r="5" fill="#f0a64b"/></g>' +
-    '<path d="M18 22l4 20 16-12zM62 22l-4 20-16-12z" fill="#f0a64b"/><circle cx="40" cy="42" r="21" fill="#f0a64b"/>' +
-    '<path d="M21 35h38v7q-8 7-16 0h-6q-8 7-16 0z" fill="#111"/><path d="M34 51q6 6 12 0" stroke="#111" stroke-width="2" fill="none"/>' +
-    '<path d="M20 45l-12-2M20 50l-11 3M60 45l12-2M60 50l11 3" stroke="#f3eee2" stroke-width="1.5"/></svg>';
+    '<g class="arm"><path d="M56 62l14 18" stroke="#2b3550" stroke-width="9" stroke-linecap="round"/><circle cx="71" cy="81" r="5" fill="#d99a55"/></g>' +
+    '<circle cx="40" cy="41" r="21" fill="#d99a55"/>' +
+    '<ellipse cx="17" cy="38" rx="8" ry="18" transform="rotate(18 17 38)" fill="#7a4a24"/><ellipse cx="63" cy="38" rx="8" ry="18" transform="rotate(-18 63 38)" fill="#7a4a24"/>' +
+    '<ellipse cx="40" cy="52" rx="13" ry="10" fill="#f6e3c6"/><ellipse cx="40" cy="47" rx="5" ry="3.5" fill="#111"/>' +
+    '<path d="M40 50v5M33 55q7 5 14 0" stroke="#111" stroke-width="1.5" fill="none"/><path d="M37 58q3 7 6 0z" fill="#ef6f7f"/>' +
+    '<g stroke="#111" stroke-width="2.5" fill="#bfe8ff66"><circle cx="31" cy="36" r="7.5"/><circle cx="49" cy="36" r="7.5"/><path d="M38.5 36h3M23.5 35l-4-2M56.5 35l4-2" fill="none"/></g>' +
+    '<circle cx="31" cy="36" r="2.5" fill="#111"/><circle cx="49" cy="36" r="2.5" fill="#111"/></svg>';
   for (let i = 0; i < 10; i++) {
     const s = document.createElement('i'), a = i * 0.628;
     s.style.cssText = `background:${['#d4b677', '#5fe0ff', '#ff6b81'][i % 3]};--x:${Math.cos(a) * 60}px;--y:${Math.sin(a) * 60}px`;

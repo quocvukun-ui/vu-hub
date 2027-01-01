@@ -34,11 +34,11 @@
   // Tiến độ ngày + nhân vật
   const tab = $('#tab-japanese'), hero = tab && tab.querySelector('.q-hero');
   if (!hero) return;
-  const card = make('div', 'card', '<h2 class="card-title">Điệp viên của bạn</h2><div class="vu-3d"></div><p class="vu-goal"></p><div class="q-bar"><i></i></div><div class="vu-days"></div>');
+  const card = make('div', 'card', '<h2 class="card-title">Điệp viên Vũ</h2><div class="vu-3d"></div><p class="vu-goal"></p><div class="q-bar"><i></i></div><div class="vu-days"></div>');
   hero.after(card);
   const quest = () => { try { return JSON.parse(localStorage.getItem('vuhub-extra')).quest || {}; } catch (e) { return {}; } };
   const level = () => Math.floor((quest().xp || 0) / 100) + 1;
-  const stage = l => l >= 10 ? 4 : l >= 8 ? 3 : l >= 5 ? 2 : l >= 3 ? 1 : 0;
+  const stage = l => [1, 3, 5, 8, 10, 13, 16, 20, 25, 30].filter(m => l >= m).length - 1;
   function progress() {
     const days = quest().days || {};
     const xp = back => (days[new Date(Date.now() + 7 * 36e5 - back * 864e5).toISOString().slice(0, 10)] || {}).xp || 0;
@@ -64,7 +64,7 @@
       const g = new T.Group(), P = {};
       const mesh = (geo, color, p, x, y, z = 0) => { const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color, roughness: .45, metalness: .15 })); m.position.set(x, y, z); p.add(m); return m; };
       const B = (w, h, d) => new T.BoxGeometry(w, h, d), S = r => new T.SphereGeometry(r, 28, 20), C = (a, b, h) => new T.CylinderGeometry(a, b, h, 20);
-      const suit = [0x1c2333, 0x2a3a5c, 0x1c2333, 0x14171f, 0xf4f0e6][s], skin = 0xf0c29a;
+      const suit = [0x1c2333,0x2a3a5c,0x24403a,0x14171f,0xf4f0e6,0x5a1420,0x14306b,0x3d1d63,0x101014,0xb8923f][s], skin = 0xf0c29a;
       const limb = (x, y, r, len, end, color) => { const j = new T.Group(); j.position.set(x, y, 0); g.add(j); mesh(C(r, r * .85, len), suit, j, 0, -len / 2); mesh(end, color, j, 0, -len, .04); return j; };
       P.legL = limb(-.2, .95, .16, .85, B(.26, .14, .44), 0x050505); P.legR = limb(.2, .95, .16, .85, B(.26, .14, .44), 0x050505);
       P.torso = new T.Group(); g.add(P.torso);
@@ -77,8 +77,14 @@
       [-.17, .17].forEach(x => mesh(s >= 3 ? B(.24, .12, .05) : S(.05), 0x050505, P.head, x, .03, .45));
       mesh(B(.18, .035, .03), 0x7a3b30, P.head, 0, -.18, .43);
       if (s >= 3) mesh(B(.34, .26, .1), 0xd4b677, P.armR, .06, -.98, .04);
-      if (s === 4) mesh(new T.TorusGeometry(.95, .04, 8, 60), 0xd4b677, g, 0, .02).rotation.x = Math.PI / 2;
-      g.scale.setScalar(.98 + s * .02); g.userData = P;
+      if (s >= 5) mesh(B(.95, 1.5, .05), s === 9 ? 0x9b1c2e : 0x0d0f16, P.torso, 0, 1.15, -.36);
+      if (s >= 6) [-.52, .52].forEach(x => mesh(B(.34, .12, .36), 0xd4b677, P.torso, x, 1.87));
+      if (s >= 8) [-1, 1].forEach(x => mesh(new T.OctahedronGeometry(.16), 0x5fe0ff, g, x * 1.05, 2.4));
+      if (s === 9) { [-.2, 0, .2].forEach((x, i) => mesh(new T.ConeGeometry(.1, i === 1 ? .38 : .26, 4), 0xffd34d, P.head, x, .88)); }
+      if (s >= 7) mesh(new T.TorusGeometry(.95, .04, 8, 60), 0xd4b677, g, 0, .02).rotation.x = Math.PI / 2;
+      if (s >= 1) mesh(S(.07), 0xd4b677, P.torso, -.24, 1.7, .3);
+      if (s >= 2) { const hat = s === 4 ? 0xf4f0e6 : 0x14171f; mesh(C(.62, .62, .06), hat, P.head, 0, .33); mesh(C(.34, .4, .34), hat, P.head, 0, .52); mesh(C(.41, .41, .08), 0xd4b677, P.head, 0, .4); }
+      g.scale.setScalar(.98 + s * .012); g.userData = P;
       return g;
     }
     const NAMES = ['Đi bộ', 'Vẫy tay', 'Chỉnh cà vạt', 'Cúi chào', 'Ăn mừng'];
