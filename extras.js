@@ -14,7 +14,7 @@
     document.getElementById(tab).appendChild(c);
     return c.lastChild;
   };
-  const ITEMS = [['study', 'Đã học bài hôm nay'], ['nf', 'NF hôm nay'], ['sleep', 'Ngủ trước 23:00'], ['wake', 'Dậy trước 6:00'], ['phone', 'Không lướt điện thoại trước khi ngủ']];
+  const ITEMS = [['study', 'Đã học bài hôm nay'], ['workout', 'Tập luyện'], ['nf', 'NF hôm nay'], ['sleep', 'Ngủ trước 23:00'], ['wake', 'Dậy trước 6:00'], ['phone', 'Không lướt điện thoại trước khi ngủ']];
   const exam = card('tab-overview', 'Ngày thi JLPT');
   const examBox = exam.parentElement;
   examBox.parentElement.prepend(examBox);
