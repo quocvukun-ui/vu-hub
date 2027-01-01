@@ -1093,8 +1093,7 @@
         { id: 'japanese', label: 'Tiếng Nhật', short: 'Japanese', icon: 'book' },
         { id: 'workout',  label: 'Tập luyện', short: 'Training', icon: 'bolt' },
         { id: 'japan',    label: 'Tin tức & Đi Nhật', short: 'Japan', icon: 'globe' },
-        { id: 'calendar', label: 'Xem ngày & Tâm linh', short: 'Calendar', icon: 'moon' },
-        { id: 'map', label: 'Bản đồ Huế', short: 'Map', icon: 'map' },
+        { id: 'calendar', label: 'Bản đồ và lịch', short: 'Bản đồ và lịch', icon: 'map' },
       ];
 
       const SVG_ICONS = {
@@ -1759,17 +1758,21 @@
         document.getElementById('metaThemeColor').setAttribute('content', theme === 'dark' ? '#141417' : '#f6f6f3');
       }
 
+      let placeSub = 'map';
+      try { placeSub = localStorage.getItem('vuhub-place') || 'map'; } catch (e) {}
+      const isActive = (id) => id === currentTab || (id === 'calendar' && currentTab === 'map');
+
       function buildNav() {
         const dNav = document.getElementById('desktopNav');
         const mNav = document.getElementById('mobileNav');
         dNav.innerHTML = NAV_ITEMS.map((item) => `
-          <button class="nav-btn ${item.id === currentTab ? 'active' : ''}" type="button" data-tab="${item.id}">
+          <button class="nav-btn ${isActive(item.id) ? 'active' : ''}" type="button" data-tab="${item.id === 'calendar' ? placeSub : item.id}">
             <span class="nav-icon">${SVG_ICONS[item.icon]}</span>
             <span>${escapeHtml(item.label)}</span>
           </button>
         `).join('');
         mNav.innerHTML = NAV_ITEMS.map((item) => `
-          <button class="bottom-btn ${item.id === currentTab ? 'active' : ''}" type="button" data-tab="${item.id}">
+          <button class="bottom-btn ${isActive(item.id) ? 'active' : ''}" type="button" data-tab="${item.id === 'calendar' ? placeSub : item.id}">
             <span class="nav-icon">${SVG_ICONS[item.icon]}</span>
             <span>${escapeHtml(item.short)}</span>
           </button>
@@ -1778,10 +1781,14 @@
 
       function switchTab(tabId) {
         currentTab = tabId;
+        if (tabId === 'map' || tabId === 'calendar') {
+          placeSub = tabId;
+          try { localStorage.setItem('vuhub-place', tabId); } catch (e) {}
+        }
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
         const activePanel = document.getElementById(`tab-${tabId}`);
         if (activePanel) activePanel.classList.add('active');
-        const navItem = NAV_ITEMS.find((x) => x.id === tabId);
+        const navItem = NAV_ITEMS.find((x) => x.id === (tabId === 'map' ? 'calendar' : tabId));
         document.getElementById('topbarTitle').textContent = navItem ? navItem.label : 'quocvupn';
         buildNav();
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -2641,13 +2648,22 @@
   </script>
 <script src="kana-game.js?v=4"></script>
 <script src="nihongo.js?v=1"></script>
-<script src="quest.js?v=3"></script>
+<script src="quest.js?v=4"></script>
 <script src="extras.js?v=18"></script>
 <script src="theme.js?v=19"></script>
 <script src="journal.js?v=20"></script>
-<script src="maps.js?v=23"></script>
-<script src="vu.js?v=3"></script>
+<script src="maps.js?v=24"></script>
+<script src="vu.js?v=4"></script>
 <script src="clock.js?v=5"></script>
+<script>
+["map", "calendar"].forEach((id) => {
+  const bar = document.createElement("div");
+  bar.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px";
+  bar.innerHTML = [["map", "Bản đồ"], ["calendar", "Lịch"]].map(([t, n]) => `<button type="button" class="btn${t === id ? " primary" : ""}" data-tab="${t}">${n}</button>`).join("");
+  document.getElementById("tab-" + id).prepend(bar);
+});
+</script>
+<script src="spy.js?v=1"></script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 </body>
 </html>

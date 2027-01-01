@@ -25,26 +25,29 @@
   const css = el('style');
   css.textContent = `.q-hero{padding:18px;border-radius:18px;background:linear-gradient(140deg,#10284a,#0b1321);border:1px solid #d4b67755;color:#f3eee2;margin-bottom:12px}
 .q-lv{font-size:34px;font-weight:800;color:#f0dfae}.q-bar{height:8px;background:#ffffff1a;border-radius:8px;overflow:hidden;margin:8px 0}.q-bar i{display:block;height:100%;background:#d4b677}
-.q-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}.q-nav button{min-height:48px;padding:4px;font-size:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}.q-nav button.on{background:#d4b677;color:#0b0f17;font-weight:700}
+.q-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}.q-nav button{min-height:48px;padding:4px;font-size:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}.q-nav button.on{background:#d4b677;color:#0b0f17;font-weight:700}
 .q-opt{display:grid;gap:8px;margin-top:10px}.q-big{font-size:22px;font-weight:700;text-align:center;padding:14px 0}`;
   document.head.append(css);
 
   // Chia các thẻ cũ vào 4 khu, không xoá thẻ nào
-  const names = ['Hôm nay', 'Ở xưởng', 'Luyện & chơi', 'Bài & từ'];
+  const names = ['Bảng chữ cái', 'Chuyên ngành ô tô', 'Trò chơi'];
   const panes = names.map(() => el('div'));
   const old = [...tab.querySelectorAll('.card')].filter(c => !c.parentElement.closest('.card'));
+  const goals = [];
+  panes[0].dataset.pane = 'abc';
   old.forEach(c => {
     const h = c.querySelector('h2')?.textContent || '';
-    panes[/Mục tiêu/.test(h) ? 0 : /Phòng luyện|Trò chơi|Flashcard/.test(h) ? 2 : 3].append(c);
+    if (/Mục tiêu/.test(h)) goals.push(c);
+    else panes[/Trò chơi/.test(h) ? 2 : /Phòng luyện|Flashcard/.test(h) ? 1 : 0].append(c);
   });
   const hero = el('div', 'q-hero'), nav = el('div', 'q-nav');
   const show = i => { panes.forEach((p, j) => p.hidden = i !== j); [...nav.children].forEach((b, j) => b.classList.toggle('on', i === j)); };
   nav.append(...names.map((n, i) => btn(n, () => show(i), '')));
-  tab.replaceChildren(hero, nav, ...panes);
+  const quests = el('div', 'card mb-8');
+  tab.replaceChildren(hero, quests, ...goals, nav, ...panes);
 
   const card = (pane, title) => { const c = el('div', 'card mt-14'), body = el('div'); c.append(el('h2', 'card-title', title), body); pane.append(c); return body; };
-  const quests = el('div', 'card'); panes[0].prepend(quests);
-  const QUESTS = [['shift', 1, 'Hoàn thành 1 ca làm ở xưởng', 1], ['voice', 3, 'Nhại 3 câu', 1], ['card', 10, 'Nhớ 10 flashcard trong Phòng luyện', 2]];
+    const QUESTS = [['shift', 1, 'Hoàn thành 1 ca làm ở xưởng', 2], ['voice', 3, 'Nhại 3 câu', 1], ['card', 10, 'Nhớ 10 flashcard trong Phòng luyện', 1]];
   function header() {
     const q = read(), lv = Math.floor(q.xp / 100) + 1, t = q.days[day(0)] || {};
     let streak = 0;
@@ -62,7 +65,7 @@
 
   // Ca làm ở xưởng
   const ORDERS = 'でんげんをきってください,dengen o kitte kudasai,Ngắt nguồn điện|ボルトをしめてください,boruto o shimete kudasai,Siết bu lông|ねじをゆるめてください,neji o yurumete kudasai,Nới lỏng ốc vít|タイヤをはずしてください,taiya o hazushite kudasai,Tháo lốp xe|バッテリーをとりつけてください,batterī o toritsukete kudasai,Lắp ắc quy|でんあつをはかってください,den\'atsu o hakatte kudasai,Đo điện áp|ブレーキをしらべてください,burēki o shirabete kudasai,Kiểm tra phanh|ヒューズをこうかんしてください,hyūzu o kōkan shite kudasai,Thay cầu chì|ぜつえんてぶくろをしてください,zetsuen tebukuro o shite kudasai,Đeo găng cách điện|さわらないでください,sawaranaide kudasai,Đừng chạm vào|トルクレンチをもってきてください,toruku renchi o motte kite kudasai,Mang cờ lê lực lại đây|じゅうでんをとめてください,jūden o tomete kudasai,Dừng sạc'.split('|').map(x => x.split(','));
-  const shift = card(panes[1], 'Ca làm ở xưởng');
+  const shift = card(panes[2], 'Ca làm ở xưởng');
   const intro = () => shift.replaceChildren(el('p', 'small muted', 'Tổ trưởng ra 8 lệnh bằng tiếng Nhật. Nghe rồi chọn đúng việc cần làm. Sai 3 lần là hết ca.'), btn('Vào ca', start, 'btn primary'));
   function start() {
     const queue = mix(ORDERS).slice(0, 8);

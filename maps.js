@@ -7,7 +7,7 @@
   const places = () => load().places || [];
   const css = document.createElement('style');
   css.textContent = `
-.bottom-nav{grid-template-columns:repeat(6,1fr)!important}.bottom-btn{font-size:10px!important;min-width:0;padding-left:0!important;padding-right:0!important}
+.bottom-nav{grid-template-columns:repeat(5,1fr)!important}.bottom-btn{font-size:10px!important;min-width:0;padding-left:0!important;padding-right:0!important}
 .mp-route{display:grid;grid-template-columns:14px 1fr 44px;gap:8px 10px;align-items:center}
 .mp-route input{width:100%;min-width:0;box-sizing:border-box;padding:13px;font-size:16px;border-radius:12px;border:1px solid #ffffff1a;background:#050a12;color:var(--text)}
 .mp-route i{width:10px;height:10px;border-radius:50%;border:2px solid #4c8df6}.mp-route i.to{border-color:#ea4335;background:#ea4335}

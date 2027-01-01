@@ -3,7 +3,6 @@
   const $ = s => document.querySelector(s);
   const make = (tag, cls, html = '') => { const n = document.createElement(tag); n.className = cls; n.innerHTML = html; return n; };
   const font = make('link'); font.rel = 'stylesheet'; font.href = 'https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap';
-  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   document.head.append(font, make('style', '', `
 .vh-oath summary{font:700 24px 'Cormorant Garamond',serif;color:#e8d5a4}
 .vo-vi p{font:italic 500 21px/1.6 'Cormorant Garamond',serif;text-align:center;margin:6px 0}
@@ -62,35 +61,51 @@
     scene.add(sun, new T.AmbientLight(0xffffff, .6));
     let man, shown = -1, lastW = 0;
     function build(s) {
-      const g = new T.Group();
-      const add = (geo, color, x, y, z = 0) => { const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color, roughness: .6 })); m.position.set(x, y, z); g.add(m); return m; };
-      const cube = (w, h, d) => new T.BoxGeometry(w, h, d), ball = r => new T.SphereGeometry(r, 24, 18);
-      const suit = [0xf2f2f2, 0x46566e, 0x14171f, 0x14171f, 0xf4f0e6][s], skin = 0xf0c29a;
-      [-.22, .22].forEach(x => { add(cube(.3, .7, .3), 0x1b2233, x, .4); add(cube(.34, .14, .46), 0x050505, x, .07, .07); });
-      add(cube(.9, .9, .5), suit, 0, 1.2);
-      add(cube(.26, .7, .04), s ? 0xffffff : suit, 0, 1.28, .26);
-      add(cube(.34, .13, .08), s === 4 ? 0x111111 : 0x8a1f2b, 0, 1.6, .3);
-      [-.58, .58].forEach(x => { add(cube(.2, .75, .24), suit, x, 1.24); add(ball(.13), skin, x, .78); });
-      add(ball(.62), skin, 0, 2.22);
-      add(new T.SphereGeometry(.65, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2.6), 0x1a120c, 0, 2.27).rotation.x = -.25;
-      [-.21, .21].forEach(x => add(s >= 3 ? cube(.3, .15, .06) : ball(.065), 0x080808, x, 2.22, .6));
-      if (s >= 3) add(cube(.14, .1, .26), 0xd4b677, .58, .94);
-      if (s === 4) add(new T.TorusGeometry(.9, .04, 8, 48), 0xd4b677, 0, .02).rotation.x = Math.PI / 2;
-      g.scale.setScalar(.72 + s * .08);
+      const g = new T.Group(), P = {};
+      const mesh = (geo, color, p, x, y, z = 0) => { const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color, roughness: .45, metalness: .15 })); m.position.set(x, y, z); p.add(m); return m; };
+      const B = (w, h, d) => new T.BoxGeometry(w, h, d), S = r => new T.SphereGeometry(r, 28, 20), C = (a, b, h) => new T.CylinderGeometry(a, b, h, 20);
+      const suit = [0x1c2333, 0x2a3a5c, 0x1c2333, 0x14171f, 0xf4f0e6][s], skin = 0xf0c29a;
+      const limb = (x, y, r, len, end, color) => { const j = new T.Group(); j.position.set(x, y, 0); g.add(j); mesh(C(r, r * .85, len), suit, j, 0, -len / 2); mesh(end, color, j, 0, -len, .04); return j; };
+      P.legL = limb(-.2, .95, .16, .85, B(.26, .14, .44), 0x050505); P.legR = limb(.2, .95, .16, .85, B(.26, .14, .44), 0x050505);
+      P.torso = new T.Group(); g.add(P.torso);
+      mesh(C(.46, .34, .95), suit, P.torso, 0, 1.42).scale.z = .62;
+      mesh(B(.22, .6, .04), 0xffffff, P.torso, 0, 1.55, .27); mesh(B(.09, .5, .04), 0x9b1c2e, P.torso, 0, 1.5, .3); mesh(B(.2, .07, .06), 0x111111, P.torso, 0, 1.84, .3);
+      P.armL = limb(-.54, 1.8, .12, .78, S(.13), skin); P.armR = limb(.54, 1.8, .12, .78, S(.13), skin);
+      P.head = new T.Group(); P.head.position.set(0, 2.35, 0); g.add(P.head);
+      mesh(S(.46), skin, P.head, 0, 0);
+      mesh(new T.SphereGeometry(.49, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2.5), 0x17100b, P.head, 0, .03).rotation.x = -.3;
+      [-.17, .17].forEach(x => mesh(s >= 3 ? B(.24, .12, .05) : S(.05), 0x050505, P.head, x, .03, .45));
+      mesh(B(.18, .035, .03), 0x7a3b30, P.head, 0, -.18, .43);
+      if (s >= 3) mesh(B(.34, .26, .1), 0xd4b677, P.armR, .06, -.98, .04);
+      if (s === 4) mesh(new T.TorusGeometry(.95, .04, 8, 60), 0xd4b677, g, 0, .02).rotation.x = Math.PI / 2;
+      g.scale.setScalar(.98 + s * .02); g.userData = P;
       return g;
     }
-    (function loop(t = 0) {
+    const NAMES = ['Đi bộ', 'Vẫy tay', 'Chỉnh cà vạt', 'Cúi chào', 'Ăn mừng'];
+    let act = 0, since = performance.now();
+    const label = make('p', 'small muted'); label.style.textAlign = 'center'; box.after(label);
+    const play = i => { act = i; since = performance.now(); label.textContent = i ? NAMES[i] : 'Chạm vào nhân vật để đổi động tác'; };
+    box.onclick = () => play((act + 1) % 5);
+    window.addEventListener('vu-act', e => play(e.detail));
+    play(0);
+    (function loop(now) {
       requestAnimationFrame(loop);
       if (!box.offsetParent || document.hidden) return;
-      const s = stage(level()), w = box.clientWidth;
-      if (s !== shown) { if (man) scene.remove(man); man = build(s); scene.add(man); shown = s; }
+      const st = stage(level()), w = box.clientWidth;
+      if (st !== shown) { if (man) scene.remove(man); man = build(st); scene.add(man); shown = st; }
       if (w !== lastW) { lastW = w; gl.setSize(w, 240, false); gl.domElement.style.width = '100%'; cam.aspect = w / 240; cam.updateProjectionMatrix(); }
-      if (!still) {
-        man.rotation.y = Math.sin(t / 1400) * .5;
-        man.position.y = card.querySelector('.vu-goal').textContent.includes('Đạt') ? Math.abs(Math.sin(t / 250)) * .15 : 0;
-      }
+      const t = now / 1000, e = Math.max(0, (now - since) / 1000), k = Math.sin(t * 6), P = man.userData;
+      [P.legL, P.legR, P.armL, P.armR, P.torso, P.head].forEach(o => o.rotation.set(0, 0, 0));
+      man.position.y = 0; P.head.position.z = 0; man.rotation.y = Math.sin(t * .8) * .25;
+      P.armL.rotation.z = -.08; P.armR.rotation.z = .08;
+      if (act === 0) { P.legL.rotation.x = k * .55; P.legR.rotation.x = -k * .55; P.armL.rotation.x = -k * .5; P.armR.rotation.x = k * .5; man.position.y = Math.abs(Math.cos(t * 6)) * .06; }
+      if (act === 1) { P.armR.rotation.z = 2.5 + Math.sin(t * 9) * .3; P.head.rotation.z = .1; }
+      if (act === 2) { P.armL.rotation.x = P.armR.rotation.x = -1.15; P.armL.rotation.z = .75; P.armR.rotation.z = -.75; P.head.rotation.x = .12; }
+      if (act === 3) { const bow = Math.sin(Math.min(e, 2) / 2 * Math.PI) * .55; P.torso.rotation.x = bow * .4; P.head.rotation.x = bow; P.head.position.z = bow * .5; }
+      if (act === 4) { man.rotation.y = Math.min(e, 1.2) / 1.2 * Math.PI * 2; man.position.y = Math.abs(Math.sin(t * 7)) * .25; P.armL.rotation.z = -2.4; P.armR.rotation.z = 2.4; }
+      if (act && e > 3.5) play(0);
       gl.render(scene, cam);
-    })();
+    })(performance.now());
   };
   document.head.append(script);
 })();
