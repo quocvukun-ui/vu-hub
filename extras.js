@@ -18,7 +18,7 @@
   const exam = card('tab-overview', 'Ngày thi JLPT');
   const examBox = exam.parentElement;
   examBox.parentElement.prepend(examBox);
-  const check = card('tab-overview', 'Điểm danh');
+  const check = card('tab-overview', 'Việc hàng ngày');
   const streak = (d, id) => {
     const t = new Date(today());
     const has = () => (d.check[t.toISOString().slice(0, 10)] || []).includes(id);
@@ -26,6 +26,32 @@
     let n = 0;
     while (has()) { n++; t.setUTCDate(t.getUTCDate() - 1); }
     return n;
+  };
+  // Chuỗi trọn vẹn: chỉ tính ngày tick đủ mọi mục
+  const GIFTS = { 3: 50, 7: 150, 30: 1000 };
+  const full = (d, k) => ITEMS.every(([id]) => (d.check[k] || []).includes(id));
+  const back = n => { const t = new Date(today()); t.setUTCDate(t.getUTCDate() - n); return t.toISOString().slice(0, 10); };
+  const fullStreak = d => { let i = full(d, back(0)) ? 0 : 1, n = 0; while (full(d, back(i++))) n++; return n; };
+  const longest = (d, ok) => {
+    let best = 0, n = 0, prev = 0;
+    Object.keys(d.check).sort().forEach(k => {
+      const t = Date.parse(k);
+      n = ok(k) ? (t - prev === 864e5 ? n + 1 : 1) : 0;
+      if (n) prev = t;
+      best = Math.max(best, n);
+    });
+    return best;
+  };
+  // Mỗi mốc chỉ thưởng một lần trong một chuỗi
+  const reward = d => {
+    const n = fullStreak(d);
+    if (!GIFTS[n] || !full(d, back(0))) return;
+    const key = back(n - 1) + ':' + n;
+    d.ckPaid = d.ckPaid || [];
+    if (d.ckPaid.includes(key)) return;
+    d.ckPaid.push(key);
+    d.shop = { ...d.shop, bonus: ((d.shop || {}).bonus || 0) + GIFTS[n] };
+    setTimeout(() => alert(`Chuỗi trọn vẹn ${n} ngày: +${GIFTS[n]} xu`), 50);
   };
   const water = card('tab-overview', 'Nước uống hôm nay');
   const body = card('tab-workout', 'Cân nặng & chiều cao');
@@ -42,9 +68,9 @@
     exam.innerHTML = `<div style="font-size:24px;font-weight:700">${isDay ? 'HÔM NAY THI JLPT!' : left > 0 ? 'Còn ' + left + ' ngày' : 'Đã qua ngày thi, hãy chọn đợt mới'}</div><div class="row mt-8"><input type="date" data-exam value="${due}" aria-label="Ngày thi" ${field}></div>${d.exam ? '' : '<div class="small mt-8">Ngày dự kiến, chưa công bố chính thức.</div>'}`;
     const has = (id, back) => { const t = new Date(today()); t.setUTCDate(t.getUTCDate() - back); return (d.check[t.toISOString().slice(0, 10)] || []).includes(id); };
     const done = ITEMS.filter(([id]) => has(id, 0)).length;
-    check.innerHTML = `<div class="ck-top"><span class="ck-num">${done}<small>/${ITEMS.length}</small></span><div class="ck-bar"><i style="width:${done / ITEMS.length * 100}%"></i></div></div>` + ITEMS.map(([id, name]) => {
+    check.innerHTML = `<div style="font-size:20px;font-weight:700">🔥 Chuỗi trọn vẹn: ${fullStreak(d)} ngày</div><div class="small muted">Kỷ lục ${longest(d, k => full(d, k))} ngày · Thưởng xu: 3 ngày +50, 7 ngày +150, 30 ngày +1000</div><div class="ck-top"><span class="ck-num">${done}<small>/${ITEMS.length}</small></span><div class="ck-bar"><i style="width:${done / ITEMS.length * 100}%"></i></div></div>` + ITEMS.map(([id, name]) => {
       const on = has(id, 0);
-      return `<button type="button" class="ck-row${on ? ' on' : ''}" data-x="check" data-i="${id}" aria-pressed="${on}"><span class="ck-ring">✓</span><span class="ck-name">${name}<span class="ck-days" aria-hidden="true">${[6, 5, 4, 3, 2, 1, 0].map(n => `<i class="${has(id, n) ? 'f' : ''}"></i>`).join('')}</span></span><span class="ck-streak">${streak(d, id)}<small>ngày</small></span></button>`;
+      return `<button type="button" class="ck-row${on ? ' on' : ''}" data-x="check" data-i="${id}" aria-pressed="${on}"><span class="ck-ring">✓</span><span class="ck-name">${name}<span class="ck-days" aria-hidden="true">${[6, 5, 4, 3, 2, 1, 0].map(n => `<i class="${has(id, n) ? 'f' : ''}"></i>`).join('')}</span></span><span class="ck-streak">🔥${streak(d, id)}<small>kỷ lục ${longest(d, k => d.check[k].includes(id))}</small></span></button>`;
     }).join('');
     const cups = d.water[today()] || 0;
     water.innerHTML = `<div class="ck-top"><span class="ck-num">${cups}<small>/8 ly</small></span><div class="ck-cups">${Array.from({ length: 8 }, (_, i) => `<i class="${i < cups ? 'f' : ''}"></i>`).join('')}</div></div><div class="ck-actions"><button type="button" class="btn" data-x="water" data-i="-1" aria-label="Bớt một ly">−</button><button type="button" class="btn primary" data-x="water" data-i="1">+ Thêm 1 ly</button></div>`;
@@ -67,6 +93,7 @@
       if (b.dataset.x === 'check') {
         const id = b.dataset.i, l = d.check[today()] || [];
         d.check[today()] = l.includes(id) ? l.filter(x => x !== id) : [...l, id];
+        reward(d);
       }
       else if (b.dataset.x === 'water') d.water[today()] = Math.max(0, (d.water[today()] || 0) + i);
       else if (confirm('Xoá mục này?')) d[b.dataset.x === 'delBody' ? 'body' : 'goals'].splice(i, 1);
