@@ -1,6 +1,6 @@
 // Nhật ký: chỉ lưu trên máy (nằm trong file Xuất JSON)
 (function () {
-  const home = document.getElementById('tab-overview');
+  const home = document.getElementById('personal-journal');
   if (!home) return;
   const KEY = 'vuhub-extra';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
@@ -27,12 +27,12 @@
   document.head.append(css);
   const card = document.createElement('div');
   card.className = 'card jn';
-  home.insertBefore(card, home.querySelector(':scope > .vh-photo'));
+  home.append(card);
   function write(day, patch) {
     const d = load();
     d.journal = d.journal || {};
     const entry = { mood: -1, text: '', ...d.journal[day], ...patch };
-    if (!entry.text.trim() && entry.mood < 0) delete d.journal[day]; else d.journal[day] = entry;
+    if (!entry.text.trim() && entry.mood < 0 && !entry.learned && !entry.disappoint && !entry.tomorrow && !entry.photo && !entry.image) delete d.journal[day]; else d.journal[day] = entry;
     try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; }
   }
   function render() {
