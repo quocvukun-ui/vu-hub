@@ -9,9 +9,8 @@
 .vh-oath h3{font:700 26px 'Shippori Mincho',serif;text-align:center;color:#d4b677}
 .vo-ja p{font:500 18px/2.2 'Shippori Mincho',serif;text-align:center}.vo-ja small{display:block;font:12px/1.5 Montserrat,sans-serif;color:var(--muted)}.no-ro small{display:none}
 .vu-jp{font:600 26px 'Cormorant Garamond',serif;color:#d4b677;text-align:center;letter-spacing:1px}
-.vu-run{position:fixed;left:0;right:0;top:62%;z-index:-1;overflow:hidden;pointer-events:none;opacity:.13}
-.vu-run div{display:flex;width:max-content;animation:vu 40s linear infinite;font:italic 700 64px/1.3 'Cormorant Garamond',serif;color:#e8d5a4}
-.vu-run span{white-space:nowrap;padding-right:48px}
+.vu-run{position:fixed;left:0;right:0;top:76%;z-index:-1;overflow:hidden;pointer-events:none;opacity:.09}
+.vu-run div{text-align:center;white-space:nowrap;font:700 min(13vw,72px)/1.3 'Shippori Mincho',serif;color:#e8d5a4}
 @keyframes vu{to{transform:translateX(-50%)}}
 .vu-days{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.vu-days i{aspect-ratio:1;border-radius:4px;background:#ffffff14}.vu-3d{height:240px}`));
 
@@ -24,8 +23,8 @@
   }
 
   // Chữ chạy mờ dưới nền (2 bản giống nhau để nối vòng liền mạch)
-  const line = '<span>✦ Phạm Nguyễn Quốc Vũ ✦ ' + ['quocvukun', 'gmail.com'].join('@') + '</span>';
-  const run = make('div', 'vu-run', `<div>${line}${line}</div>`);
+  // Câu đứng yên: 継続は力なり (kiên trì chính là sức mạnh)
+  const run = make('div', 'vu-run', '<div lang="ja">継続は力なり</div>');
   run.setAttribute('aria-hidden', 'true');
   document.body.append(run);
   const nav = [...document.querySelectorAll('nav,aside')].find(n => { const s = getComputedStyle(n), r = n.getBoundingClientRect(); return s.position === 'fixed' && r.top > innerHeight / 2; });
