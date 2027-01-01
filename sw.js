@@ -1,6 +1,6 @@
 // Dùng ngoại tuyến: ưu tiên bản mới trên mạng, mất mạng thì dùng bản đã lưu
-const CACHE = 'vuhub-v26';
-const CORE = ['./', 'index.html', 'kana-game.js', 'nihongo.js', 'quest.js', 'extras.js', 'theme.js', 'journal.js', 'maps.js', 'vu.js', 'clock.js', 'spy.js', 'cargames.js', 'talk.js', 'practice.js', 'mini-agent.js', 'shop.js', 'lich.js', 'home.js', 'manifest.json', 'apple-touch-icon.png', 'icon-512.png', 'data/news.json'];
+const CACHE = 'vuhub-v27';
+const CORE = ['./', 'index.html', 'kana-game.js', 'nihongo.js', 'quest.js', 'extras.js', 'theme.js', 'journal.js', 'maps.js', 'vu.js', 'clock.js', 'spy.js', 'cargames.js', 'talk.js', 'practice.js', 'mini-agent.js', 'shop.js', 'lich.js', 'gym.html', 'home.js', 'manifest.json', 'apple-touch-icon.png', 'icon-512.png', 'data/news.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE)
