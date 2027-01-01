@@ -12,13 +12,25 @@ input{width:100%;margin-top:8px}button{cursor:pointer}button.on{background:var(-
 .row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .ex{text-align:left}.ex img,.ex video{width:100%;border-radius:10px;margin-top:8px}a{color:var(--gold)}small,label{color:var(--dim)}
 svg{width:200px;max-width:100%}
+.ex img,.ex video{max-height:240px;object-fit:contain}[hidden]{display:none!important}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.nav button{min-height:46px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 12px;align-items:start}.ex iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:8px}
+.hero{background:linear-gradient(140deg,#10284a,#0b1321);border-color:#d4b67755}.track{height:8px;background:#222a3d;border-radius:8px;margin:10px 0;overflow:hidden}.track div{height:100%;width:0;background:var(--gold)}
+button{min-height:44px;touch-action:manipulation}input,button{font-size:16px}
+#days .row,#list .row:has(button:nth-child(7)){display:grid;grid-template-columns:repeat(7,1fr);gap:4px}#days button,#list .row button{padding:0;min-width:0}
+
+@media (max-width:600px){.box{padding:10px;margin-top:8px}#fig canvas{max-width:240px!important}#forms{display:grid;grid-template-columns:1fr 1fr}
+#exs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}#exs button{flex:none}#end,#add,#cal,#go,#today button{width:100%}.ex img,.ex video{max-height:200px}}
 </style></head><body><main>
 <p style="margin:0 0 8px"><a href="./index.html">← Về trang chính</a></p><h1>Phòng tập điệp viên</h1>
-<div class="box"><b id="streak" style="font-size:20px"></b><br><small id="record"></small><div id="week" style="color:var(--gold);letter-spacing:3px" aria-label="7 ngày gần nhất"></div></div>
-<div class="box"><div id="fig"></div><b id="name"></b><div class="row" id="forms"></div><div class="row"><button id="outfit">Đổi: tuxedo / cởi trần</button></div><small>Kéo ngang trên nhân vật để xoay</small><div class="row"><button id="done" class="on">Xong 1 buổi tập</button></div><small id="count"></small></div>
+<div class="box hero"><b id="streak" style="font-size:22px"></b><br><small id="record"></small><div id="week" style="color:var(--gold);letter-spacing:3px" aria-label="7 ngày gần nhất"></div></div>
+<div class="nav" id="nav"></div>
+<section id="p0"><div class="box"><h2 id="tname"></h2><div id="tinfo"></div><div class="track"><div id="tbar"></div></div><button id="end" class="on">Kết thúc buổi tập</button></div><div class="cols" id="today"></div></section>
+<section id="p1"><div class="cols"><div class="box ex"><h2>Thêm bài vào lịch</h2><input id="t" placeholder="Tên bài, ví dụ: Hít đất 3 x 12" maxlength="60"><input id="n" placeholder="Ghi chú form" maxlength="200"><input id="u" type="url" placeholder="Link video (YouTube)"><input id="f" type="file" accept="image/*,video/*"><small>Ảnh hoặc video ngắn trong máy</small><p>Tập vào thứ:</p><div id="days"></div><div class="row"><button id="add" class="on">Thêm bài</button></div><small id="msg"></small></div>
+<div class="box"><h2>Lịch điện thoại</h2><small>Lặp hằng tuần theo các thứ đã xếp bài, nhắc trước 30 phút.</small><input id="time" type="time" value="17:00" aria-label="Giờ tập"><div class="row"><button id="cal" class="on">Thêm vào lịch điện thoại</button></div><small id="calmsg"></small></div></div><div class="cols" id="list"></div></section>
+<section id="p2"><div class="cols">
+<div class="box"><div id="fig"></div><b id="name"></b><div class="row" id="forms"></div><div class="row"><button id="outfit">Đổi: tuxedo / cởi trần</button></div><small>Kéo ngang trên nhân vật để xoay</small><br><small id="count"></small></div>
 <div class="box"><h2>Buổi tập</h2><div class="row" id="exs"></div><p id="tip"></p><div id="hud" style="font-size:24px;font-weight:700">Sẵn sàng</div><div style="height:8px;background:#222a3d;border-radius:8px;margin:10px 0;overflow:hidden"><div id="bar" style="height:100%;width:0;background:var(--gold)"></div></div><button id="go" class="on">Bắt đầu tập</button><br><small>3 hiệp × 12 rep, nghỉ 20 giây</small></div>
-<div class="box ex"><h2>Thêm bài tập</h2><input id="t" placeholder="Tên bài, ví dụ: Hít đất" maxlength="60"><input id="n" placeholder="Ghi chú form: lưng thẳng, khuỷu 45 độ" maxlength="200"><input id="u" type="url" placeholder="Link video (YouTube)"><label><input id="f" type="file" accept="image/*,video/*">Ảnh hoặc video ngắn trong máy</label><div class="row"><button id="add" class="on">Thêm bài</button></div></div>
-<div id="list"></div>
+</div></section>
 </main><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=i=>document.getElementById(i),FORMS=[['Ốm',0],['Cân đối',10],['Săn chắc',30],['Cơ bắp',60]];
@@ -139,7 +151,7 @@ function step(now){
  if(run){
   let ms=now-run.start,msg;
   const set=Math.floor(ms/(REPS*REP+REST)),in_=ms-set*(REPS*REP+REST);
-  if(set>=SETS){run=null;sessions++;view=null;saveN();draw();menu();$('hud').textContent='Hoàn thành! +1 buổi tập';$('bar').style.width='100%'}
+  if(set>=SETS){run=null;finish();menu();$('hud').textContent='Hoàn thành! +1 buổi tập';$('bar').style.width='100%'}
   else{
    if(in_<REPS*REP){t=(1-Math.cos(in_/REP*2*Math.PI))/2;msg=`Hiệp ${set+1}/${SETS} · Rep ${Math.floor(in_/REP)+1}/${REPS}`}
    else if(set===SETS-1){run.start-=REST;msg='Xong!'}
@@ -161,38 +173,74 @@ function draw(){
  $('forms').replaceChildren(...FORMS.map((f,i)=>btn(`${f[0]} · ${f[1]}`,()=>{view=i;draw()},i===k)));
  $('count').textContent=`Đã tập ${sessions} buổi`+(next?` · còn ${next[1]-sessions} buổi lên ${next[0]}`:' · dạng cao nhất')}
 $('outfit').onclick=()=>{tank=!tank;draw()};
-$('done').onclick=()=>{sessions++;view=null;saveN();draw()};
-let items=[],db=null;
-const store=()=>db.transaction('ex','readwrite').objectStore('ex');
-function list(){
- $('list').replaceChildren(...items.map(x=>{
-  const d=document.createElement('div');d.className='box ex';
-  const h=document.createElement('h2');h.textContent=x.t;const p=document.createElement('div');p.textContent=x.n;d.append(h,p);
-  if(x.file){const video=x.file.type.startsWith('video'),m=document.createElement(video?'video':'img');x.src=x.src||URL.createObjectURL(x.file);m.src=x.src;if(video){m.controls=true;m.playsInline=true}else m.alt=x.t;d.append(m)}
-  if(/^https?:\/\//.test(x.u)){const a=document.createElement('a');a.href=x.u;a.target='_blank';a.rel='noopener';a.textContent='Mở video hướng dẫn';const w=document.createElement('p');w.append(a);d.append(w)}
-  const yt=x.u.match(/(?:youtu\.be\/|[?&]v=|shorts\/)([\w-]{11})/);
-  if(yt){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+yt[1];f.title=x.t;f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:10px';d.append(f)}
-  d.append(btn('Xoá bài',()=>{items=items.filter(i=>i!==x);try{db&&store().delete(x.id)}catch(e){}list()}));return d}))}
 $('go').onclick=()=>{run=run?null:{start:performance.now()};if(!run){$('hud').textContent='Đã dừng'}menu();if(run)$('fig').scrollIntoView({behavior:'smooth',block:'start'})};
 menu();
+const DN=['CN','T2','T3','T4','T5','T6','T7'],ORDER=[1,2,3,4,5,6,0];
+const dow=()=>new Date(vnDay(0)).getUTCDay();
+const doneToday=()=>(extra().gymDays||[]).includes(vnDay(0));
+const ticks=()=>{const t=extra().gymTick;return t&&t.day===vnDay(0)?t.ids:[]};
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+// Mỗi ngày chỉ tính một buổi
+function finish(){if(!doneToday()){sessions++;saveN()}view=null;draw();plan()}
+let items=[],db=null,pick=new Set();
+const store=()=>db.transaction('ex','readwrite').objectStore('ex');
+const put=x=>{try{const {src,...y}=x;db&&store().put(y)}catch(e){}};
+function media(x,d){
+ if(x.file){const v=x.file.type.startsWith('video'),m=el(v?'video':'img');x.src=x.src||URL.createObjectURL(x.file);m.src=x.src;if(v){m.controls=true;m.playsInline=true}else m.alt=x.t;d.append(m)}
+ const yt=(x.u||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/)([\w-]{11})/);
+ if(yt){const f=el('iframe');f.src='https://www.youtube-nocookie.com/embed/'+yt[1];f.title=x.t;f.allowFullscreen=true;d.append(f)}
+ else if(/^https?:\/\//.test(x.u)){const a=el('a','Mở video hướng dẫn');a.href=x.u;a.target='_blank';a.rel='noopener';d.append(a)}
+}
+const card=x=>{const d=el('div',null,'box ex');d.append(el('h2',x.t),el('div',x.n));media(x,d);return d};
+const chips=(has,fn)=>{const r=el('div',null,'row');r.append(...ORDER.map(i=>btn(DN[i],()=>fn(i),has(i))));return r};
+function today(){
+ const list=items.filter(x=>(x.days||[]).includes(dow())),done=ticks(),n=list.filter(x=>done.includes(x.id)).length,fin=doneToday();
+ $('tname').textContent=`Lịch tập của tôi · ${dow()?'Thứ '+(dow()+1):'Chủ nhật'}`;
+ $('tinfo').textContent=fin?'Đã xong buổi hôm nay. Giỏi lắm!':list.length?`Đã xong ${n}/${list.length} bài`:'Hôm nay chưa có bài. Vào mục Lịch tuần để cài.';
+ $('tbar').style.width=(fin?100:list.length?n/list.length*100:0)+'%';
+ $('today').replaceChildren(...list.map(x=>{const d=card(x),ok=fin||done.includes(x.id);
+  const b=btn(ok?'✓ Đã tập':'Tập xong bài này',()=>{const e=extra(),ids=ok?done.filter(i=>i!==x.id):[...done,x.id];e.gymTick={day:vnDay(0),ids};try{localStorage.setItem('vuhub-extra',JSON.stringify(e))}catch(_){}today()},ok);
+  b.disabled=fin;d.append(b);return d}));
+ $('end').hidden=!list.length||fin;$('end').disabled=n<list.length;
+}
+function plan(){
+ today();
+ $('days').replaceChildren(chips(i=>pick.has(i),i=>{pick.has(i)?pick.delete(i):pick.add(i);plan()}));
+ $('list').replaceChildren(...items.map(x=>{const d=card(x);
+  d.append(chips(i=>(x.days||[]).includes(i),i=>{const s=new Set(x.days||[]);s.has(i)?s.delete(i):s.add(i);x.days=[...s];put(x);plan()}),
+  btn('Xoá bài',()=>{if(!confirm('Xoá bài này?'))return;items=items.filter(i=>i!==x);try{db&&store().delete(x.id)}catch(e){}plan()}));return d}));
+}
 $('add').onclick=()=>{
  const t=$('t').value.trim();if(!t){$('t').focus();return}
- const x={id:Date.now(),t,n:$('n').value.trim(),u:$('u').value.trim(),file:$('f').files[0]||null};
- items.push(x);try{db&&store().put({...x})}catch(e){}
- ['t','n','u','f'].forEach(i=>$(i).value='');list()};
+ if(!pick.size){$('msg').textContent='Chọn ít nhất một thứ trong tuần.';return}
+ const x={id:Date.now(),t,n:$('n').value.trim(),u:$('u').value.trim(),file:$('f').files[0]||null,days:[...pick]};
+ items.push(x);put(x);['t','n','u','f'].forEach(i=>$(i).value='');pick=new Set();$('msg').textContent='Đã thêm bài.';plan()};
+$('end').onclick=()=>{finish();$('hud').textContent='Hoàn thành! +1 buổi tập'};
+// Lịch lặp hằng tuần cho điện thoại, nhắc trước 30 phút
+$('cal').onclick=()=>{
+ const days=ORDER.filter(i=>items.some(x=>(x.days||[]).includes(i))),time=$('time').value;
+ if(!days.length||!time){$('calmsg').textContent='Cần có bài đã xếp thứ và giờ tập.';return}
+ let b=0;while(!days.includes(new Date(vnDay(-b)).getUTCDay()))b++;
+ const start=vnDay(-b).replace(/-/g,'')+'T'+time.replace(':','')+'00';
+ const text=days.map(i=>DN[i]+': '+items.filter(x=>(x.days||[]).includes(i)).map(x=>x.t).join(', ')).join(' | ').replace(/([\\,;])/g,'\\$1');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//vu-hub//VI','BEGIN:VEVENT','UID:gym@vu-hub','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),'DTSTART:'+start,'DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+days.map(i=>['SU','MO','TU','WE','TH','FR','SA'][i]).join(','),'SUMMARY:Tập luyện','DESCRIPTION:'+text,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Sắp đến giờ tập','TRIGGER:-PT30M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=el('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='lich-tap.ics';a.click();$('calmsg').textContent='Đã tải lich-tap.ics, mở file để thêm vào lịch.'};
 try{const q=indexedDB.open('vuhub-gym',1);q.onupgradeneeded=()=>q.result.createObjectStore('ex',{keyPath:'id'});
- q.onsuccess=()=>{db=q.result;const r=store().getAll();r.onsuccess=()=>{items=r.result;list()}}}catch(e){}
-draw();
+ q.onsuccess=()=>{db=q.result;const r=store().getAll();r.onsuccess=()=>{items=r.result;plan()}}}catch(e){}
+const tabs=['Hôm nay','Lịch tuần','Điệp viên'];
+function tab(k){$('nav').replaceChildren(...tabs.map((n,i)=>btn(n,()=>tab(i),i===k)));tabs.forEach((_,i)=>$('p'+i).hidden=i!==k)}
+tab(0);plan();draw();
 // Gâu Gâu cơ bắp: cơ to theo dạng, cổ vũ khi tập
 (function(){
  const embed=!!window.frameElement,host=embed?parent.document:document;
- if(embed){const c=document.createElement('style');c.textContent='body{background:transparent}main{padding:0;max-width:640px}main>p,main>h1{display:none}';document.head.append(c)}
+ if(embed){const c=document.createElement('style');c.textContent='body{background:transparent}main{padding:0;max-width:none}main>p,main>h1{display:none}';document.head.append(c)}
  const css=host.createElement('style');
  css.textContent=`.gg{position:fixed;right:8px;bottom:calc(${embed?80:10}px + env(safe-area-inset-bottom,0px));width:96px;text-align:center;z-index:9;cursor:pointer}
 .gg svg{width:96px;filter:drop-shadow(0 0 1.5px #d4b677)}.gg b{position:absolute;right:8px;bottom:100%;width:max-content;max-width:190px;background:#d4b677;color:#10131c;padding:4px 10px;border-radius:12px 12px 2px 12px;font-size:13px}
 .gg b:empty{display:none}.gg small{background:#10151f;border:1px solid #d4b677;border-radius:8px;padding:1px 7px;color:#f0dfae;font-size:10px}
 .gg .l,.gg .r{transform-box:view-box;transition:transform .35s}.gg .l{transform-origin:34px 66px}.gg .r{transform-origin:86px 66px}
 .gg.flex .l{transform:rotate(12deg) translateY(-4px)}.gg.flex .r{transform:rotate(-12deg) translateY(-4px)}.gg.flex svg{animation:gg .5s ease}
+@media (max-width:600px){.gg{width:62px}.gg svg{width:62px}.gg b{font-size:12px;max-width:150px}}
 @keyframes gg{50%{transform:translateY(-10px) scale(1.06)}}`;
  host.head.append(css);
  const d=host.createElement('div');d.className='gg';d.innerHTML='<b></b><div></div><small>Gâu Gâu</small>';host.body.append(d);
