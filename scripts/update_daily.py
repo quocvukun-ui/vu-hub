@@ -10,6 +10,7 @@ import email.utils
 import html
 import json
 import re
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -93,8 +94,26 @@ def parse_pub_date(raw: str | None) -> tuple[str | None, float]:
         return None, 0.0
 
 
+# Chỉ giữ tin mà TIÊU ĐỀ đúng chủ đề
+JAPAN = r"\bnhật\b(?! (ký|vượng))|\btokutei\b|kỹ năng đặc định"
+MUST = {
+    "auto_tokutei": r"ô tô|\bxe\b|kỹ sư|tokutei|kỹ năng đặc định",
+    "visa_policy": r"lao động|thực tập sinh|kỹ năng đặc định|tokutei|nhập cư|tư cách lưu trú|kỹ sư|(visa|thị thực).*(làm việc|kỹ năng)",
+    "yen_economy": r"\byên\b|\byen\b|\bjpy\b",
+    "japan_general": r"việc làm|lao động|người việt|lương|làm thêm|tuyển dụng",
+}
+SKIP = r"du lịch|du khách|hàn quốc|trung quốc|đài loan|\busd\b"
+
+
+def is_relevant(category: str, title: str) -> bool:
+    t = unicodedata.normalize("NFC", title).lower()
+    if category == "yen_economy":  # tin "USD/yên" vẫn hữu ích
+        return bool(re.search(MUST[category], t))
+    return bool(re.search(JAPAN, t) and re.search(MUST[category], t) and not re.search(SKIP, t))
+
+
 def fetch_rss_items(feed: dict) -> list[dict]:
-    encoded_q = urllib.parse.quote(feed["query"])
+    encoded_q = urllib.parse.quote(feed["query"] + " when:7d")
     url = (
         f"https://news.google.com/rss/search"
         f"?q={encoded_q}&hl=vi&gl=VN&ceid=VN:vi"
@@ -108,7 +127,7 @@ def fetch_rss_items(feed: dict) -> list[dict]:
         pub_raw = node.findtext("pubDate")
         source_el = node.find("source")
         source = strip_html(source_el.text if source_el is not None else "")
-        if not title or not is_safe_url(link):
+        if not title or not is_safe_url(link) or not is_relevant(feed["category"], title):
             continue
         # Remove trailing " - Source" Google News appends when source matches
         if source and title.endswith(f" - {source}"):
