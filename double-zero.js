@@ -18,6 +18,7 @@
   const card = document.createElement('section'); card.className = 'dz-brief'; card.setAttribute('aria-label','Trung tâm chỉ huy');
   card.innerHTML = `<div class="dz-line"><span class="dz-kicker">VU HUB / PROJECT DOUBLE ZERO</span><span class="dz-small" id="dz-network"></span></div><h2 class="dz-title">Mission Control · Trung tâm chỉ huy</h2><div class="dz-small" id="dz-date"></div><div class="dz-actions"><button type="button" data-go-tab="japanese">01 / Nhật ngữ</button><button type="button" data-go-tab="workout">02 / Huấn luyện</button><button type="button" data-go-tab="japan">03 / Đi Nhật</button></div><div class="dz-line"><span class="dz-small">Operation Japan: <strong id="dz-countdown">—</strong></span><button class="dz-switch" type="button" id="dz-switch">Về giao diện gốc</button></div>`;
   home.insertBefore(card, hero);
+  const launch = document.createElement("a"); launch.className="dz-directorate"; launch.href="operations.html"; launch.textContent="00 / MỞ DIRECTORATE 3.0 — TÀI CHÍNH · ACADEMY · NHẬT KÝ"; card.append(launch);
   const label = document.createElement('div'); label.className='dz-watch-label dz-only'; label.textContent='CHRONOMETER / AGENT VŨ'; hero.prepend(label);
   const world=document.createElement('div');world.className='dz-world dz-only';
   const zones=[['VIỆT NAM','Asia/Ho_Chi_Minh'],['TOKYO','Asia/Tokyo'],['LONDON','Europe/London']];
