@@ -145,3 +145,77 @@
   body.append(el('div', 'small muted mt-8', 'Chọn một trò để bắt đầu.'));
   c.append(menu, body); game.prepend(c);
 })();
+
+// Dịch Việt ↔ Nhật (dịch vụ miễn phí MyMemory) kèm nút phát âm
+(function () {
+  const nav = document.querySelector('#tab-japanese .q-nav');
+  if (!nav) return;
+  const el = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls || ''; if (text != null) n.textContent = text; return n; };
+  const btn = (text, fn, cls = 'btn sm') => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
+  const row = (...k) => { const r = el('div', 'row mt-8'); r.style.flexWrap = 'wrap'; r.append(...k); return r; };
+  const NAME = { vi: 'Tiếng Việt', ja: 'Tiếng Nhật' };
+  let from = 'vi', to = 'ja', turn = 0;
+
+  const card = el('div', 'card mt-14'), input = el('textarea', 'input'), out = el('div', 'q-big'), note = el('div', 'small muted mt-8');
+  input.rows = 3; input.style.cssText = 'width:100%;font-size:16px;resize:vertical';
+  out.style.cssText = 'overflow-wrap:anywhere;white-space:pre-wrap'; note.setAttribute('aria-live', 'polite');
+
+  function say(text, lang) {
+    if (!text.trim()) return;
+    if (!window.speechSynthesis) { note.textContent = 'Trình duyệt này không hỗ trợ phát âm.'; return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'ja' ? 'ja-JP' : 'vi-VN'; u.rate = 0.85;
+    const voices = speechSynthesis.getVoices(), v = voices.find(x => x.lang.replace('_', '-').startsWith(lang));
+    if (v) u.voice = v;
+    else if (voices.length) note.textContent = `Máy chưa có giọng ${NAME[lang].toLowerCase()}. Hãy tải thêm trong cài đặt máy.`;
+    speechSynthesis.speak(u);
+  }
+  const clear = () => { turn++; out.textContent = ''; note.textContent = ''; };
+  const dir = btn('', () => {
+    const result = out.textContent;
+    [from, to] = [to, from];
+    if (result) input.value = result;
+    clear(); label();
+  }, 'btn');
+  const label = () => {
+    dir.textContent = `${NAME[from]} → ${NAME[to]}  ⇄`;
+    input.placeholder = from === 'vi' ? 'Gõ tiếng Việt có dấu…' : 'にほんご (gõ hoặc dán tiếng Nhật)…';
+  };
+
+  async function translate() {
+    const q = input.value.trim();
+    clear();
+    if (!q) return;
+    if (new TextEncoder().encode(q).length > 500) { note.textContent = 'Đoạn này dài quá. Hãy chia thành từng câu ngắn.'; return; }
+    const mine = turn;
+    note.textContent = 'Đang dịch…';
+    try {
+      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${from}|${to}`);
+      const data = await res.json();
+      if (Number(data.responseStatus) !== 200) throw new Error();
+      if (mine !== turn) return;
+      const t = document.createElement('textarea'); t.innerHTML = data.responseData.translatedText;
+      out.textContent = t.value;
+      note.textContent = 'Bản dịch máy, có thể sai. Câu quan trọng nên kiểm tra lại.';
+    } catch (e) {
+      if (mine === turn) note.textContent = 'Không dịch được. Kiểm tra mạng, hoặc đã hết lượt miễn phí hôm nay.';
+    }
+  }
+  input.oninput = clear;
+
+  card.append(
+    el('h2', 'card-title', 'Dịch Việt ↔ Nhật'),
+    row(dir), input,
+    row(btn('Dịch', translate, 'btn primary'), btn('🔊 Nghe câu gốc', () => say(input.value, from)), btn('Xóa', () => { input.value = ''; clear(); })),
+    out,
+    row(btn('🔊 Nghe bản dịch', () => say(out.textContent, to)), btn('Mở Google Dịch để so', () => window.open(`https://translate.google.com/?sl=${from}&tl=${to}&text=${encodeURIComponent(input.value.trim())}&op=translate`, '_blank', 'noopener'))),
+    note
+  );
+  label();
+  // Đặt ở phần chính của tab, ngay dưới "Hôm nay học gì"
+  const tab = document.getElementById('tab-japanese');
+  const plan = [...tab.children].find(c => c.querySelector('h2')?.textContent.startsWith('Hôm nay học gì'));
+  card.className = 'card mb-8';
+  if (plan) plan.after(card); else nav.before(card);
+})();
