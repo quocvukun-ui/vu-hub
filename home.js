@@ -67,3 +67,6 @@
   }
   home.append(contact);
 })();
+
+// Thanh menu dưới trên điện thoại: chia đều, chữ không dính nhau
+document.head.append(Object.assign(document.createElement('style'), { textContent: '@media(max-width:700px){.bottom-btn{flex:1 1 0!important;min-width:0!important;padding-left:1px!important;padding-right:1px!important;font-size:10px!important;line-height:1.2;white-space:normal!important;text-align:center}}' }));

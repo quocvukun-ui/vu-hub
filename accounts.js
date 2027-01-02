@@ -1,0 +1,1 @@
+window.VU_ACCOUNTS = [{"name":"phamnguyenquocvu","salt":"8fa80a87779aa5c25bfdc6c6557d10bd","hash":"8e2bca85e0c4a22a55476f676618daf01e8f15aad069877ec78d598a9d996604"},{"name":"test123456","salt":"fdc12dd77a05dbdb0997bdec27c2fa01","hash":"121c48fff52aac5ef4b8e706faf48299bbd53ccad3d662eb0e3d7106564b2d53"}];

@@ -21,6 +21,7 @@
 @keyframes mg-cool{30%,70%{transform:translateY(-9px)}}
 @keyframes mg-sleep{30%,80%{transform:rotate(14deg) translateY(6px)}}
 .mg small{display:block;width:max-content;margin:-2px auto 0;padding:1px 7px;border-radius:8px;background:#10151f;border:1px solid #d4b677;color:#f0dfae;font-size:10px;font-weight:700}
+@media(max-width:700px){.mg{width:42px}.mg>svg{width:42px;height:auto}.mg small{display:none}.mg b{right:32px;bottom:50px;font-size:12px;max-width:150px}}
 @keyframes mg-idle{50%{transform:translateY(-4px)}}
 @keyframes mg-win{25%{transform:translateY(-34px) rotate(-10deg)}55%{transform:translateY(0) rotate(8deg)}75%{transform:translateY(-14px)}}
 @keyframes mg-pop{from{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}`;
@@ -93,7 +94,7 @@
       for (const n of [r.target, ...r.addedNodes]) {
         const t = (n.textContent || '').trim();
         if (t.length > 150) continue;
-        if (/^(Đúng[!:]|Hoàn thành)/.test(t)) win = true;
+        if (/^(Đúng[!: ]|Hoàn thành|✓)/.test(t)) win = true;
         if (/^Sai[.!:]/.test(t)) miss = true;
         const race = t.match(/· (\d+) điểm ·/); // trò đua tốc độ
         if (race) { if (+race[1] > score) win = true; score = +race[1]; }
@@ -104,9 +105,8 @@
   }
   const watch = (node, W) => new W.MutationObserver(check).observe(node, { subtree: true, childList: true, characterData: true });
   watch(tab, window);
-  const frame = tab.querySelector('iframe[src^="nihongo.html"]');
-  if (frame) {
+  tab.querySelectorAll('iframe[src^="nihongo.html"]').forEach(frame => {
     const hook = () => { const d = frame.contentDocument; if (d && d.body && d.getElementById('main') && !d.body.dataset.mg) { d.body.dataset.mg = 1; watch(d.body, frame.contentWindow); } };
     frame.addEventListener('load', hook); hook();
-  }
+  });
 })();
