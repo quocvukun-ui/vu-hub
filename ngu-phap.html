@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ngữ pháp bài 1–3</title>
+<meta name="claude:search" content="Bản demo học ngữ pháp tiếng Nhật sơ cấp bài 1–3. Xem cách dùng, ví dụ rồi làm trắc nghiệm.">
+<style>
+:root{color-scheme:dark;--bg:#0a101d;--card:#131d2c;--ink:#eee6d2;--mute:#a7adba;--gold:#d4b677;--ok:#8fd19e;--no:#ff9a9a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:620px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+h1{font:700 26px/1.3 Georgia,serif;color:var(--gold);margin:0 0 12px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid #d4b67755;border-radius:10px;padding:10px 14px;cursor:pointer}
+button.on{background:var(--gold);color:#0a101d;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+section{background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0}
+h2{font-size:19px;margin:0 0 6px;color:var(--gold)}
+.hide small{display:none}
+.use{white-space:pre-line}summary{cursor:pointer;padding:8px 0;font-weight:700}
+.ex{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.ex div{flex:1}.ja{font-size:20px}.ex small{display:block;color:var(--mute)}
+.opt{display:grid;gap:8px;margin-top:10px}.opt button{text-align:left;background:var(--bg)}
+.opt .ok{border-color:var(--ok);color:var(--ok)}.opt .no{border-color:var(--no);color:var(--no)}
+</style></head><body>
+<h1>Ngữ pháp sơ cấp</h1>
+<div class="row" id="lessons"></div>
+<div class="row" id="modes"></div>
+<main id="main"></main>
+<script>
+// [mẫu, cách dùng, [[câu, cách đọc, nghĩa]]] và [câu hỏi, đáp án đúng, sai, sai, giải thích]
+const DATA=[
+{g:[
+["A は B です  (A là B)","Dùng để nói “ai là gì”, “cái gì là cái gì”.\nCách ráp: A + は + B + です\n• わたし (tôi) + は + がくせい (sinh viên) + です\nは là cái “nhãn” gắn sau thứ bạn đang nói tới, giống như “còn về tôi thì…”. Ở đây đọc là “wa”, không đọc “ha”.\nです đứng cuối câu, giúp câu lịch sự. Tiếng Nhật để “là” ở cuối chứ không ở giữa.\nLỗi hay gặp: nói わたし です がくせい theo trật tự tiếng Việt.",[['わたしは がくせいです。','watashi wa gakusei desu','Tôi là sinh viên.'],['ブイさんは ベトナムじんです。','Bui-san wa Betonamu-jin desu','Anh Vũ là người Việt Nam.']]],
+["Nói “không phải” và đặt câu hỏi","Muốn nói “không phải”: bỏ です, thay bằng じゃ ありません.\n• がくせい です → là sinh viên\n• がくせい じゃ ありません → không phải sinh viên\nMuốn hỏi: giữ nguyên câu, thêm か ở cuối. か giống chữ “à?”, “phải không?”.\n• がくせい です か → là sinh viên à?\nTrả lời: はい (hai) là vâng, いいえ (iie) là không.",[['わたしは せんせいじゃ ありません。','watashi wa sensei ja arimasen','Tôi không phải giáo viên.'],['あなたは エンジニアですか。','anata wa enjinia desu ka','Bạn là kỹ sư phải không?']]],
+["も (cũng) và の (của)","も nghĩa là “cũng”. Nó đứng vào đúng chỗ của は, không dùng cả hai.\n• わたしは がくせいです。ランさんも がくせいです。(Lan cũng là sinh viên.)\nの nối hai danh từ. Đọc NGƯỢC so với tiếng Việt: cái chính đứng sau.\n• じどうしゃ の エンジニア = kỹ sư (của ngành) ô tô\n• わたし の ほん = sách của tôi",[['たなかさんも かいしゃいんです。','Tanaka-san mo kaishain desu','Anh Tanaka cũng là nhân viên công ty.'],['じどうしゃの エンジニアです。','jidousha no enjinia desu','Tôi là kỹ sư ô tô.']]]],
+q:[
+['わたし（　）がくせいです。','は','を','の','は đánh dấu chủ đề của câu.'],
+['“Tôi không phải bác sĩ.”','わたしは いしゃじゃ ありません。','わたしは いしゃです。','わたしは いしゃですか。','Phủ định dùng じゃ ありません.'],
+['ランさんは がくせいです。ミンさん（　）がくせいです。','も','の','か','Cùng là sinh viên nên dùng も.'],
+['わたしは だいがく（　）がくせいです。','の','も','は','の nối “trường đại học” với “sinh viên”.'],
+['Tự giới thiệu, câu nào sai?','わたしは ブイさんです。','わたしは ブイです。','はじめまして。','Không gắn さん vào tên của chính mình.']]},
+{g:[
+["これ・それ・あれ  (cái này, đó, kia)","Chỉ vào đồ vật. Chọn chữ theo vị trí của vật:\n• これ: gần TÔI (cái này)\n• それ: gần BẠN (cái đó)\n• あれ: xa cả hai (cái kia)\nMuốn hỏi “là cái gì” thì dùng なん: これは なんですか。\nMẹo: người hỏi dùng それ thì người cầm vật trả lời bằng これ.",[['これは じしょです。','kore wa jisho desu','Đây là từ điển.'],['あれは なんですか。','are wa nan desu ka','Kia là cái gì?']]],
+["この・その・あの + đồ vật","Nghĩa giống ba chữ trên, nhưng BẮT BUỘC có tên đồ vật đi ngay sau.\n• これは くるまです。(Cái này là xe.)\n• この くるまは… (Chiếc xe này…)\nKhông nói これ くるま, cũng không để この đứng một mình.",[['この くるまは わたしのです。','kono kuruma wa watashi no desu','Chiếc xe này là của tôi.'],['その かぎは だれのですか。','sono kagi wa dare no desu ka','Cái chìa khóa đó là của ai?']]],
+["Hỏi chọn: A hay B?","Đặt hai câu hỏi liền nhau, câu nào cũng có ですか.\n• これは「シ」ですか、「ツ」ですか。\nTrả lời thẳng đáp án: 「シ」です。\nKhông trả lời “vâng” hay “không”, giống như tiếng Việt không ai đáp “vâng” cho câu “trà hay cà phê?”.",[['これは「シ」ですか、「ツ」ですか。','kore wa shi desu ka, tsu desu ka','Đây là chữ shi hay tsu?']]]],
+q:[
+['Vật ở gần người nghe:','それ','これ','あれ','それ dùng cho vật gần người nghe.'],
+['（　）ほんは わたしのです。','この','これ','ここ','Trước danh từ ほん phải dùng この.'],
+['（　）は とけいです。','あれ','あの','あそこの','Đứng một mình làm chủ đề thì dùng あれ.'],
+['その かばんは だれ（　）ですか。','の','は','も','だれの nghĩa là “của ai”.'],
+['これは ざっしですか、しんぶんですか。','しんぶんです。','はい、そうです。','いいえ、しんぶんです。','Câu hỏi lựa chọn không trả lời はい／いいえ.']]},
+{g:[
+["ここ・そこ・あそこ  (chỗ này, đó, kia)","Giống これ・それ・あれ nhưng chỉ NƠI CHỐN.\n• ここ: chỗ tôi\n• そこ: chỗ bạn\n• あそこ: đằng kia\n• どこ: ở đâu?\nVới khách hoặc cấp trên thì dùng こちら, そちら, あちら cho lịch sự.",[['ここは しょくどうです。','koko wa shokudou desu','Đây là nhà ăn.']]],
+["A は (chỗ) です  (A ở đâu)","Nói người hoặc vật đang ở đâu.\nCách ráp: thứ cần tìm + は + chỗ + です\n• トイレ + は + あそこ + です (Nhà vệ sinh ở đằng kia.)\nMuốn hỏi thì thay chỗ bằng どこ, thêm か:\n• トイレは どこですか。",[['トイレは あそこです。','toire wa asoko desu','Nhà vệ sinh ở đằng kia.'],['たなかさんは どこですか。','Tanaka-san wa doko desu ka','Anh Tanaka ở đâu?']]],
+["いくら (giá) và “đồ của nước nào”","Hỏi giá: thứ đó + は いくらですか。\nいくら là “bao nhiêu tiền”. えん là đồng yên: せんえん = 1000 yên.\nĐồ nước nào: tên nước + の + đồ vật\n• にほん の くるま = xe Nhật\nNhớ: cái chính (xe) đứng sau の.",[['これは にほんの くるまです。','kore wa Nihon no kuruma desu','Đây là xe Nhật.'],['この とけいは いくらですか。','kono tokei wa ikura desu ka','Cái đồng hồ này bao nhiêu tiền?']]]],
+q:[
+['Hỏi “ở đâu”:','どこ','だれ','いくら','どこ hỏi nơi chốn.'],
+['かいぎしつは（　）ですか。…あそこです。','どこ','なん','だれ','Câu trả lời chỉ vị trí nên hỏi どこ.'],
+['この かさは（　）ですか。…せんえんです。','いくら','どこ','だれの','Trả lời bằng giá tiền nên hỏi いくら.'],
+['Cách nói lịch sự của ここ:','こちら','これ','この','こちら là dạng lịch sự.'],
+['“Xe của Nhật”','にほんの くるま','くるまの にほん','にほんは くるま','Từ chính (xe) đứng sau の.']]}
+];
+const $=s=>document.getElementById(s),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const btn=(x,f,c)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
+const say=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.8;speechSynthesis.speak(u)};
+// Ghép câu: [nghĩa, các mảnh đúng thứ tự]
+const ORD=[
+[['Tôi là sinh viên.','わたし|は|がくせい|です'],['Tôi không phải giáo viên.','わたし|は|せんせい|じゃ ありません'],['Anh Tanaka cũng là nhân viên công ty.','たなかさん|も|かいしゃいん|です'],['Tôi là kỹ sư ô tô.','じどうしゃ|の|エンジニア|です']],
+[['Đây là từ điển.','これ|は|じしょ|です'],['Chiếc xe này là của tôi.','この|くるま|は|わたし|の|です'],['Cái chìa khóa đó là của ai?','その|かぎ|は|だれ|の|です|か']],
+[['Đây là nhà ăn.','ここ|は|しょくどう|です'],['Nhà vệ sinh ở đằng kia.','トイレ|は|あそこ|です'],['Cái đồng hồ này bao nhiêu tiền?','この|とけい|は|いくら|です|か']]];
+let lesson=0,mode=0,hide=false,mem={best:{},miss:[]};
+try{mem={...mem,...JSON.parse(localStorage.getItem('vuhub-ngu-phap'))}}catch(e){}
+const keep=()=>{try{localStorage.setItem('vuhub-ngu-phap',JSON.stringify(mem))}catch(e){}};
+const mix=a=>[...a].sort(()=>Math.random()-.5),main=$('main');
+const finish=(s,title,again)=>s.replaceChildren(el('h2','',title),btn('Làm lại',again,'on'));
+function draw(){
+ $('lessons').replaceChildren(...DATA.map((_,i)=>btn(`Bài ${i+1}${mem.best[i]!=null?` (${mem.best[i]}/5)`:''}`,()=>{lesson=i;draw()},i===lesson?'on':'')));
+ $('modes').replaceChildren(...['Ngữ pháp','Trắc nghiệm','Ghép câu',`Ôn câu sai (${mem.miss.length})`].map((x,i)=>btn(x,()=>{mode=i;draw()},i===mode?'on':'')));
+ [grammar,()=>quiz(DATA[lesson].q,false),order,()=>quiz(DATA.flatMap(d=>d.q).filter(q=>mem.miss.includes(q[0])),true)][mode]();
+}
+function grammar(){
+ main.className=hide?'hide':'';
+ const help=el('details');help.append(el('summary','','Chưa hiểu gì? Đọc cái này trước (1 phút)'),el('div','use',`Câu tiếng Nhật để phần “là / làm gì” ở CUỐI.
+Trợ từ là chữ nhỏ đứng sau một từ để cho biết từ đó đóng vai gì, ví dụ は, の, も, か.
+です là đuôi câu lịch sự.
+Cách học mỗi mẫu: đọc giải thích → bấm 🔊 nghe ví dụ → đọc to theo 3 lần → tự thay một từ để tạo câu mới.`));
+ main.replaceChildren(help,btn(hide?'Hiện cách đọc và nghĩa':'Ẩn cách đọc và nghĩa để tự kiểm tra',()=>{hide=!hide;grammar()}),...DATA[lesson].g.map(([name,use,ex])=>{const s=el('section');s.append(el('h2','',name),el('div','use',use));
+  ex.forEach(([j,r,v])=>{const row=el('div','ex'),d=el('div');d.append(el('span','ja',j),el('small','',r),el('small','',v));const b=btn('🔊',()=>say(j));b.setAttribute('aria-label','Nghe câu');row.append(d,b);s.append(row)});return s}));
+}
+function quiz(source,review){
+ main.className='';const list=mix(source),s=el('section');main.replaceChildren(s);let i=0,score=0;
+ if(!list.length){s.append(el('div','','Chưa có câu sai nào. Hãy làm trắc nghiệm trước.'));return}
+ (function next(){
+  if(i===list.length){if(!review){mem.best[lesson]=Math.max(score,mem.best[lesson]||0);keep()}finish(s,`Đúng ${score}/${list.length}`,draw);return}
+  const item=list[i],[q,a,b,c,why]=item,opt=el('div','opt'),note=el('p');
+  mix([a,b,c]).forEach(o=>opt.append(btn(o,e=>{if(note.textContent)return;const ok=o===a;score+=ok;
+   mem.miss=mem.miss.filter(x=>x!==q);if(!ok)mem.miss.push(q);keep();
+   [...opt.children].forEach(x=>{if(x.textContent===a)x.className='ok'});if(!ok)e.currentTarget.className='no';
+   note.textContent=(ok?'Đúng. ':'Sai. ')+why;s.append(btn('Câu tiếp',()=>{i++;next()},'on'))})));
+  s.replaceChildren(el('small','',`Câu ${i+1}/${list.length}`),el('div','ja',q),opt,note);
+ })();
+}
+function order(){
+ main.className='';const list=mix(ORD[lesson]),s=el('section');main.replaceChildren(s);let i=0;
+ (function next(){
+  if(i===list.length){finish(s,'Xong phần ghép câu',draw);return}
+  const [vi,parts]=list[i],good=parts.split('|'),got=[],out=el('div','ja','…'),row=el('div','row'),note=el('p');
+  mix(good).forEach(w=>{const b=btn(w,()=>{got.push(w);b.disabled=true;b.style.opacity=.3;out.textContent=got.join('');
+   if(got.length<good.length)return;const ok=got.join('')===good.join('');note.textContent=ok?'Đúng.':'Sai. Đáp án: '+good.join('');say(good.join(''));
+   s.append(btn('Câu tiếp',()=>{i++;next()},'on'))});row.append(b)});
+  s.replaceChildren(el('div','',vi),out,row,note,btn('Xếp lại',next));
+ })();
+}
+draw();
+</script></body></html>
