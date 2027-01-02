@@ -64,7 +64,7 @@ ${hand('vhH', 42, 4, '#14252f')}${hand('vhM', 62, 3, '#14252f')}${hand('vhS', 70
   if (japan) {
     const box = document.createElement('div');
     box.className = 'card';
-    box.innerHTML = '<div class="card-header"><h2 class="card-title">Đổi Yên & báo chí</h2></div><input type="number" inputmode="numeric" placeholder="Nhập số Yên (¥)" style="width:100%;padding:10px;font-size:16px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)"><p class="vh-muted">Nhập số tiền để đổi sang đồng.</p><div class="vh-links">' +
+    box.innerHTML = '<div class="card-header"><h2 class="card-title">Đổi Yên & báo chí</h2></div><input type="text" inputmode="numeric" autocomplete="off" placeholder="Nhập số Yên (¥)" style="width:100%;padding:10px;font-size:16px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)"><p class="vh-muted">Nhập số tiền để đổi sang đồng.</p><div class="vh-links">' +
       [['VnExpress: Nhật Bản','https://news.google.com/search?q=Nh%E1%BA%ADt%20B%E1%BA%A3n%20VnExpress&hl=vi&gl=VN&ceid=VN:vi'],['NHK tiếng Việt','https://www3.nhk.or.jp/nhkworld/vi/news/'],['Tuổi Trẻ','https://tuoitre.vn/'],['Cục QL lao động ngoài nước','https://dolab.gov.vn/']].map(l => `<a class="btn sm" target="_blank" rel="noopener noreferrer" href="${l[1]}">${l[0]} ↗</a>`).join('') + '</div>';
     japan.prepend(box);
     const input = box.querySelector('input'), out = box.querySelector('p');
@@ -75,16 +75,19 @@ ${hand('vhH', 42, 4, '#14252f')}${hand('vhM', 62, 3, '#14252f')}${hand('vhS', 70
       swap.textContent = toYen ? '⇄ Đang đổi: Việt → Yên' : '⇄ Đang đổi: Yên → Việt';
       input.placeholder = toYen ? 'Nhập số tiền Việt (₫)' : 'Nhập số Yên (¥)';
     };
-    swap.onclick = () => { toYen = !toYen; label(); input.value = ''; out.textContent = 'Nhập số tiền để đổi.'; };
+    swap.onclick = () => { requestId++; toYen = !toYen; label(); input.value = ''; out.textContent = 'Nhập số tiền để đổi.'; };
     label(); input.before(swap); out.textContent = 'Nhập số tiền để đổi.';
+    function formatMoneyInput(el){const raw=el.value;const pos=el.selectionStart??raw.length;const all=raw.replace(/[^0-9]/g,'');const stripped=all.replace(/^0+(?=\d)/,'');const removed=all.length-stripped.length;const digits=stripped.slice(0,13);const left=Math.max(0,Math.min(digits.length,raw.slice(0,pos).replace(/[^0-9]/g,'').length-removed));const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,',');if(raw!==formatted)el.value=formatted;let at=0,count=0;while(at<formatted.length&&count<left){if(/\d/.test(formatted[at]))count++;at++}if(pos===raw.length)at=formatted.length;el.setSelectionRange(at,at);return digits;}
+    let requestId=0;
     input.addEventListener('input', async () => {
-      const amount = Number(input.value);
+      const current=++requestId; const amount = Number(formatMoneyInput(input));
       try {
         const d = await (await fetch('./data/news.json', { cache: 'no-store' })).json();
+        if(current!==requestId)return;
         const rate = d.jpy_vnd_rate || d.jpy_vnd;
         const result = toYen ? `${Math.round(amount / rate).toLocaleString('vi-VN')} ¥` : `${Math.round(amount * rate).toLocaleString('vi-VN')} ₫`;
         out.textContent = rate && amount > 0 ? `≈ ${result} (1 ¥ = ${rate} ₫, tham khảo)` : 'Nhập số tiền để đổi.';
-      } catch (err) { out.textContent = 'Chưa tải được tỷ giá, hãy thử lại khi có mạng.'; }
+      } catch (err) { if(current!==requestId)return; out.textContent = 'Chưa tải được tỷ giá, hãy thử lại khi có mạng.'; }
     });
   }
 
