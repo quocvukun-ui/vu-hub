@@ -52,7 +52,7 @@ html.vu-guest .tab-panel:not(#tab-overview):not(#tab-japanese):before{content:"M
 .au input{transition:.25s}.au input:focus{outline:0;border-color:#f0dfae;box-shadow:0 0 14px #d4b67799;transform:scale(1.03)}
 .au button[type=submit]{position:relative;overflow:hidden}.au button[type=submit]:after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#fff8;transform:skewX(-20deg);animation:au-shine 2.6s infinite}@keyframes au-shine{40%,100%{left:120%}}
 .au.bad form{animation:au-no .4s}@keyframes au-no{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
-.au a{display:block;text-align:center;margin-top:12px;padding:10px;border-radius:9px;background:#1877f2;color:#fff;text-decoration:none;font-size:14px}
+.au a{display:block;text-align:center;margin-top:12px;color:#d4b677;font-size:12px}.au a[href]{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.au,.au *{animation:none!important}}
 .au p{min-height:1.3em;margin:8px 0 0;font-size:13px;color:#ff8a8a;text-align:center}`;
 document.head.append(css);
@@ -67,7 +67,7 @@ async function check(name, pass) {
 }
 document.addEventListener('DOMContentLoaded', () => {
   const d = document.createElement('dialog'); d.className = 'au';
-  const FB = ''; // dán link Facebook vào đây
+  const FB = 'https://fb.com/phamnguyenquocvu';
   const DOG = '<svg viewBox="-4 6 88 128" aria-hidden="true"><path class="tail" d="M52 92q18 2 18-16" fill="none" stroke="#c98a45" stroke-width="7" stroke-linecap="round"/><path d="M28 95h11l-1 30h-9zM41 95h11l-1 30h-9z" fill="#3a4152"/><ellipse cx="32" cy="127" rx="9" ry="5" fill="#15171d"/><ellipse cx="48" cy="127" rx="9" ry="5" fill="#15171d"/><g class="arm-l"><path d="M24 63L13 84" stroke="#e8edf5" stroke-width="9" stroke-linecap="round"/><circle cx="12" cy="88" r="5.5" fill="#c98a45"/></g><g class="wave"><path d="M56 63l11 21" stroke="#e8edf5" stroke-width="9" stroke-linecap="round"/><circle cx="68" cy="88" r="5.5" fill="#c98a45"/></g><path d="M25 59q15-6 30 0l-2 38H27z" fill="#e8edf5"/><path d="M33 59l7 7 7-7z" fill="#fff" stroke="#9aa4b5"/><path d="M37 65h6l3 18-6 7-6-7z" fill="#d9485f"/><path d="M27 91h26v6H27z" fill="#15171d"/><path d="M46 70h7v8h-7z" fill="#d4b677"/><circle cx="40" cy="38" r="26" fill="#d99a52"/><ellipse cx="13" cy="36" rx="9" ry="18" transform="rotate(24 13 36)" fill="#7a4a25"/><ellipse cx="67" cy="36" rx="9" ry="18" transform="rotate(-24 67 36)" fill="#7a4a25"/><path d="M35 13q5-9 10 0-5-3-10 0z" fill="#7a4a25"/><ellipse cx="40" cy="51" rx="14" ry="11" fill="#fbe8c8"/><ellipse cx="40" cy="45" rx="4.500" ry="3" fill="#222"/><path d="M36 55q4 9 8 0z" fill="#ff7b8e"/><path d="M33 52q3.500 5 7-1 3.500 6 7 1" fill="none" stroke="#222" stroke-width="1.600" stroke-linecap="round"/><ellipse cx="22" cy="46" rx="5" ry="3" fill="#ff8fa0" opacity=".7"/><ellipse cx="58" cy="46" rx="5" ry="3" fill="#ff8fa0" opacity=".7"/><g class="blink"><circle cx="30" cy="34" r="4.500" fill="#1b1410"/><circle cx="50" cy="34" r="4.500" fill="#1b1410"/><circle cx="31.500" cy="32.500" r="1.600" fill="#fff"/><circle cx="51.500" cy="32.500" r="1.600" fill="#fff"/></g><g fill="none" stroke="#15171d" stroke-width="1.600"><circle cx="30" cy="34" r="8.500"/><circle cx="50" cy="34" r="8.500"/><path d="M38.500 33q1.500-2 3 0"/></g><g class="hide"><circle cx="29" cy="35" r="10" fill="#c98a45" stroke="#7a4a25"/><circle cx="51" cy="35" r="10" fill="#c98a45" stroke="#7a4a25"/></g></svg>';
   const SAY = ['Gâu! Khu vực này chỉ dành cho người có tài khoản.', 'Muốn dùng tài khoản? Liên hệ sếp Quốc Vũ nhé!', 'Chưa có tài khoản thì cứ học tiếng Nhật trước đi, gâu.', 'Đừng đoán mật khẩu, em đang nhìn đó nha.', 'Sếp Quốc Vũ gật đầu thì em mới mở cửa.'];
   d.innerHTML = '<div class="au-dog">' + DOG + '<span aria-live="polite"></span></div><form><h2>Xác minh</h2><input name="u" placeholder="Tên tài khoản" autocomplete="username" required><input name="p" type="password" placeholder="Mật khẩu" autocomplete="current-password" required><p aria-live="polite"></p><button type="submit">Đăng nhập</button><button type="button">Đóng</button></form>';
@@ -75,8 +75,9 @@ document.addEventListener('DOMContentLoaded', () => {
   btn.textContent = guest ? 'Đăng nhập' : 'Đăng xuất ' + user;
   document.body.append(btn, d);
   const bubble = d.querySelector('.au-dog span');
-  const link = Object.assign(document.createElement('a'), { href: FB || '#', target: '_blank', rel: 'noopener', textContent: 'Liên hệ sếp Quốc Vũ qua Facebook' });
-  if (FB) d.querySelector('form').append(link);
+  const link = Object.assign(document.createElement('a'), { target: '_blank', rel: 'noopener', textContent: 'Chưa có tài khoản? Liên hệ sếp Vũ' });
+  if (FB) link.href = FB;
+  d.querySelector('form').append(link);
   const pw = d.querySelector('[type=password]');
   pw.addEventListener('focus', () => d.classList.add('shy'));
   pw.addEventListener('blur', () => d.classList.remove('shy'));
