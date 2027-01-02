@@ -70,3 +70,15 @@
 
 // Thanh menu dưới trên điện thoại: chia đều, chữ không dính nhau
 document.head.append(Object.assign(document.createElement('style'), { textContent: '@media(max-width:700px){.bottom-btn{flex:1 1 0!important;min-width:0!important;padding-left:1px!important;padding-right:1px!important;font-size:10px!important;line-height:1.2;white-space:normal!important;text-align:center}}' }));
+
+// Chuyển các khối theo dõi cá nhân từ Tổng quan sang mục Cá nhân (chỉ di chuyển, dữ liệu giữ nguyên)
+(function () {
+  const home = document.getElementById('tab-overview'), me = document.getElementById('tab-personal');
+  if (!home || !me || !me.firstElementChild) return;
+  const byTitle = t => [...home.querySelectorAll(':scope > .card')].find(c => c.textContent.trim().startsWith(t));
+  const box = document.createElement('div');
+  box.className = 'me-daily';
+  [home.querySelector(':scope > .td'), document.getElementById('overviewKpis'), byTitle('Nhịp duy trì'), byTitle('Nước uống')]
+    .forEach(n => { if (n) { n.classList.add('mt-14'); box.append(n); } });
+  me.firstElementChild.after(box);
+})();
