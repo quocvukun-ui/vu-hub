@@ -75,12 +75,6 @@
   const oldGrid = tab.querySelector('#lessonGrid');
   if (oldGrid) oldGrid.style.display = 'none';
 
-  // Ngữ pháp bài 1–50: giải thích, ví dụ, trắc nghiệm, ghép câu
-  const gp = el('div', 'card mt-14'), gf = el('iframe');
-  gf.src = 'ngu-phap.html?v=2'; gf.title = 'Ngữ pháp bài 1–50';
-  gf.style.cssText = 'width:100%;height:80vh;border:0;border-radius:12px';
-  gp.append(gf); panes[3].prepend(gp);
-
   const card = (pane, title) => { const c = el('div', 'card mt-14'), body = el('div'); c.append(el('h2', 'card-title', title), body); pane.append(c); return body; };
     function header() {
     const q = read(), lv = Math.floor(q.xp / 100) + 1, t = q.days[day(0)] || {};
@@ -101,7 +95,7 @@
   const right = list => { if (list.some(r => [r.target, ...r.addedNodes].some(n => /^Đúng[!:]/.test((n.textContent || '').trim())))) count('right'); };
   new MutationObserver(right).observe(tab, { childList: true, subtree: true, characterData: true });
   const frame = tab.querySelector('iframe');
-  if (frame) frame.addEventListener('load', () => { const d = frame.contentDocument; if (d && d.body) new frame.contentWindow.MutationObserver(right).observe(d.body, { childList: true, subtree: true, characterData: true }); });
+  if (frame) frame.addEventListener('load', () => { const d = frame.contentDocument; if (d) d.addEventListener('load', ev => { const c = ev.target.contentDocument; if (c) new frame.contentWindow.MutationObserver(right).observe(c.body, { childList: true, subtree: true, characterData: true }); }, true); if (d && d.body) new frame.contentWindow.MutationObserver(right).observe(d.body, { childList: true, subtree: true, characterData: true }); });
   document.addEventListener('click', e => {
     const k = e.target.closest && e.target.closest('[data-lesson]')?.dataset.lesson;
     if (!k) return;
@@ -171,3 +165,18 @@
   window.addEventListener('vuhub-extra', header);
   header(); show(0);
 })();
+
+// Dọn tab Tiếng Nhật: mục học lên đầu, phần theo dõi gom vào một ô thu gọn
+addEventListener('load', () => {
+  const tab = document.getElementById('tab-japanese'), nav = tab && tab.querySelector('.q-nav');
+  if (!nav) return;
+  const panes = [];
+  for (let n = nav.nextElementSibling, i = 0; n && i < 5; n = n.nextElementSibling, i++) panes.push(n);
+  const more = document.createElement('details'), s = document.createElement('summary');
+  s.textContent = 'Kế hoạch, nhiệm vụ và công cụ khác';
+  s.style.cssText = 'padding:14px;cursor:pointer;font-weight:700';
+  more.append(s, ...[...tab.children].filter(c => c !== nav && !panes.includes(c) && c.matches('.card,.q-hero')));
+  tab.prepend(nav, ...panes);
+  panes[panes.length - 1].after(more);
+  nav.children[3].click();
+});

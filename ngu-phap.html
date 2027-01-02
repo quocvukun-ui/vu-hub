@@ -84,8 +84,8 @@ const mix=a=>[...a].sort(()=>Math.random()-.5),main=$('main');
 const finish=(s,title,again)=>s.replaceChildren(el('h2','',title),btn('Làm lại',again,'on'));
 function draw(){
  $('lessons').replaceChildren(...DATA.map((_,i)=>btn(`Bài ${i+1}${mem.best[i]!=null?` (${mem.best[i]}/5)`:''}`,()=>{lesson=i;draw()},i===lesson?'on':'')));
- $('modes').replaceChildren(...['Ngữ pháp','Trắc nghiệm','Ghép câu',`Ôn câu sai (${mem.miss.length})`].map((x,i)=>btn(x,()=>{mode=i;draw()},i===mode?'on':'')));
- [grammar,()=>DATA[lesson].q.length?quiz(DATA[lesson].q,false):main.replaceChildren(el('section','','Bài này chưa có trắc nghiệm. Hãy luyện ở mục Ghép câu.')),order,()=>quiz(DATA.flatMap(d=>d.q).filter(q=>mem.miss.includes(q[0])),true)][mode]();
+ $('modes').replaceChildren(...['Ngữ pháp','Trắc nghiệm','Ghép câu',`Ôn câu sai (${mem.miss.length})`,'Nghe hiểu','Điền từ'].map((x,i)=>btn(x,()=>{mode=i;draw()},i===mode?'on':'')));
+ [grammar,()=>DATA[lesson].q.length?quiz(DATA[lesson].q,false):quiz(meaning(false),true),order,()=>quiz(DATA.flatMap(d=>d.q).filter(q=>mem.miss.includes(q[0])),true),()=>quiz(meaning(true),true),()=>quiz(fill(),true)][mode]();
 }
 function grammar(){
  main.className=hide?'hide':'';
@@ -107,6 +107,7 @@ function quiz(source,review){
    [...opt.children].forEach(x=>{if(x.dataset.v===a)x.className='ok'});if(!ok)e.currentTarget.className='no';
    note.textContent=(ok?'Đúng. ':'Sai. ')+why;s.append(btn('Câu tiếp',()=>{i++;next()},'on'))});ob.dataset.v=o;ob.append(ann('span','',o));opt.append(ob)});
   s.replaceChildren(el('small','',`Câu ${i+1}/${list.length}`),ann('div','ja',q),opt,note);
+   if(item[5]){say(item[5]);opt.before(btn('🔊 Nghe lại',()=>say(item[5])))}
  })();
 }
 function order(){
@@ -120,5 +121,15 @@ function order(){
   s.replaceChildren(el('div','',vi),out,row,note,btn('Xếp lại',next));
  })();
 }
+// Câu hỏi sinh từ câu ví dụ, để bài nào cũng có trò chơi
+const pool=DATA.flatMap(d=>d.g.flatMap(g=>g[2]));
+const pick=(all,a)=>mix([...new Set(all)].filter(x=>x!==a)).slice(0,2);
+const near=()=>mix(DATA.slice(Math.max(0,lesson-2),lesson+1).flatMap(d=>d.g.flatMap(g=>g[2]))).slice(0,5);
+const meaning=listen=>near().map(([j,r,v])=>[listen?'Nghe rồi chọn nghĩa':j,v,...pick(pool.map(x=>x[2]),v),j+' = '+v,listen?j:null]);
+const words=ORD.flatMap(l=>l.flatMap(([,p])=>p.split('|'))).filter(w=>w.length>1&&w!=='です');
+const fill=()=>ORD.slice(Math.max(0,lesson-2),lesson+1).flat().slice(-5).map(([v,p])=>{const a=p.split('|'),c=a.filter(w=>w.length>1&&w!=='です'),hit=c.length?c[c.length-1]:a[0];return[a.map(w=>w===hit?'（　）':w).join(' ')+' — '+v,hit,...pick(words,hit),a.join(' ')]});
+const bai=+new URLSearchParams(location.search).get('bai');
+if(bai>=1&&bai<=DATA.length){lesson=bai-1;document.querySelector('h1').hidden=true;$('lessons').hidden=true;document.body.style.cssText='max-width:none;padding:0;background:transparent';
+ if(window.frameElement)new ResizeObserver(()=>{frameElement.style.height=document.body.offsetHeight+30+'px'}).observe(document.body)}
 draw();
 </script></body></html>
