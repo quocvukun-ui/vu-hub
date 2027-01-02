@@ -11,12 +11,12 @@ css.textContent = `@import url('https://fonts.googleapis.com/css2?family=Playfai
 @media(max-width:600px){.vh-hero.card{padding-left:4px;padding-right:4px}.vh-hero .vh-watch svg{filter:none;width:100%}.vh-hero .vh-time{font-size:38px}}
 .vh-watch{perspective:900px;margin-top:10px}
 .vh-hero .vh-watch svg{width:min(460px,100%);margin:0;filter:drop-shadow(0 24px 20px #000b);transition:transform .15s}`;
+css.textContent += '.vh-hero .vh-watch{width:min(320px,100%);margin-left:auto;margin-right:auto}@media(max-width:600px){.vh-hero .vh-watch{width:72%}}';
 document.head.append(css);
 const phone = matchMedia('(max-width: 600px)').matches;
 const box = document.createElement('div');
 box.className = 'vh-watch';
-hero.querySelector('.vh-name').hidden = true; // không hiện họ tên ở trang ai cũng xem được
-hero.querySelector('.vh-name').after(box);
+hero.prepend(box);
 const N='http://www.w3.org/2000/svg';
 const w=document.createElementNS(N,'svg');
 w.setAttribute('viewBox','0 0 480 500');w.setAttribute('role','img');w.setAttribute('aria-label','Đồng hồ kim giờ Việt Nam, có thứ, ngày, tháng');

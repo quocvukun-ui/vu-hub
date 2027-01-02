@@ -36,12 +36,12 @@ body{font-family:'Montserrat',system-ui,sans-serif;background:#080808}
   const hand = (id, len, w, fill) => `<polygon id="${id}" points="${100 - w},100 100,${100 - len} ${100 + w},100 100,112" fill="${fill}"/>`;
   const hero = document.createElement('div');
   hero.className = 'card vh-hero';
-  hero.innerHTML = `<div class="vh-name">PHẠM NGUYỄN<br>QUỐC VŨ</div>
-<svg viewBox="0 0 200 200" role="img" aria-label="Đồng hồ kim"><defs><linearGradient id="vhSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#8d949c"/><stop offset=".55" stop-color="#eef1f4"/><stop offset="1" stop-color="#5d646d"/></linearGradient><radialGradient id="vhIce" cx=".4" cy=".35"><stop offset="0" stop-color="#e4f4f8"/><stop offset="1" stop-color="#8fbccb"/></radialGradient></defs>
+  hero.innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="Đồng hồ kim"><defs><linearGradient id="vhSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#8d949c"/><stop offset=".55" stop-color="#eef1f4"/><stop offset="1" stop-color="#5d646d"/></linearGradient><radialGradient id="vhIce" cx=".4" cy=".35"><stop offset="0" stop-color="#e4f4f8"/><stop offset="1" stop-color="#8fbccb"/></radialGradient></defs>
 <rect x="191" y="90" width="9" height="20" rx="3" fill="url(#vhSteel)"/><circle cx="100" cy="100" r="95" fill="url(#vhSteel)"/><circle cx="100" cy="100" r="90" fill="#c9ced4"/><circle cx="100" cy="100" r="82" fill="url(#vhSteel)"/><circle cx="100" cy="100" r="80" fill="url(#vhIce)"/>${stones}${minutes}${romans}
 <text x="100" y="62" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="8" letter-spacing="2" fill="#10222e">QUỐC VŨ</text>
 ${hand('vhH', 42, 4, '#14252f')}${hand('vhM', 62, 3, '#14252f')}${hand('vhS', 70, 1, '#8a6a2f')}<circle cx="100" cy="100" r="4" fill="url(#vhSteel)"/></svg>
-<div class="vh-time"></div><div class="vh-muted"></div><p class="vh-slogan">Discipline today, class tomorrow.</p>`;
+<div class="vj"><div><b>Việt Nam</b><strong class="vj-vt"></strong><span class="vj-vd"></span></div><div><b lang="ja">日本（Nhật Bản）</b><strong class="vj-jt"></strong><span class="vj-jd" lang="ja"></span></div></div>
+<div class="vj-read"><span class="vj-k" lang="ja"></span><button type="button" class="vj-say" aria-label="Nghe phát âm">🔊</button></div><div class="vj-r"></div><div class="vj-s"></div>`;
   tab.prepend(hero);
   const turn = (id, deg) => hero.querySelector('#' + id).setAttribute('transform', `rotate(${deg} 100 100)`);
   const tick = () => {
@@ -49,9 +49,30 @@ ${hand('vhH', 42, 4, '#14252f')}${hand('vhM', 62, 3, '#14252f')}${hand('vhS', 70
     const t = new Date(Date.now() + 7 * 36e5), h = t.getUTCHours(), m = t.getUTCMinutes(), s = t.getUTCSeconds();
     const two = n => String(n).padStart(2, '0');
     turn('vhS', s * 6); turn('vhM', m * 6 + s / 10); turn('vhH', (h % 12) * 30 + m / 2);
-    hero.querySelector('.vh-time').textContent = `${two(h)}:${two(m)}:${two(s)}`;
-    hero.querySelector('.vh-muted').textContent = `${['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][t.getUTCDay()]}, ${two(t.getUTCDate())}/${two(t.getUTCMonth() + 1)}/${t.getUTCFullYear()}`;
+    showTimes();
   };
+  const H = [['れい','rei'],['いち','ichi'],['に','ni'],['さん','san'],['よ','yo'],['ご','go'],['ろく','roku'],['しち','shichi'],['はち','hachi'],['く','ku']];
+  const U = [null,['いっぷん','ippun'],['にふん','nifun'],['さんぷん','sanpun'],['よんぷん','yonpun'],['ごふん','gofun'],['ろっぷん','roppun'],['ななふん','nanafun'],['はっぷん','happun'],['きゅうふん','kyūfun']];
+  const T = [['',''],['じゅう','jū'],['にじゅう','nijū'],['さんじゅう','sanjū'],['よんじゅう','yonjū'],['ごじゅう','gojū']];
+  const T0 = [null,['じゅっぷん','juppun'],['にじゅっぷん','nijuppun'],['さんじゅっぷん','sanjuppun'],['よんじゅっぷん','yonjuppun'],['ごじゅっぷん','gojuppun']];
+  let say = '';
+  function showTimes() {
+    const now = new Date(), q = c => hero.querySelector(c);
+    const f = (zone, loc, o) => new Intl.DateTimeFormat(loc, { timeZone: zone, ...o }).format(now);
+    const hms = { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }, VN = 'Asia/Ho_Chi_Minh', JP = 'Asia/Tokyo';
+    q('.vj-vt').textContent = f(VN, 'en-GB', hms); q('.vj-jt').textContent = f(JP, 'en-GB', hms);
+    q('.vj-vd').textContent = f(VN, 'vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+    q('.vj-jd').textContent = f(JP, 'ja-JP', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+    const [h, m] = q('.vj-jt').textContent.split(':').map(Number);
+    const ht = Math.floor(h / 10), hu = h % 10, mt = Math.floor(m / 10), mu = m % 10;
+    const hk = T[ht][0] + (!ht || hu ? H[hu][0] : ''), hr = (T[ht][1] + ' ' + (!ht || hu ? H[hu][1] : '')).trim();
+    const min = !m ? ['', ''] : !mu ? T0[mt] : [T[mt][0] + U[mu][0], (T[mt][1] + ' ' + U[mu][1]).trim()];
+    say = hk + 'じ' + min[0];
+    q('.vj-k').textContent = say; q('.vj-r').textContent = `${hr}-ji ${min[1]}`;
+    q('.vj-s').textContent = `Nghĩa: ${h} giờ ${m ? m + ' phút' : 'đúng'}`;
+  }
+  hero.querySelector('.vj-say').onclick = () => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(say); u.lang = 'ja-JP'; u.rate = .85; speechSynthesis.speak(u); };
+  css.textContent += `.vj{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));max-width:560px;margin:16px auto;border:1px solid #8a7440;border-radius:16px;overflow:hidden}.vj>div{padding:14px 8px;box-shadow:0 0 0 .5px #8a7440}.vj b{display:block;color:#d9bd7a;font-weight:500;font-size:14px}.vj strong{display:block;font:600 40px 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums lining-nums}.vj span{font-size:12px;color:#b9c3d6}.vj-read{display:flex;justify-content:center;align-items:center;gap:12px}.vj-k{font-size:22px}.vj-say{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #d9bd7a;background:none;cursor:pointer;font-size:20px}.vj-r{font-size:13px;color:#b9c3d6}.vj-s{font-size:13px;color:#d9bd7a;margin-top:4px}`;
   tick(); setInterval(tick, 1000);
   const oath = document.createElement('details');
   oath.className = 'card vh-oath';

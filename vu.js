@@ -14,13 +14,6 @@
 @keyframes vu{to{transform:translateX(-50%)}}
 .vu-days{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.vu-days i{aspect-ratio:1;border-radius:4px;background:#ffffff14}.vu-3d{height:240px}`));
 
-  // Giờ Nhật
-  const after = $('.vh-hero .vh-muted');
-  if (after) {
-    const jp = make('div', 'vu-jp'); after.after(jp);
-    const tick = () => { const o = { timeZone: 'Asia/Tokyo' }, d = new Date(); jp.textContent = `日本 ${d.toLocaleTimeString('en-GB', o)} · ${d.toLocaleDateString('vi-VN', { ...o, weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })}`; };
-    tick(); setInterval(tick, 1000);
-  }
 
   // Chữ chạy mờ dưới nền (2 bản giống nhau để nối vòng liền mạch)
   // Câu đứng yên: 継続は力なり (kiên trì chính là sức mạnh)
