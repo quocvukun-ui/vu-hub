@@ -77,10 +77,10 @@ ${hand('vhH', 42, 4, '#14252f')}${hand('vhM', 62, 3, '#14252f')}${hand('vhS', 70
     };
     swap.onclick = () => { requestId++; toYen = !toYen; label(); input.value = ''; out.textContent = 'Nhập số tiền để đổi.'; };
     label(); input.before(swap); out.textContent = 'Nhập số tiền để đổi.';
-    function formatMoneyInput(el){const raw=el.value;const pos=el.selectionStart??raw.length;const all=raw.replace(/[^0-9]/g,'');const stripped=all.replace(/^0+(?=\d)/,'');const removed=all.length-stripped.length;const digits=stripped.slice(0,13);const left=Math.max(0,Math.min(digits.length,raw.slice(0,pos).replace(/[^0-9]/g,'').length-removed));const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,',');if(raw!==formatted)el.value=formatted;let at=0,count=0;while(at<formatted.length&&count<left){if(/\d/.test(formatted[at]))count++;at++}if(pos===raw.length)at=formatted.length;el.setSelectionRange(at,at);return digits;}
+    function formatMoneyInput(el,typing){let raw=el.value;let pos=el.selectionStart??raw.length;if(typing&&/^0+$/.test(raw)){raw='1'+raw;pos++;el.value=raw;}const all=raw.replace(/[^0-9]/g,'');const stripped=all.replace(/^0+(?=\d)/,'');const removed=all.length-stripped.length;const digits=stripped.slice(0,13);const left=Math.max(0,Math.min(digits.length,raw.slice(0,pos).replace(/[^0-9]/g,'').length-removed));const formatted=digits.replace(/\B(?=(\d{3})+(?!\d))/g,',');if(raw!==formatted)el.value=formatted;let at=0,count=0;while(at<formatted.length&&count<left){if(/\d/.test(formatted[at]))count++;at++}if(pos===raw.length)at=formatted.length;el.setSelectionRange(at,at);return digits;}
     let requestId=0;
-    input.addEventListener('input', async () => {
-      const current=++requestId; const amount = Number(formatMoneyInput(input));
+    input.addEventListener('input', async (ev) => {
+      const current=++requestId; const amount = Number(formatMoneyInput(input, ev.inputType === 'insertText'));
       try {
         const d = await (await fetch('./data/news.json', { cache: 'no-store' })).json();
         if(current!==requestId)return;
