@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ngữ pháp bài 1–3</title>
-<meta name="claude:search" content="Bản demo học ngữ pháp tiếng Nhật sơ cấp bài 1–3. Xem cách dùng, ví dụ rồi làm trắc nghiệm.">
+<title>Ngữ pháp bài 1–50</title>
+<meta name="claude:search" content="Bản demo học ngữ pháp tiếng Nhật sơ cấp bài 1–50. Xem cách dùng, ví dụ rồi làm trắc nghiệm.">
 <style>
 :root{color-scheme:dark;--bg:#0a101d;--card:#131d2c;--ink:#eee6d2;--mute:#a7adba;--gold:#d4b677;--ok:#8fd19e;--no:#ff9a9a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -13,7 +13,7 @@ button.on{background:var(--gold);color:#0a101d;font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 section{background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0}
 h2{font-size:19px;margin:0 0 6px;color:var(--gold)}
-.hide small{display:none}
+.hide small{display:none}small.rm{color:var(--mute);font-size:13px;font-weight:400}
 .use{white-space:pre-line}summary{cursor:pointer;padding:8px 0;font-weight:700}
 .ex{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
 .ex div{flex:1}.ja{font-size:20px}.ex small{display:block;color:var(--mute)}
@@ -61,11 +61,22 @@ q:[
 const $=s=>document.getElementById(s),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const btn=(x,f,c)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
 const say=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.8;speechSynthesis.speak(u)};
+const TB={};'あa いi うu えe おo かka きki くku けke こko さsa しshi すsu せse そso たta ちchi つtsu てte とto なna にni ぬnu ねne のno はha ひhi ふfu へhe ほho まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa をo んn がga ぎgi ぐgu げge ごgo ざza じji ずzu ぜze ぞzo だda ぢji づzu でde どdo ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo ゃya ゅyu ょyo ぁa ぃi ぅu ぇe ぉo'.split(' ').forEach(x=>TB[x[0]]=x.slice(1));
+function word(w){if(w==='は')return'wa';if(w==='へ')return'e';let tail='';if(/.(は|へ)$/.test(w)){tail=w.endsWith('は')?' wa':' e';w=w.slice(0,-1)}
+ const s=w.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));let o='',d=0;
+ for(const c of s){if(c==='っ'){d=1;continue}if(c==='ー'){o+=o.slice(-1);continue}let r=TB[c]||c;
+  if('ゃゅょ'.includes(c)&&o.endsWith('i')){o=o.slice(0,-1);r=/(sh|ch|j)$/.test(o)?r.slice(1):r}else if('ぁぃぅぇぉ'.includes(c)&&/[aiueo]$/.test(o))o=o.slice(0,-1);
+  if(d){r=r[0]+r;d=0}o+=r}return o+tail}
+const romaji=s=>s.split(/[ 　]/).map(word).join(' ').replace(/。/g,'.');
+const KANA=/([ぁ-ゖァ-ヶー]+(?:[ 　][ぁ-ゖァ-ヶー]+)*)/;
+// Chèn romaji sau mỗi đoạn kana
+function ann(t,c,x){const n=el(t,c);String(x).split(KANA).forEach((p,i)=>{n.append(p);if(i%2&&p!=='ー')n.append(el('small','rm',' ['+romaji(p)+']'))});return n}
 // Ghép câu: [nghĩa, các mảnh đúng thứ tự]
 const ORD=[
 [['Tôi là sinh viên.','わたし|は|がくせい|です'],['Tôi không phải giáo viên.','わたし|は|せんせい|じゃ ありません'],['Anh Tanaka cũng là nhân viên công ty.','たなかさん|も|かいしゃいん|です'],['Tôi là kỹ sư ô tô.','じどうしゃ|の|エンジニア|です']],
 [['Đây là từ điển.','これ|は|じしょ|です'],['Chiếc xe này là của tôi.','この|くるま|は|わたし|の|です'],['Cái chìa khóa đó là của ai?','その|かぎ|は|だれ|の|です|か']],
 [['Đây là nhà ăn.','ここ|は|しょくどう|です'],['Nhà vệ sinh ở đằng kia.','トイレ|は|あそこ|です'],['Cái đồng hồ này bao nhiêu tiền?','この|とけい|は|いくら|です|か']]];
+</script><script src="ngu-phap-50.js"></script><script>
 let lesson=0,mode=0,hide=false,mem={best:{},miss:[]};
 try{mem={...mem,...JSON.parse(localStorage.getItem('vuhub-ngu-phap'))}}catch(e){}
 const keep=()=>{try{localStorage.setItem('vuhub-ngu-phap',JSON.stringify(mem))}catch(e){}};
@@ -74,15 +85,15 @@ const finish=(s,title,again)=>s.replaceChildren(el('h2','',title),btn('Làm lạ
 function draw(){
  $('lessons').replaceChildren(...DATA.map((_,i)=>btn(`Bài ${i+1}${mem.best[i]!=null?` (${mem.best[i]}/5)`:''}`,()=>{lesson=i;draw()},i===lesson?'on':'')));
  $('modes').replaceChildren(...['Ngữ pháp','Trắc nghiệm','Ghép câu',`Ôn câu sai (${mem.miss.length})`].map((x,i)=>btn(x,()=>{mode=i;draw()},i===mode?'on':'')));
- [grammar,()=>quiz(DATA[lesson].q,false),order,()=>quiz(DATA.flatMap(d=>d.q).filter(q=>mem.miss.includes(q[0])),true)][mode]();
+ [grammar,()=>DATA[lesson].q.length?quiz(DATA[lesson].q,false):main.replaceChildren(el('section','','Bài này chưa có trắc nghiệm. Hãy luyện ở mục Ghép câu.')),order,()=>quiz(DATA.flatMap(d=>d.q).filter(q=>mem.miss.includes(q[0])),true)][mode]();
 }
 function grammar(){
  main.className=hide?'hide':'';
- const help=el('details');help.append(el('summary','','Chưa hiểu gì? Đọc cái này trước (1 phút)'),el('div','use',`Câu tiếng Nhật để phần “là / làm gì” ở CUỐI.
+ const help=el('details');help.append(el('summary','','Chưa hiểu gì? Đọc cái này trước (1 phút)'),ann('div','use',`Câu tiếng Nhật để phần “là / làm gì” ở CUỐI.
 Trợ từ là chữ nhỏ đứng sau một từ để cho biết từ đó đóng vai gì, ví dụ は, の, も, か.
 です là đuôi câu lịch sự.
 Cách học mỗi mẫu: đọc giải thích → bấm 🔊 nghe ví dụ → đọc to theo 3 lần → tự thay một từ để tạo câu mới.`));
- main.replaceChildren(help,btn(hide?'Hiện cách đọc và nghĩa':'Ẩn cách đọc và nghĩa để tự kiểm tra',()=>{hide=!hide;grammar()}),...DATA[lesson].g.map(([name,use,ex])=>{const s=el('section');s.append(el('h2','',name),el('div','use',use));
+ main.replaceChildren(help,btn(hide?'Hiện cách đọc và nghĩa':'Ẩn cách đọc và nghĩa để tự kiểm tra',()=>{hide=!hide;grammar()}),...DATA[lesson].g.map(([name,use,ex])=>{const s=el('section');s.append(ann('h2','',name),ann('div','use',use));
   ex.forEach(([j,r,v])=>{const row=el('div','ex'),d=el('div');d.append(el('span','ja',j),el('small','',r),el('small','',v));const b=btn('🔊',()=>say(j));b.setAttribute('aria-label','Nghe câu');row.append(d,b);s.append(row)});return s}));
 }
 function quiz(source,review){
@@ -91,11 +102,11 @@ function quiz(source,review){
  (function next(){
   if(i===list.length){if(!review){mem.best[lesson]=Math.max(score,mem.best[lesson]||0);keep()}finish(s,`Đúng ${score}/${list.length}`,draw);return}
   const item=list[i],[q,a,b,c,why]=item,opt=el('div','opt'),note=el('p');
-  mix([a,b,c]).forEach(o=>opt.append(btn(o,e=>{if(note.textContent)return;const ok=o===a;score+=ok;
+  mix([a,b,c]).forEach(o=>{const ob=btn('',e=>{if(note.textContent)return;const ok=o===a;score+=ok;
    mem.miss=mem.miss.filter(x=>x!==q);if(!ok)mem.miss.push(q);keep();
-   [...opt.children].forEach(x=>{if(x.textContent===a)x.className='ok'});if(!ok)e.currentTarget.className='no';
-   note.textContent=(ok?'Đúng. ':'Sai. ')+why;s.append(btn('Câu tiếp',()=>{i++;next()},'on'))})));
-  s.replaceChildren(el('small','',`Câu ${i+1}/${list.length}`),el('div','ja',q),opt,note);
+   [...opt.children].forEach(x=>{if(x.dataset.v===a)x.className='ok'});if(!ok)e.currentTarget.className='no';
+   note.textContent=(ok?'Đúng. ':'Sai. ')+why;s.append(btn('Câu tiếp',()=>{i++;next()},'on'))});ob.dataset.v=o;ob.append(ann('span','',o));opt.append(ob)});
+  s.replaceChildren(el('small','',`Câu ${i+1}/${list.length}`),ann('div','ja',q),opt,note);
  })();
 }
 function order(){
@@ -103,9 +114,9 @@ function order(){
  (function next(){
   if(i===list.length){finish(s,'Xong phần ghép câu',draw);return}
   const [vi,parts]=list[i],good=parts.split('|'),got=[],out=el('div','ja','…'),row=el('div','row'),note=el('p');
-  mix(good).forEach(w=>{const b=btn(w,()=>{got.push(w);b.disabled=true;b.style.opacity=.3;out.textContent=got.join('');
+  mix(good).forEach(w=>{const b=btn('',()=>{got.push(w);b.disabled=true;b.style.opacity=.3;out.textContent=got.join('');
    if(got.length<good.length)return;const ok=got.join('')===good.join('');note.textContent=ok?'Đúng.':'Sai. Đáp án: '+good.join('');say(good.join(''));
-   s.append(btn('Câu tiếp',()=>{i++;next()},'on'))});row.append(b)});
+   s.append(btn('Câu tiếp',()=>{i++;next()},'on'))});b.append(ann('span','',w));row.append(b)});
   s.replaceChildren(el('div','',vi),out,row,note,btn('Xếp lại',next));
  })();
 }

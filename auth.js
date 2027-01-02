@@ -3,7 +3,7 @@
 const acc = window.VU_ACCOUNTS;
 if (!Array.isArray(acc) || !acc.length) return; // chưa có accounts.js thì app chạy như cũ
 const ls = localStorage, CUR = 'zzacct:cur', NEXT = 'zzacct:next', GUEST = '_khach';
-const mine = k => /^(vu|vuhub|dz)[-_]/i.test(k);
+const mine = k => /^(vu|vuhub|dz|nh)[-_]/i.test(k);
 const keys = () => Array.from({ length: ls.length }, (_, i) => ls.key(i));
 const move = (from, to) => { const v = ls.getItem(from); if (v === null) return; ls.removeItem(from); try { ls.setItem(to, v); } catch (e) { ls.setItem(from, v); throw e; } };
 const stash = u => keys().filter(mine).forEach(k => move(k, 'zzacct:' + u + ':' + k));

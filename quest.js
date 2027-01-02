@@ -75,9 +75,9 @@
   const oldGrid = tab.querySelector('#lessonGrid');
   if (oldGrid) oldGrid.style.display = 'none';
 
-  // Ngữ pháp bài 1–3: giải thích, ví dụ, trắc nghiệm, ghép câu
+  // Ngữ pháp bài 1–50: giải thích, ví dụ, trắc nghiệm, ghép câu
   const gp = el('div', 'card mt-14'), gf = el('iframe');
-  gf.src = 'ngu-phap.html?v=1'; gf.title = 'Ngữ pháp bài 1–3';
+  gf.src = 'ngu-phap.html?v=2'; gf.title = 'Ngữ pháp bài 1–50';
   gf.style.cssText = 'width:100%;height:80vh;border:0;border-radius:12px';
   gp.append(gf); panes[3].prepend(gp);
 
