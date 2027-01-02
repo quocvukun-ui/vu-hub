@@ -1,13 +1,29 @@
 {
   "schema_version": 1,
   "status": "ok",
-  "updated_at_vn": "01/01/2027 18:36 UTC+7",
-  "date_vn": "2027-01-01",
-  "weekday_vi": "Thứ Sáu",
-  "jpy_vnd_rate": 159.8,
+  "updated_at_vn": "02/01/2027 07:57 UTC+7",
+  "date_vn": "2027-01-02",
+  "weekday_vi": "Thứ Bảy",
+  "jpy_vnd_rate": 159.77,
   "jpy_rate_source": "open.er-api.com (tỷ giá tham khảo)",
-  "jpy_rate_updated_at": "Fri, 01 Jan 2027 00:02:31 +0000",
+  "jpy_rate_updated_at": "Sat, 02 Jan 2027 00:02:31 +0000",
   "items": [
+    {
+      "category": "japan_general",
+      "category_label": "Nhật Bản chung",
+      "title": "Người Việt đạt học vị Bác sĩ Nông học tại Nhật Bản, được phong Anh hùng Lao động ở tuổi 46, từng dẫn đầu đoàn chuyên gia sang Cuba hỗ trợ phát triển nông nghiệp",
+      "source": "Người Quan Sát",
+      "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNNUtoZEUxRHZPMGVEaVo4Ym5kT0duWjg4Um02NW9VMnRCUlJJUWhWd1RXR3g4Q2YzanpuZVZmdEJzaExIaWZId2VaRUdfS2dMWlRrbTNpWWE3MjBXVGZUc3dRWjJ5ZzliZ1pvWDRDTC1mMW5RUTQ0SWd1RVhCaFJXSzJ6aWZXbXc2SHZpQm5uejdpYkJyZXB3MkdCMXFFNmJwX2FzQWZMRmdURzYxbnIwd1A1cjFCa3c2MFFfbVd4NkxrQ0lfZjl5OTZubXlJLXc3RDg2UDhEU0RuY1R6YW9rOGlnRzJhZ2VkU3Vpdm41WjFPNFZoY3hRSjV2ZDJuUWxiOHNFYmVqVU53RzVxRkF6dzZsRTlLd2hmYlVrRXEwNA?oc=5",
+      "published_at_vn": "01/01/2027 21:48"
+    },
+    {
+      "category": "japan_general",
+      "category_label": "Nhật Bản chung",
+      "title": "Nhật Bản đề xuất người nước ngoài muốn định cư phải hoàn thành 620 giờ đào tạo ngôn ngữ và văn hóa: Doanh nghiệp lo mất sức hút lao động",
+      "source": "CafeBiz",
+      "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOSldtcEVYYTM2T1ZpMHNMQ2lENzZOYk9Gb3d1MVRlc1dGeUpUaGEwTmY4S2ZfbnFKTGdCNXA2NkwwU2c1aWZFaER3S1Q3Y2xBSTh6Z1ZmZFN5YmRJOG5DNWFFOERSWGpKVWQ3RTFVMVNGNUM5bGZsS0NtWXVQM2pUUkU4WnZCVm5PcFZJbjFaNlVzQnBlTVk3bjRheXpUZ0FZa2dBNlFBNTZoa2Y4SmRySEE0RTFVb3hPaFRwQlh2VEgwSF9sNGg2ZGN0LW4zLWtXc21oUGNmU25EMmprX3J5UTFWeFJjRl84c1NhcTNJZlhJdkJySVpDZklNNi1HY004bTlyNWpMbEM?oc=5",
+      "published_at_vn": "01/01/2027 19:16"
+    },
     {
       "category": "yen_economy",
       "category_label": "Tỷ giá & Kinh tế Nhật",
