@@ -18,6 +18,8 @@
   const exam = card('tab-overview', 'Ngày thi JLPT');
   const examBox = exam.parentElement;
   examBox.parentElement.prepend(examBox);
+  examBox.classList.add('jlpt');
+  document.head.append(Object.assign(document.createElement('style'), { textContent: `.jlpt.card{position:relative;overflow:hidden;text-align:center;border:1px solid #d4b677;background:radial-gradient(ellipse at 50% 0,#2b3f63,#101a2c 70%);box-shadow:0 0 24px #d4b67733}.jlpt .card-header{justify-content:center}.jlpt.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 42%,#fff2 50%,transparent 58%);transform:translateX(-100%);animation:jlpt-shine 5s ease-in-out infinite}@keyframes jlpt-shine{45%,100%{transform:translateX(100%)}}.jlpt-jp{color:#d4b677;font-size:13px;letter-spacing:.2em}.jlpt-num{font:700 64px/1.15 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;color:#ffe9b0;text-shadow:0 0 18px #d4b67788}.jlpt .row{justify-content:center}@media(prefers-reduced-motion:reduce){.jlpt.card::after{animation:none;display:none}}` }));
   const check = card('tab-overview', 'Việc hàng ngày');
   const streak = (d, id) => {
     const t = new Date(today());
@@ -65,7 +67,7 @@
     examBox.style.background = isDay ? '#b91c1c' : '';
     examBox.style.color = isDay ? '#fff' : '';
     examBox.querySelector('h2').style.color = isDay ? '#fff' : '';
-    exam.innerHTML = `<div style="font-size:24px;font-weight:700">${isDay ? 'HÔM NAY THI JLPT!' : left > 0 ? 'Còn ' + left + ' ngày' : 'Đã qua ngày thi, hãy chọn đợt mới'}</div><div class="row mt-8"><input type="date" data-exam value="${due}" aria-label="Ngày thi" ${field}></div>${d.exam ? '' : '<div class="small mt-8">Ngày dự kiến, chưa công bố chính thức.</div>'}`;
+    exam.innerHTML = `<div class="jlpt-jp" lang="ja">日本語能力試験</div>${!isDay && left > 0 ? `<div class="jlpt-num">${left}</div><div>ngày nữa đến kỳ thi · còn khoảng ${Math.floor(left / 7)} tuần</div>` : `<div style="font-size:24px;font-weight:700">${isDay ? 'HÔM NAY THI JLPT!' : 'Đã qua ngày thi, hãy chọn đợt mới'}</div>`}<div class="row mt-8"><input type="date" data-exam value="${due}" aria-label="Ngày thi" ${field}></div>${d.exam ? '' : '<div class="small mt-8">Ngày dự kiến, chưa công bố chính thức.</div>'}`;
     const has = (id, back) => { const t = new Date(today()); t.setUTCDate(t.getUTCDate() - back); return (d.check[t.toISOString().slice(0, 10)] || []).includes(id); };
     const done = ITEMS.filter(([id]) => has(id, 0)).length;
     check.innerHTML = `<div style="font-size:20px;font-weight:700">🔥 Chuỗi trọn vẹn: ${fullStreak(d)} ngày</div><div class="small muted">Kỷ lục ${longest(d, k => full(d, k))} ngày · Thưởng xu: 3 ngày +50, 7 ngày +150, 30 ngày +1000</div><div class="ck-top"><span class="ck-num">${done}<small>/${ITEMS.length}</small></span><div class="ck-bar"><i style="width:${done / ITEMS.length * 100}%"></i></div></div>` + ITEMS.map(([id, name]) => {

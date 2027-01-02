@@ -9,7 +9,8 @@
   const css = document.createElement('style');
   css.textContent = '.yen{text-align:center;padding:18px;border:1px solid #8a7440}.yen strong{display:block;font:600 36px "Cormorant Garamond",serif;font-variant-numeric:lining-nums}.yen small{color:#a9b4c2}.yen label{display:block;text-align:left;max-width:360px;margin:12px auto 0;font-size:13px}.yen input{box-sizing:border-box;width:100%;margin-top:4px;padding:12px;font-size:18px;border-radius:10px;border:1px solid #596170;background:#0d1522;color:inherit;text-align:right}.yen .btn{margin-top:14px;min-width:160px}';
   document.head.append(css);
-  hero.after(box); // "Tin mới" chèn sau đồng hồ nên ô này nằm ngay dưới tin
+  const exam = [...hero.parentElement.children].find(c => c.querySelector('h2')?.textContent === 'Ngày thi JLPT');
+  (exam || hero).after(box); // JLPT ở trên, đổi tiền ở dưới
   const line = document.createElement('div');
   line.style.cssText = 'font-size:13px;color:#d9bd7a;margin-top:8px';
   hero.append(line);
