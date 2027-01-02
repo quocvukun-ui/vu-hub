@@ -12,7 +12,7 @@
 .vu-run{position:fixed;left:0;right:0;top:76%;z-index:-1;overflow:hidden;pointer-events:none;opacity:.09}
 .vu-run div{text-align:center;white-space:nowrap;font:700 min(13vw,72px)/1.3 'Shippori Mincho',serif;color:#e8d5a4}
 @keyframes vu{to{transform:translateX(-50%)}}
-.vu-days{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.vu-days i{aspect-ratio:1;border-radius:4px;background:#ffffff14}.vu-3d{height:240px}`));
+.vu-days{display:grid;grid-template-columns:repeat(10,minmax(0,22px));justify-content:center;gap:5px;margin-top:12px}.vu-days i{aspect-ratio:1;border-radius:5px;background:#ffffff14}.vu-lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:520px;margin:10px auto 0}.vu-lv .btn{padding:8px 2px}.vu-3d{height:240px}`));
 
 
   // Chữ chạy mờ dưới nền (2 bản giống nhau để nối vòng liền mạch)
@@ -45,7 +45,7 @@
   const RANKS = [[1, 'Tập sự', 'vest cơ bản'], [3, 'Trinh sát', 'thêm huy hiệu'], [5, 'Đặc vụ', 'thêm mũ'], [8, 'Đặc vụ cao cấp', 'thêm kính đen và vali'], [10, 'Điệp viên bạch kim', 'vest trắng'], [13, 'Chỉ huy', 'thêm áo choàng'], [16, 'Đội trưởng mật vụ', 'thêm cầu vai vàng'], [20, 'Bậc thầy bóng đêm', 'thêm vòng sáng dưới chân'], [25, 'Huyền thoại', 'thêm tinh thể bay quanh'], [30, 'Tối thượng', 'vương miện và áo choàng đỏ']];
   const levels = make('details', '', '<summary style="cursor:pointer;margin-top:12px">Xem trước các cấp trưởng thành</summary>');
   const chips = make('div', ''), info = make('p', 'small muted');
-  chips.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:10px';
+  chips.className = 'vu-lv';
   const show = i => {
     window.vuStage = i;
     [...chips.children].forEach((b, n) => b.classList.toggle('primary', n === i));
@@ -56,7 +56,7 @@
   const back = make('button', 'btn sm'); back.type = 'button'; back.textContent = 'Về cấp hiện tại'; back.onclick = () => show(null);
   levels.append(chips, info, back);
   levels.addEventListener('toggle', () => show(null));
-  card.append(levels);
+  card.querySelector('.vu-goal').before(levels); // nằm ngay dưới nhân vật để bấm là thấy
 
   const script = make('script'); script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   script.onerror = () => { card.querySelector('.vu-3d').textContent = 'Cần có mạng để hiện nhân vật 3D.'; };
