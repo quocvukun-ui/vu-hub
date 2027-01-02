@@ -105,3 +105,17 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
   }).catch(() => {});
   document.head.append(Object.assign(document.createElement('style'), { textContent: '.tn-item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #d4b67733;color:inherit;font:inherit;padding:10px 0;cursor:pointer}.tn-item small{display:block;color:#d4b677;font-size:11px}.tn-item span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tn-note{display:block;margin-top:8px;opacity:.7}' }));
 })();
+
+// Nút camera nhỏ ở góc dưới phải đồng hồ, ngay trên ô giờ Nhật
+addEventListener('load', () => {
+  const hero = document.querySelector('.vh-hero');
+  if (!hero) return;
+  const label = [...hero.querySelectorAll('*')].find(e => !e.children.length && e.textContent.includes('日本（'));
+  let box = label;
+  while (box && box.parentElement && !box.textContent.includes('Việt Nam')) box = box.parentElement;
+  if (!box) return;
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'position:relative;height:0;z-index:3';
+  wrap.innerHTML = '<a href="./chup.html" aria-label="Chụp và hiểu sản phẩm" style="position:absolute;right:0;bottom:8px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid #d4b677;background:#0a101dee;font-size:17px;text-decoration:none">📷</a>';
+  box.before(wrap);
+});
