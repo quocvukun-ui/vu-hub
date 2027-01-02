@@ -73,7 +73,6 @@
   // Bảng chữ cái đầy đủ, trò chơi chữ và quy tắc đọc
   const pane = tab.querySelector('[data-pane="abc"]');
   if (!pane) return;
-  const game = pane.nextElementSibling.nextElementSibling;
   const frame = (host, title, view) => {
     const c = el('div', 'card mt-14'), f = el('iframe');
     f.src = `nihongo.html?view=${view}&v=3`; f.title = title; f.loading = 'lazy';
@@ -81,7 +80,16 @@
     f.onload = () => f.contentDocument.querySelector('a')?.remove();
     c.append(el('h2', 'card-title', title), f); host.prepend(c);
   };
-  frame(game, 'Trò chơi Hiragana · Katakana', 'game');
+  // Gộp trò chơi kana vào chung thẻ "Trò chơi chữ Nhật"
+  const kg = tab.querySelector('#kgScore')?.closest('.card');
+  if (kg) {
+    const d = el('details', 'mt-12'), sum = el('summary', '', 'Thêm kiểu chơi (tenten, ghép cặp, gõ romaji…)'), f = el('iframe');
+    sum.style.cssText = 'padding:12px 0;font-weight:700;cursor:pointer';
+    f.src = 'nihongo.html?view=game&v=3'; f.title = 'Trò chơi Hiragana · Katakana'; f.loading = 'lazy';
+    f.style.cssText = 'width:100%;height:75vh;border:0;border-radius:12px';
+    f.onload = () => f.contentDocument.querySelector('a')?.remove();
+    d.append(sum, f); kg.append(d);
+  }
   const RULES = [
     ['Trường âm', 'Nguyên âm kéo dài thành hai nhịp: ああ, いい, うう. Hàng え thường viết thêm い (せんせい đọc "sensee"), hàng お thường viết thêm う (がっこう đọc "gakkoo").', ['おばさん', 'おばあさん']],
     ['Âm ngắt っ', 'っ nhỏ là một nhịp ngừng, đọc gấp đôi phụ âm phía sau.', ['かこ', 'かっこ']],

@@ -5,9 +5,14 @@
   const ro = 'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n'.split(' ');
   const kana = s => [...s].map((c, i) => [c, ro[i]]);
   const kanji = s => s.split('|').map(x => x.split(','));
+  // Âm ghép: chữ hàng i + ゃ ゅ ょ
+  const yoonRo = 'kya kyu kyo sha shu sho cha chu cho nya nyu nyo hya hyu hyo mya myu myo rya ryu ryo gya gyu gyo ja ju jo bya byu byo pya pyu pyo'.split(' ');
+  const yoon = (heads, small) => [...heads].flatMap((h, i) => [...small].map((s, j) => [h + s, yoonRo[i * 3 + j]]));
   const sets = {
     'Hiragana': kana('あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん'),
     'Katakana': kana('アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン'),
+    'Âm ghép Hira': yoon('きしちにひみりぎじびぴ', 'ゃゅょ'),
+    'Âm ghép Kata': yoon('キシチニヒミリギジビピ', 'ャュョ'),
     'Kanji N5': kanji('一,một (ichi)|二,hai (ni)|三,ba (san)|十,mười (juu)|百,trăm (hyaku)|千,nghìn (sen)|円,yên (en)|日,ngày, mặt trời (hi)|月,tháng, mặt trăng (tsuki)|火,lửa (hi)|水,nước (mizu)|木,cây (ki)|金,tiền, vàng (kane)|土,đất (tsuchi)|人,người (hito)|男,nam (otoko)|女,nữ (onna)|子,con (ko)|車,xe (kuruma)|山,núi (yama)|川,sông (kawa)|上,trên (ue)|下,dưới (shita)|中,trong, giữa (naka)|大,to (ookii)|小,nhỏ (chiisai)|学,học (gaku)|先,trước (saki)|行,đi (iku)|食,ăn (taberu)'),
     'Kanji N4': kanji('工,công nghiệp (kou)|場,nơi chốn (ba)|作,làm, chế tạo (tsukuru)|動,chuyển động (ugoku)|働,làm việc (hataraku)|仕,phục vụ (shi)|事,việc (koto)|会,gặp (au)|社,công ty (sha)|員,nhân viên (in)|力,sức lực (chikara)|開,mở (akeru)|閉,đóng (shimeru)|始,bắt đầu (hajimeru)|終,kết thúc (owaru)|使,sử dụng (tsukau)|思,nghĩ (omou)|知,biết (shiru)|重,nặng (omoi)|軽,nhẹ (karui)|強,mạnh (tsuyoi)|弱,yếu (yowai)|止,dừng (tomeru)|走,chạy (hashiru)|運,vận chuyển (hakobu)|転,quay, lăn (ten)|教,dạy (oshieru)|研,mài, nghiên cứu (ken)|究,nghiên cứu (kyuu)|問,hỏi (tou)')
   };

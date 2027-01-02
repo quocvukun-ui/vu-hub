@@ -7,7 +7,7 @@
   const btn = (text, fn, cls = 'btn') => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
   const grid = () => { const g = el('div'); g.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px'; return g; };
   const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
-  const W = [['モーター', 'Động cơ điện'], ['バッテリー', 'Ắc quy'], ['インバーター', 'Bộ biến tần'], ['じゅうでん', 'Sạc điện'], ['ブレーキ', 'Phanh'], ['タイヤ', 'Lốp xe'], ['ハンドル', 'Vô lăng'], ['ヒューズ', 'Cầu chì'], ['ハーネス', 'Bó dây điện'], ['ボルト', 'Bu lông'], ['ナット', 'Đai ốc'], ['レンチ', 'Cờ lê'], ['ジャッキ', 'Con đội'], ['でんあつ', 'Điện áp'], ['でんりゅう', 'Dòng điện'], ['てんけん', 'Kiểm tra định kỳ'], ['こうかん', 'Thay thế'], ['しゅうり', 'Sửa chữa']];
+  const W = [['モーター', 'Động cơ điện'], ['バッテリー', 'Ắc quy'], ['インバーター', 'Bộ nghịch lưu (inverter)'], ['じゅうでん', 'Sạc điện'], ['ブレーキ', 'Phanh'], ['タイヤ', 'Lốp xe'], ['ハンドル', 'Vô lăng'], ['ヒューズ', 'Cầu chì'], ['ハーネス', 'Bó dây điện'], ['ボルト', 'Bu lông'], ['ナット', 'Đai ốc'], ['レンチ', 'Cờ lê'], ['ジャッキ', 'Con đội'], ['でんあつ', 'Điện áp'], ['でんりゅう', 'Dòng điện'], ['てんけん', 'Kiểm tra định kỳ'], ['こうかん', 'Thay thế'], ['しゅうり', 'Sửa chữa']];
 
   const card = el('div', 'card mt-14'), body = el('div');
   let timer;

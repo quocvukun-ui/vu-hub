@@ -4,7 +4,7 @@
   if (!tab) return;
   const parse = s => s.split('|').map(x => x.split(','));
   const TOPICS = {
-    'Xe điện': parse('モーター,mōtā,Mô-tơ điện|インバーター,inbātā,Bộ nghịch lưu|コンバーター,konbātā,Bộ chuyển đổi điện|でんあつ,den\'atsu,Điện áp|でんりゅう,denryū,Dòng điện|ていこう,teikō,Điện trở|こうでんあつ,kōden\'atsu,Điện cao áp|ぜつえん,zetsuen,Cách điện|かんでん,kanden,Điện giật|じゅうでんき,jūdenki,Bộ sạc|ヒューズ,hyūzu,Cầu chì|リレー,rirē,Rơ-le|コネクター,konekutā,Giắc nối|ハーネス,hānesu,Bó dây điện|センサー,sensā,Cảm biến|アース,āsu,Dây mát / tiếp địa|かいせいブレーキ,kaisei burēki,Phanh tái sinh'),
+    'Xe điện': parse('モーター,mōtā,Mô-tơ điện|インバーター,inbātā,Bộ nghịch lưu (inverter)|コンバーター,konbātā,Bộ chuyển đổi điện|でんあつ,den\'atsu,Điện áp|でんりゅう,denryū,Dòng điện|ていこう,teikō,Điện trở|こうでんあつ,kōden\'atsu,Điện cao áp|ぜつえん,zetsuen,Cách điện|かんでん,kanden,Điện giật|じゅうでんき,jūdenki,Bộ sạc|ヒューズ,hyūzu,Cầu chì|リレー,rirē,Rơ-le|コネクター,konekutā,Giắc nối|ハーネス,hānesu,Bó dây điện|センサー,sensā,Cảm biến|アース,āsu,Dây mát / tiếp địa|かいせいブレーキ,kaisei burēki,Phanh tái sinh'),
     'Gầm & thân xe': parse('サスペンション,sasupenshon,Hệ thống treo|ショックアブソーバー,shokku abusōbā,Giảm xóc|ホイール,hoīru,Mâm xe|ブレーキパッド,burēki paddo,Má phanh|ディスクローター,disuku rōtā,Đĩa phanh|ステアリング,sutearingu,Hệ thống lái|くうきあつ,kūkiatsu,Áp suất hơi|れいきゃくすい,reikyakusui,Nước làm mát|ベアリング,bearingu,Vòng bi'),
     'Dụng cụ': parse('スパナ,supana,Cờ lê miệng hở|レンチ,renchi,Cờ lê|トルクレンチ,toruku renchi,Cờ lê lực|ドライバー,doraibā,Tua vít|ペンチ,penchi,Kìm|テスター,tesutā,Đồng hồ đo điện|ジャッキ,jakki,Con đội|リフト,rifuto,Cầu nâng|ボルト,boruto,Bu lông|ナット,natto,Đai ốc|ねじ,neji,Ốc vít|ぶひん,buhin,Phụ tùng|ぜつえんてぶくろ,zetsuen tebukuro,Găng tay cách điện'),
     'Thao tác': parse('しめる,shimeru,Siết chặt|ゆるめる,yurumeru,Nới lỏng|はずす,hazusu,Tháo ra|とりつける,toritsukeru,Lắp vào|しらべる,shiraberu,Kiểm tra / tra xét|なおす,naosu,Sửa chữa|はかる,hakaru,Đo'),
@@ -149,6 +149,8 @@
 
   // Nút nghe cho flashcard cũ và bảng từ vựng
   const box = document.getElementById('flashcardBox');
+  // Chỉ giữ một hệ flashcard (Phòng luyện ô tô), ẩn thẻ cũ
+  box.closest('.card').style.display = 'none';
   box.after(row(btn('Nghe phát âm', () => say(document.getElementById('flashKana').textContent), 'btn sm')));
   const body = document.getElementById('vocabTableBody');
   body.addEventListener('click', e => { const s = e.target.closest('strong'); if (s) say(s.textContent); });

@@ -42,13 +42,38 @@
   old.forEach(c => {
     const h = c.querySelector('h2')?.textContent || '';
     if (/Mục tiêu/.test(h)) goals.push(c);
-    else panes[/Tiến độ Minna/.test(h) ? 3 : /Trò chơi/.test(h) ? 2 : /Phòng luyện|Flashcard/.test(h) ? 1 : 0].append(c);
+    else panes[/Tiến độ Minna/.test(h) ? 3 : /Trò chơi/.test(h) ? 2 : /Phòng luyện|Flashcard|Danh sách từ vựng/.test(h) ? 1 : 0].append(c);
   });
   const hero = el('div', 'q-hero'), nav = el('div', 'q-nav');
   const show = i => { panes.forEach((p, j) => p.hidden = i !== j); [...nav.children].forEach((b, j) => b.classList.toggle('on', i === j)); };
   nav.append(...names.map((n, i) => btn(n, () => show(i), '')));
   const quests = el('div', 'card mb-8');
-  tab.replaceChildren(hero, quests, ...goals, nav, ...panes);
+  // Hôm nay học gì: 3 bước, tự làm mới mỗi ngày
+  const plan = el('div', 'card mb-8');
+  const STEPS = [['Ôn kana · 10 phút', 2], ['Một phần nhỏ của bài Minna · 10–15 phút', 3], ['Viết tay và đọc to · 5 phút', 0]];
+  const planDraw = () => {
+    const saved = all().plan || {}, done = saved.date === day(0) ? saved.done : [];
+    plan.replaceChildren(el('h2', 'card-title', `Hôm nay học gì (${done.length}/3)`), ...STEPS.map(([label, pane], i) => {
+      const r = el('div', 'row-nowrap mt-8'), l = el('label'), c = el('input');
+      c.type = 'checkbox'; c.checked = done.includes(i);
+      l.style.cssText = 'flex:1;display:flex;gap:10px;align-items:center;min-height:40px';
+      l.append(c, el('span', '', `${i + 1}. ${label}`));
+      c.onchange = () => {
+        const d = all();
+        d.plan = { date: day(0), done: c.checked ? [...done, i] : done.filter(x => x !== i) };
+        try { localStorage.setItem('vuhub-extra', JSON.stringify(d)); } catch (e) {}
+        planDraw();
+      };
+      r.append(l, btn('Mở', () => { show(pane); nav.scrollIntoView({ behavior: 'smooth' }); }, 'btn sm'));
+      return r;
+    }));
+  };
+  planDraw();
+  document.addEventListener('visibilitychange', planDraw);
+  tab.replaceChildren(plan, hero, quests, ...goals, nav, ...panes);
+  // Chỉ giữ một danh sách 50 bài (khung bài học), lưới cũ ẩn nhưng vẫn lưu tiến độ
+  const oldGrid = tab.querySelector('#lessonGrid');
+  if (oldGrid) oldGrid.style.display = 'none';
 
   const card = (pane, title) => { const c = el('div', 'card mt-14'), body = el('div'); c.append(el('h2', 'card-title', title), body); pane.append(c); return body; };
     function header() {
