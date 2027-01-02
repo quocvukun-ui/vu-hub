@@ -118,4 +118,10 @@ addEventListener('load', () => {
   wrap.style.cssText = 'position:relative;height:0;z-index:3';
   wrap.innerHTML = '<a href="./chup.html" aria-label="Chụp và hiểu sản phẩm" style="position:absolute;right:0;bottom:8px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:1px solid #d4b677;background:#0a101dee;font-size:17px;text-decoration:none">📷</a>';
   box.before(wrap);
+  // Khách chưa đăng nhập: bấm camera thì mở khung đăng nhập
+  wrap.querySelector('a').onclick = e => {
+    if (!document.documentElement.classList.contains('vu-guest')) return;
+    e.preventDefault();
+    document.querySelector('.au-btn')?.click();
+  };
 });

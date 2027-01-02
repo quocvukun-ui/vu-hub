@@ -29,7 +29,14 @@ small{color:var(--mute);display:block}.ja{font-size:22px}.warn{color:#ffb4a8}a{c
 <input type="password" id="khoa" placeholder="Dán khóa vào đây" autocomplete="off">
 <button class="btn" id="luu">Lưu khóa</button></details>
 <div class="card"><h2>Từ đã lưu</h2><div id="tu"></div></div>
+<script src="accounts.js"></script>
 <script>
+// Mở thẳng trang này khi chưa đăng nhập cũng bị chặn
+(function(){let u=null;try{u=localStorage.getItem('zzacct:cur')}catch(e){}
+if(window.VU_ACCOUNTS?.length&&!window.VU_ACCOUNTS.some(a=>a.name===u))document.body.innerHTML='<a href="./">‹ Về app</a><h1>Chụp và hiểu</h1><div class="card">Mục này cần đăng nhập. Về app rồi bấm nút Đăng nhập.</div>'})();
+</script>
+<script>
+if(document.getElementById('kq')){
 const MODEL='gemini-3.5-flash-lite';
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const doc=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
@@ -73,4 +80,5 @@ document.querySelectorAll('input[type=file]').forEach(i=>i.onchange=()=>{if(i.fi
 $('demo').onclick=()=>{luot++;$('anh').hidden=true;hien({ten:'Nước mắm (chai mẫu)',gia_thap:250,gia_cao:450,gia_tem:398,dung:'Không uống trực tiếp, dùng để nêm',giaithich:'Gia vị làm từ cá, rất mặn. Người dị ứng cá cần tránh.',tu:[{ja:'ナンプラー',romaji:'nanpurā',vi:'nước mắm kiểu Thái'},{ja:'ぎょしょう',romaji:'gyoshou',vi:'nước mắm'},{ja:'げんざいりょう',romaji:'genzairyou',vi:'thành phần'}]},true)};
 $('luu').onclick=()=>{const v=$('khoa').value.trim();bao(ghi('zz-gemini-key',v)?(v?'Đã lưu khóa trên máy này.':'Đã xóa khóa.'):'Không lưu được trên trình duyệt này.');$('khoa').value=''};
 veTu();
+}
 </script></body></html>
