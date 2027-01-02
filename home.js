@@ -82,3 +82,26 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
     .forEach(n => { if (n) { n.classList.add('mt-14'); box.append(n); } });
   me.firstElementChild.after(box);
 })();
+
+// Tin xem trước ở Tổng quan: bấm vào sẽ sang mục Tin tức (khách sẽ được hỏi đăng nhập)
+(function () {
+  const home = document.getElementById('tab-overview');
+  if (!home) return;
+  fetch('./data/news.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+    const items = (d.items || []).slice(0, 3);
+    if (!items.length) return;
+    const el = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; };
+    const card = el('div', 'card mt-14 tn');
+    card.append(el('h2', 'card-title', 'Tin mới'));
+    items.forEach(i => {
+      const b = el('button', 'tn-item'); b.type = 'button';
+      b.append(el('small', '', i.category_label), el('span', '', i.title));
+      b.onclick = () => document.querySelector('.bottom-btn[data-tab="japan"], .nav-btn[data-tab="japan"]')?.click();
+      card.append(b);
+    });
+    card.append(el('small', 'tn-note', 'Cập nhật ' + (d.updated_at_vn || '') + ' · Xem đầy đủ cần tài khoản'));
+    const hero = home.querySelector(':scope > .vh-hero');
+    hero ? hero.after(card) : home.append(card);
+  }).catch(() => {});
+  document.head.append(Object.assign(document.createElement('style'), { textContent: '.tn-item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #d4b67733;color:inherit;font:inherit;padding:10px 0;cursor:pointer}.tn-item small{display:block;color:#d4b677;font-size:11px}.tn-item span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tn-note{display:block;margin-top:8px;opacity:.7}' }));
+})();

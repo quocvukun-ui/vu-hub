@@ -15,7 +15,7 @@ document.head.append(css);
 const phone = matchMedia('(max-width: 600px)').matches;
 const box = document.createElement('div');
 box.className = 'vh-watch';
-hero.querySelector('.vh-name').textContent = 'PHẠM NGUYỄN QUỐC VŨ';
+hero.querySelector('.vh-name').hidden = true; // không hiện họ tên ở trang ai cũng xem được
 hero.querySelector('.vh-name').after(box);
 const N='http://www.w3.org/2000/svg';
 const w=document.createElementNS(N,'svg');
